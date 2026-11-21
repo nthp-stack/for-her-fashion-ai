@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # For Her Fashion – AI Service (Task 8)
 
 AI Service Python/FastAPI tiếp nhận câu hỏi của khách, phân loại tình huống, hỏi lại khi thiếu thông tin,
@@ -39,3 +40,6 @@ Swagger UI: http://127.0.0.1:8000/docs
 | `tests/scenarios.json` | Bộ hội thoại mẫu – nhóm nghiệp vụ có thể bổ sung trực tiếp |
 
 Chi tiết hợp đồng và cách tích hợp NestJS: [docs/TASK8.md](docs/TASK8.md).
+=======
+# for-her-fashion-ai
+>>>>>>> a6857fa6b5a955fa902db9340858f1e5ee781ae2
