@@ -1,0 +1,55 @@
+{
+  "name": "@for-her/ai-sales-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable For Her chatbot UI extracted from Task 8.2 without website trial shell",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./mock": {
+      "types": "./dist/mock/index.d.ts",
+      "import": "./dist/mock.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist",
+    "src",
+    "examples",
+    "README.md",
+    "INTEGRATION.md",
+    "CHANGELOG.md",
+    "VERIFICATION.md",
+    "scripts"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && tsc -p tsconfig.build.json && node scripts/finalize-build.mjs",
+    "typecheck:examples": "tsc --noEmit -p tsconfig.examples.json"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0 <20",
+    "react-dom": ">=19.0.0 <20"
+  },
+  "devDependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "26.6.6",
+    "@vitejs/plugin-react": "6.2.1",
+    "vite": "8.3.6",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
