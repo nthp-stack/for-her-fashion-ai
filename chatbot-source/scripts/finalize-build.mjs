@@ -5,3 +5,5 @@ import { readFile, writeFile } from 'node:fs/promises'
 const declaration = new URL('../dist/index.d.ts', import.meta.url)
 const content = await readFile(declaration, 'utf8')
 await writeFile(declaration, content.replace(/^import ['"]\.\/styles\.css['"];?\r?\n/m, ''), 'utf8')
+// Match the physical mock.js entry for direct local ESM imports as well as exports.
+await writeFile(new URL('../dist/mock.d.ts', import.meta.url), "export * from './mock/index'\n", 'utf8')

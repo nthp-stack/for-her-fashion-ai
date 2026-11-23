@@ -1,6 +1,8 @@
 import dressImage from '../assets/dress.svg'
 import blazerImage from '../assets/blazer.svg'
 import skirtImage from '../assets/skirt.svg'
+export { createTask8MockAdapter, createMockActions, TASK8_SCENARIOS } from './task8'
+export type { Task8MockScenario } from './task8'
 
 import {
   MAX_HISTORY_TURNS,

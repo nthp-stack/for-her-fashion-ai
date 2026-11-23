@@ -7,6 +7,7 @@ export declare function useChat(adapter: ChatAdapter): {
     error: UiError | null;
     pendingRequest: ChatRequest | null;
     send: () => void;
+    sendText: (value: string, source?: "composer" | "component") => boolean;
     retry: () => void;
     retryProducts: (message: ChatMessage) => void;
     retryAvailable: boolean;

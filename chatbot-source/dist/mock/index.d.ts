@@ -1,3 +1,5 @@
+export { createTask8MockAdapter, createMockActions, TASK8_SCENARIOS } from './task8';
+export type { Task8MockScenario } from './task8';
 import { type ChatAdapter, type ProductSuggestion } from '../types/chat';
 export type MockScenario = 'auto' | 'products' | 'single' | 'text_only' | 'empty' | 'product_error' | 'network_error' | 'timeout' | 'partial' | 'long_reply' | 'fallback' | 'slow';
 export declare const SCENARIOS: {

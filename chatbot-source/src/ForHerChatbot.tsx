@@ -2,12 +2,16 @@ import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import type { ChatAdapter, ProductSuggestion } from './types/chat'
+import type { ChatActionServices } from './types/components'
 import { SalesAssistantWidget } from './components/SalesAssistantWidget'
 import { MockDataContext } from './components/MockDataContext'
+import { OrderActionSessionProvider } from './components/blocks/OrderActionSession'
 
 export interface ForHerChatbotProps {
   /** Keep the adapter instance stable, for example with useMemo. */
   adapter: ChatAdapter
+  /** Host-owned, optional actions. No real order/contact endpoints are assumed. */
+  actions?: ChatActionServices
   /** The website owns product navigation. Receives this card's exact data. */
   onViewProduct: (product: ProductSuggestion) => void
   defaultOpen?: boolean
@@ -20,7 +24,7 @@ export interface ForHerChatbotProps {
 }
 
 /** Mount once. Closing keeps the React session in memory; unmounting clears it. */
-export function ForHerChatbot({ adapter, onViewProduct, defaultOpen = false,
+export function ForHerChatbot({ adapter, actions, onViewProduct, defaultOpen = false,
   onOpenChange, notice, dataMode = 'mock', launcherOffset, zIndex = 1000 }: ForHerChatbotProps) {
   const [open, setOpen] = useState(defaultOpen)
   const [mobile, setMobile] = useState(false)
@@ -65,8 +69,10 @@ export function ForHerChatbot({ adapter, onViewProduct, defaultOpen = false,
   } as CSSProperties
   return portal ? createPortal(<div className="fh-chatbot" style={style}>
     <MockDataContext.Provider value={dataMode === 'mock'}>
-      <SalesAssistantWidget adapter={adapter} open={open} mobile={mobile}
+      <OrderActionSessionProvider>
+      <SalesAssistantWidget adapter={adapter} actions={actions} open={open} mobile={mobile}
         onOpenChange={changeOpen} onViewProduct={onViewProduct} notice={notice} />
+      </OrderActionSessionProvider>
     </MockDataContext.Provider>
   </div>, portal) : null
 }

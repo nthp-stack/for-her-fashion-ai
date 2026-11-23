@@ -1,55 +1,92 @@
-# Tích hợp chatbot vào Task 13
+# Tích hợp chatbot v0.2.0
 
-## Public API
+Ngày 23/11/2026. Các kiểu public xuất từ `src/index.ts`; source này là phần UI do Nguyễn Đặng Xuân Phát phụ trách. Method/URL/auth của gateway và thao tác đặt hàng vẫn cần Backend thống nhất.
 
-| Prop | Kiểu và mặc định | Trách nhiệm |
-|---|---|---|
-| `adapter` | `ChatAdapter`, bắt buộc | Cấp một instance ổn định, ví dụ tạo bằng `useMemo`. UI gọi `send(request, {signal})`. |
-| `onViewProduct` | `(product: ProductSuggestion) => void`, bắt buộc | Web mở đúng trang hoặc chi tiết sản phẩm. Không tìm ID đầu tiên trong lịch sử. |
-| `defaultOpen` | `boolean`, mặc định `false` | Trạng thái mở lúc mount; không phải controlled prop. |
-| `onOpenChange` | `(open: boolean) => void`, tùy chọn | Thông báo khi người dùng đổi trạng thái mở/đóng. |
-| `notice` | `string`, tùy chọn | Dòng thông tin dưới header. Không đưa cam kết không có dữ liệu xác minh. |
-| `dataMode` | `'mock' \| 'connected'`, mặc định `'mock'` | Đổi nhãn dữ liệu minh họa. Không đổi adapter, xác thực dữ liệu hoặc bật tính năng Backend. |
-| `launcherOffset` | `{desktopBottom?: number; mobileBottom?: number}` | Đơn vị px; mặc định 24px desktop và 88px mobile. Panel desktop theo launcher với khoảng cách 72px. |
-| `zIndex` | `number`, mặc định `1000` | Panel cao hơn launcher 1 lớp. Chốt với menu, giỏ hàng, quick view và dialog của host. |
+## Props của ForHerChatbot
 
-Chỉ mount một widget trên một trang. Component tạo portal riêng dưới `document.body`, tránh phần tử cha transform/overflow thông thường làm cắt panel. ID label/dialog/composer dùng `useId`. React session nằm phía trên phần panel ẩn; không remount component khi chỉ thu gọn.
+| Prop | Trách nhiệm |
+|---|---|
+| `adapter: ChatAdapter` | Bắt buộc; instance ổn định, ví dụ tạo bằng `useMemo` |
+| `onViewProduct(product)` | Bắt buộc; host mở đúng sản phẩm bằng router/modal, nhận object của thẻ đã bấm |
+| `actions?: ChatActionServices` | Host cung cấp tải bảng size, xác nhận đơn, tiếp nhận hỗ trợ và kênh liên hệ |
+| `defaultOpen?: boolean` | Trạng thái mở ban đầu; không phải controlled prop |
+| `onOpenChange?(open)` | Thông báo mở/đóng cho host |
+| `notice?: string` | Dòng mô tả trên transcript; phải giữ công khai tính mô phỏng khi dùng mock |
+| `dataMode?: 'mock' \| 'connected'` | Mặc định mock; chỉ điều khiển nhãn |
+| `launcherOffset?` | Khoảng cách đáy desktop/mobile; mobile mặc định 88px để tránh thanh mua hàng phổ biến, cần đối chiếu website thật |
+| `zIndex?: number` | Mặc định 1000; phối hợp thứ tự overlay của host |
 
-Trên mobile, component lưu trạng thái `inert` của các phần tử cùng cấp portal rồi làm nền không tương tác; khôi phục khi đóng/unmount. Widget lưu/khôi phục `body.style.overflow` và theo visual viewport. Với hệ modal khác đang chạy đồng thời, nhóm Web cần phối hợp modal manager để tránh hai thành phần cùng đổi `inert`/overflow hoặc tranh focus. Gói chưa cung cấp modal stack dùng chung cho website.
+Gói yêu cầu React 19.x; chưa kiểm React 18. Không copy global CSS của demo. Dùng toàn bộ `dist/` và import `style.css` một lần. Host Tailwind không cần scan source của thư viện nếu dùng CSS đã build. Khi tự build source dùng Tailwind 4.3.5/plugin Vite và Lucide 1.77.0 theo lockfile.
 
-## Tách UI khỏi Backend
+## Ranh giới dữ liệu
 
-Các kiểu đầy đủ nằm ở `src/types/chat.ts`, được export từ entry chính. UI sử dụng:
+`ChatAdapter` giữ domain camelCase của renderer. `createTask8Adapter(transport)` chuyển request thành snake_case và kiểm response Task 8:
 
 ```ts
-interface ChatAdapter {
-  send(request: ChatRequest, options: { signal: AbortSignal }): Promise<ChatResponse>
+interface Task8Transport {
+  send(request: Task8Request, options: {
+    signal: AbortSignal
+    onProgress?: (response: unknown) => void
+  }): Promise<unknown>
 }
 ```
 
-FE → NestJS là **contract đề xuất**, dùng camelCase: request gồm `requestId`, `conversationId`, `message`, `history`, `context?`; response gồm `requestId`, `replyText`, `products`, `productResult`, `status`, `handoff` và các trường tùy chọn. Chưa có endpoint, auth hoặc cấu hình HTTP chính thức trong gói.
+Host triển khai transport gọi **Backend của dự án**. Transport này là **contract đề xuất giữa UI và gateway**, không khẳng định đã có endpoint HTTP. Không gọi trực tiếp `/v1/ai/orchestrate` hoặc gửi AI service key từ browser. Không dùng `tool_calls`, raw `error`, `meta` làm nội dung hội thoại.
 
-Task 8 FastAPI sử dụng snake_case, `reply_text` và `ui_components`; `/v1/ai/orchestrate` là endpoint nội bộ. Không trỏ trình duyệt trực tiếp đến endpoint đó. Backend dự án cần mapper và runtime validation, tự giải quyết `need_backend_data`/tool loop rồi trả kết quả cuối cho Frontend. Không thêm khóa nhà cung cấp AI vào source/browser.
+```tsx
+import { useMemo } from 'react'
+import { ForHerChatbot, createTask8Adapter } from '@for-her/ai-sales-assistant'
+import type { Task8Transport, ChatActionServices, ProductSuggestion } from '@for-her/ai-sales-assistant'
+import '@for-her/ai-sales-assistant/style.css'
 
-`productResult` phân biệt `not_requested`, `found`, `empty`, `error`. Không suy không tìm thấy từ mảng `products=[]`. Ảnh/giá/mô tả nullable; tồn kho thiếu là chưa biết. Chỉ đưa size/màu/tồn kho đã có vào dữ liệu. HTML mô tả cần được chuẩn hóa thành text trước khi cấp cho UI.
+export function ConnectedAssistant({ gateway, actions, onViewProduct }: {
+  gateway: Task8Transport
+  actions: ChatActionServices
+  onViewProduct: (product: ProductSuggestion) => void
+}) {
+  const adapter = useMemo(() => createTask8Adapter(gateway), [gateway])
+  return <ForHerChatbot adapter={adapter} actions={actions}
+    onViewProduct={onViewProduct} dataMode="connected" />
+}
+```
 
-`delivery` là trạng thái gửi của tin khách; `status` là trạng thái phản hồi AI. `fallback` còn dùng được nên resolve để render; transport lỗi thì reject bằng `UiError` chuẩn hóa. Hook chỉ kiểm một số bất biến cơ bản, chưa có validator đầy đủ cho mọi cấu trúc lồng nhau hoặc HTTP mapper.
+`Task8Request`: `request_id`, `conversation_id`, `message`, `history[{role,content}]`, `context?`. UI giới hạn 2.000 Unicode code point và 6 lượt history; nội dung history dài được giới hạn khi gửi, transcript đầy đủ vẫn còn đọc được. `context` không được dùng để giả mạo dữ liệu tồn kho/xác thực; Backend tự kiểm nguồn dữ liệu.
 
-`quickReplies`, `handoff` và `response.error` đã có trong kiểu nhưng chưa tạo action riêng. Welcome có ba câu hỏi tĩnh. Handoff cần acknowledgement thật; không hiển thị đã kết nối nhân viên từ một boolean. Form số đo, bảng size, đặt/xác nhận đơn hoặc payment nằm ngoài package.
+Response cuối: `request_id?`, `reply_text`, `status`, `handoff`, `ui_components`. Parser hỗ trợ 7 loại block; bỏ block sai/không nhận diện nhưng giữ text hợp lệ, giữ null là chưa biết. Link chỉ nhận HTTP(S) hoặc route tương đối được phép, không render HTML từ payload. Sai request ID, envelope lỗi hoặc kết thúc ở trạng thái trung gian sẽ báo lỗi công khai để retry.
 
-## Giữ hành vi hội thoại
+## Tiến trình hai chặng
 
-- Enter gửi, Shift+Enter xuống dòng; IME composition không gửi sớm. Chặn rỗng/whitespace và quá 2.000 Unicode code points; tối đa một request đang chạy.
-- Lỗi giữ tin và draft; retry dùng cùng request ID/payload/message ID, không tạo hai tin khách. Idempotency server chưa được xác nhận.
-- Soạn được trong lúc chờ; chỉ xóa draft sau response hợp lệ nếu nội dung hiện tại sau trim còn bằng tin đã gửi.
-- Retry sản phẩm cập nhật đúng assistant message. Đóng panel không hủy request; unmount abort và bỏ response muộn. Abort client không chứng minh Backend đã hủy tác vụ.
-- Tự cuộn khi gần cuối; đang đọc cũ thì giữ vị trí và hiện nút về phản hồi mới. Phản hồi/lỗi thông báo qua live region phù hợp.
-- Escape đóng, focus trở về launcher. Mobile modal giữ Tab và nền inert; desktop/tablet không trap Tab hoặc khóa nền.
+Nếu gateway có SSE/polling/callback, gọi `options.onProgress(rawEnvelope)` khi nhận `status='need_backend_data'`. Promise của transport chỉ resolve sau **kết quả cuối**. Adapter/hook bỏ progress đến muộn; UI thay nội dung cùng một assistant message ID. Không để Promise resolve bằng câu tạm vì sẽ làm mất trạng thái chờ.
 
-## Khi dùng cùng WordPress và Tailwind
+Nếu gateway chỉ trả một JSON cuối cùng, UI dùng loading chung và vẫn render kết quả. NestJS sở hữu vòng tool; trình duyệt không tự gọi tồn kho/bảng size để hoàn tất vòng AI. Host chịu trách nhiệm timeout HTTP và chuẩn hóa lỗi; không gửi raw exception ra UI.
 
-Gói là module React để nhóm phát triển tích hợp, chưa phải plugin WordPress cài trực tiếp. Nếu dùng trên Flatsome, nhóm Web cần mount root và bundle qua plugin/child theme, có cách tắt/rollback. Không copy toàn bộ `demo/src/styles.css`, wrapper iframe hoặc Tailwind Preflight lên site.
+## Các callback hành động — contract đề xuất
 
-Namespace CSS ngăn stylesheet của chatbot làm đổi các phần tử ngoài widget. CSS global của host vẫn có thể tác động vào bên trong chatbot, đặc biệt quy tắc `!important`; chưa có Shadow DOM. Cần kiểm lại font, button, headings, ảnh và focus trên staging thực tế. Gói khai báo Open Sans/Segoe UI/Arial nhưng không tải font ngoài.
+```ts
+interface ChatActionServices {
+  loadSizeChart?: (productCode: string, options: { signal: AbortSignal }) => Promise<SizeChart>
+  confirmOrder?: (order: DraftOrderData, options: {
+    signal: AbortSignal; requestId: string
+  }) => Promise<{ status: 'confirmed'; orderId: string }>
+  requestHandoff?: (options: {
+    signal: AbortSignal; requestId: string
+  }) => Promise<{ status: 'accepted' | 'pending'; referenceId?: string }>
+  contacts?: { hotline?: string; zaloUrl?: string }
+}
+```
 
-Kiểm trên trang chủ, danh mục, trang sản phẩm, menu/quick view/cart/sticky CTA và các nút liên hệ nổi. Điều chỉnh offset/z-index để không che điều khiển mua hàng. Kiểm điện thoại thật, bàn phím ảo, Safari/Firefox và screen reader trước nghiệm thu; phạm vi kiểm tự động ghi riêng trong VERIFICATION.md.
+- **Bảng size:** Task 8 hiện chỉ trả `show_size_chart`. Host cấp `chart` hoặc loader có nguồn. Không có dữ liệu thì hiện chờ bổ sung; mock có nhãn rõ.
+- **Xác nhận đơn:** `/api/orders/confirm` chỉ là chuỗi được Task 8 trả về, chưa có hợp đồng HTTP được cung cấp. Widget không fetch chuỗi này. Callback phải xác thực, kiểm giá/kho và idempotency ở Backend. UI yêu cầu đơn DRAFT đầy đủ chi phí, mã, size/màu và `expires_at` hợp lệ còn hạn. ACK đề xuất cần trả đúng `orderId` đã gửi; nếu hệ thống tạo ID mới cần thống nhất mapper/correlation trước.
+- **Thời hạn:** `expires_at` là phần mở rộng đề xuất. Không khởi động 15 phút mới từ `hold_minutes` mỗi lần render/retry; duration đơn thuần chưa chứng minh có reservation. Backend cần trả thời điểm hệ thống hoặc cách đồng bộ giờ; đồng hồ UI không thay kiểm hạn ở server.
+- **Chống lặp:** state xác nhận dùng chung theo `order_id` trong một widget; retry giữ action request ID. Backend vẫn phải chống lặp nhiều tab, reload và kết quả timeout không rõ đã thành công hay chưa.
+- **Nhân viên:** chỉ hiện tiếp nhận khi callback ACK hợp lệ. `pending` không đồng nghĩa nhân viên đã kết nối. Không có contact thì hiện chờ bổ sung; không tạo số điện thoại/Zalo giả. Hotline được kiểm sau khi bỏ phân cách.
+
+Ảnh `image_url`/alt/mô tả, bảng `chart`, trích đoạn `policy_source.content` và `expires_at` chưa được schema Task 8 tối thiểu bảo đảm. Cần nhóm Web/Backend/AI Data duyệt các phần mở rộng này. NLU hiện giới hạn mã SP 1–3 chữ + 2–4 số; form chỉ phản ánh giới hạn đó, SKU `DA06860` cần Backend cập nhật.
+
+## Phiên, tương tác và khả năng sử dụng
+
+Phiên chỉ trong memory; đóng giữ draft/pending/history/action state, unmount/reload xóa. Không lưu số đo vào localStorage. Retry không tạo hai user message; form/chip gửi qua cùng hook và không xóa draft khác. Enter gửi, Shift+Enter xuống dòng, chặn Enter khi IME đang composition trong composer.
+
+Desktop panel không modal; mobile dưới 640px full-screen, khóa body và làm các body sibling inert, phục hồi nguyên trạng khi đóng/unmount. Có safe area, visualViewport, focus trap mobile và focus về launcher khi đóng. Modal con dùng native dialog, Escape chỉ đóng modal con. Host cần phối hợp modal manager khi callback mở sản phẩm/modal ngoài widget; không mount nhiều widget hoặc chồng modal không điều phối.
+
+Thông báo chờ/phản hồi dùng live region; lỗi có chữ và hành động phục hồi. Không kéo người đang đọc tin cũ xuống cuối; có nút xem phản hồi mới kể cả khi final thay message chờ. Kiểm tra thực tế và giới hạn trình duyệt được ghi tại [VERIFICATION.md](VERIFICATION.md).

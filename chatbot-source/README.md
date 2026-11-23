@@ -1,89 +1,89 @@
-# Source riêng của chatbot For Her
+# Chatbot For Her — source riêng v0.2.0
 
-Người bàn giao: **Nguyễn Đặng Xuân Phát**, Task 8.2. Ngày: **22/11/2026**.
+Nguyễn Đặng Xuân Phát · AI Frontend · Task 8.2 · cập nhật **23/11/2026** theo review Trần Phú Quốc.
 
-Gói này chỉ chứa widget hội thoại AI và các phần cần để tích hợp vào website. Đã tách khỏi trang thời trang minh họa, iframe forhershop.vn, toolbar chọn kịch bản, khoảng trống 480px của wrapper và popup chi tiết sản phẩm của bản thử. Không sửa hoặc triển khai lên website thật.
+Gói React/TypeScript này chỉ chứa chatbot, các kiểu dữ liệu, adapter và mock. Không kèm trang thời trang thử, iframe website, màn hình chọn kịch bản hoặc Backend. Bản v0.1.0 được giữ riêng để đối chiếu.
 
-## Thành phần
+## Đã bổ sung
 
-```text
-src/
-├── index.ts                       Public exports
-├── ForHerChatbot.tsx               Mở đóng, breakpoint, portal và inert nền mobile
-├── components/
-│   ├── SalesAssistantWidget.tsx    Launcher, panel, hội thoại, thẻ, lỗi, composer
-│   └── MockDataContext.ts          Nhãn dữ liệu giả lập hoặc dữ liệu đã kết nối
-├── chat/useChat.ts                Phiên trong memory, gửi, retry và AbortSignal
-├── types/chat.ts                  Kiểu domain và contract API đề xuất
-├── mock/index.ts                  Adapter giả lập riêng, không gọi AI hoặc HTTP
-├── assets/                        Ba SVG minh họa cho mock
-└── styles.css                     CSS chatbot với namespace fh-chatbot
-dist/                             Bundle ESM, CSS, TypeScript declarations đã build
-examples/MinimalUsage.tsx          Cách nhúng component vào ứng dụng React hiện có
-INTEGRATION.md                    Props, callback, API và lưu ý khi nhúng
-VERIFICATION.md                   Kết quả kiểm tra riêng của bản tách
-```
+- Đủ 7 `ui_components`: sản phẩm, kết quả size, form số đo, đơn nháp, nguồn chính sách, gợi ý nhanh và chuyển nhân viên.
+- Adapter nhận đúng tên trường snake_case của Task 8, kiểm dữ liệu và URL trước khi render.
+- `need_backend_data` hiển thị lời tạm và ba chấm; phản hồi cuối thay cùng tin nhắn. Browser không thực hiện tool của AI.
+- Form điền sẵn số đo, gửi thành câu tiếng Việt; quick replies ở chân panel gửi bằng một chạm.
+- Modal bảng size và hỗ trợ, trạng thái lỗi/thử lại, đồng hồ theo thời điểm hết hạn, chống xác nhận trùng theo mã đơn trong cùng phiên.
+- Desktop panel nổi, mobile toàn màn hình, composer theo visual viewport; giữ hội thoại trong memory khi đóng/mở lại.
 
-Các component UI con hiện cùng một file; không cần tách mỗi component thành file để dùng gói này. Icon là SVG inline, không cần thư viện icon. Gói không có trang chủ, index.html, dev server hoặc giao diện bản thử riêng.
+Hotline/Zalo, API đặt hàng và dữ liệu bảng size thật **chưa được cung cấp**. Theo yêu cầu của Phát, các thao tác này có mẫu mô phỏng để thử UI. Chưa tạo đơn, giữ hàng hoặc chuyển nhân viên thật.
 
-## Dùng trong ứng dụng React hiện có
+## Nhúng vào ứng dụng React
 
-Yêu cầu React/React DOM **19.x**; build source cần Node **>=22.12.0**. Đây là phiên bản phù hợp prototype hiện có; chưa kiểm React 18. Từ project Web, cài package bằng đường dẫn tới thư mục đã giải nén, ví dụ:
+Yêu cầu **React/React DOM 19.x**. Build source cần Node **>=22.12.0**. ZIP có sẵn `dist/`, không có `node_modules`.
+
+Từ project Web:
 
 ```powershell
 npm install ../chatbot-source
 ```
 
-Sau đó thêm vào app shell một lần:
-
 ```tsx
 import { useMemo } from 'react'
-import { ForHerChatbot } from '@for-her/ai-sales-assistant'
-import { createMockAdapter } from '@for-her/ai-sales-assistant/mock'
+import { ForHerChatbot, type ProductSuggestion } from '@for-her/ai-sales-assistant'
+import { createTask8MockAdapter, createMockActions } from '@for-her/ai-sales-assistant/mock'
 import '@for-her/ai-sales-assistant/style.css'
 
-export function Chatbot() {
-  const adapter = useMemo(() => createMockAdapter(() => 'auto', () => 650), [])
-
-  return <ForHerChatbot
-    adapter={adapter}
-    onViewProduct={product => {
-      // Thay bằng callback/router sản phẩm của Website.
-      console.info('Sản phẩm được chọn', product.id)
-    }}
-  />
+export function WebsiteAssistant({ onViewProduct }: {
+  onViewProduct: (product: ProductSuggestion) => void
+}) {
+  const adapter = useMemo(() => createTask8MockAdapter(), [])
+  const actions = useMemo(() => createMockActions(), [])
+  return <ForHerChatbot adapter={adapter} actions={actions}
+    onViewProduct={onViewProduct} dataMode="mock" />
 }
 ```
 
-Callback mẫu trên chỉ minh họa API tích hợp, chưa mở trang sản phẩm. Nhóm Web phải nối `onViewProduct` với router hoặc hành động chi tiết thật. Component không tự tạo URL, thêm giỏ hàng hay đặt hàng. Callback nhận đúng object của thẻ vừa bấm, tránh lấy dữ liệu cũ khi ID xuất hiện nhiều lần.
+Host phải nối `onViewProduct` với router hoặc modal sản phẩm thật. Gói không tạo liên kết sản phẩm giả. Mount một widget trong app shell. Khi host mở modal sản phẩm trên mobile, phối hợp với vùng nền inert/modal manager; trang review cục bộ có ví dụ portal cùng widget.
 
-Nếu muốn sửa trực tiếp source, copy toàn bộ `src/` vào project Web rồi import `ForHerChatbot` và `styles.css` theo đường dẫn mới. Với Vite, giữ khai báo `vite/client` để TypeScript nhận SVG; nếu dùng bundler khác, cấu hình loader SVG tương ứng. Không copy stylesheet của demo cũ.
-
-## Build lại
-
-Trong thư mục này:
+## Build source
 
 ```powershell
 npm.cmd ci
 npm.cmd run build
+npm.cmd run typecheck:examples
+npm.cmd run test:contract
 ```
 
-Lệnh build kiểm TypeScript, tạo ESM/CSS và khai báo kiểu vào `dist/`. React và React DOM là peer dependencies, không đóng lại một bản React bên trong widget. ZIP đã kèm `dist/`, nhưng không kèm `node_modules`; máy khác cần cài dependency khi sửa/build source.
+Build xuất ESM, CSS và declarations vào `dist/`. Cần copy **toàn bộ dist**, gồm shared chunks; React/React DOM được external. CSS dùng namespace `.fh-chatbot`, Tailwind **4.3.5** với prefix `fh:`, không nạp Preflight; Lucide **1.77.0** được tree-shake vào bundle. Khi dùng dist, host không cần thêm Tailwind plugin. Khi copy source để tự build, giữ plugin `@tailwindcss/vite` hoặc tích hợp pipeline Tailwind tương đương.
 
-## Dữ liệu giả lập
+## Dữ liệu mô phỏng và cách thử
 
-Mock adapter là entry riêng `@for-her/ai-sales-assistant/mock`; không import nó thì bundle ứng dụng không cần dùng mock. Ảnh SVG được bundle thành data URL, không phụ thuộc `/assets/` của website và không tải ảnh từ forhershop.vn.
+`createTask8MockAdapter(getScenario?, getDelay?)` dùng envelope Task 8 thực tế với fixture giả. `TASK8_SCENARIOS` cung cấp các giá trị: `auto`, `all_components`, `measurement`, `backend_size`, `order`, `order_expired`, `order_no_expiry`, `policy`, `handoff`, `fallback`, `network_error`, `partial`.
 
-Các kịch bản: `auto`, `products`, `single`, `text_only`, `empty`, `product_error`, `network_error`, `timeout`, `partial`, `long_reply`, `fallback`, `slow`. Đổi giá trị callback truyền vào `createMockAdapter` trước khi gửi lượt mới để thử. Retry giữ scenario của request cũ. Network/timeout lỗi lần đầu, retry cùng ID trả kết quả. `partial` cố ý có ảnh hỏng để kiểm placeholder.
+- `auto`: hỏi “Tư vấn size” → bổ sung cân nặng và một vòng → chờ tra cứu → xem size mẫu M. Không phải NLU hay quy tắc tư vấn thật.
+- `all_components`: thử đủ 7 loại khối trong một phản hồi.
+- `network_error`: lần đầu lỗi, retry cùng request ID thành công.
+- `order` + `createMockActions({ failOrderOnce: true })`: thử lỗi xác nhận rồi thử lại; không tạo đơn thật.
+- `order_expired` / `order_no_expiry`: khóa xác nhận khi hết hạn hoặc chưa có thời điểm được xác nhận.
+- `handoff` + `createMockActions({ failHandoffOnce: true })`: thử tiếp nhận mẫu, lỗi và retry; không có kênh liên hệ giả.
+- `partial`: giá/ảnh/thuộc tính thiếu không bị suy thành giá 0 hay hết hàng.
 
-Toàn bộ sản phẩm, giá và phản hồi của mock là dữ liệu minh họa. `dataMode="mock"` là mặc định và giữ nhãn công khai. Chỉ dùng `dataMode="connected"` sau khi thay adapter bằng Backend cung cấp dữ liệu xác thực; prop này chỉ đổi nhãn, không tạo kết nối hay xác nhận dữ liệu.
+Entry mock cũ `createMockAdapter` và 12 kịch bản v0.1 vẫn được giữ để tương thích. Mock là entry riêng, không import thì không đưa fixture vào ứng dụng. Các SVG minh họa của mock cũ được bundle thành data URL.
 
-## Thiết kế và phạm vi
+Chỉ đổi `dataMode="connected"` sau khi thay mock bằng Backend và dịch vụ đã xác minh. Prop này chỉ đổi nhãn, không tạo kết nối hoặc xác thực dữ liệu.
 
-- Giữ hướng đỏ/trắng của bản thử For Her, chưa thay thế quyết định duyệt thương hiệu chính thức.
-- CSS chỉ áp dụng dưới `.fh-chatbot`, không có Tailwind Preflight, reset `body` hay quy tắc đổi giao diện host. Các utility nhỏ trước đây dùng Tailwind đã được khai báo cục bộ; project dùng Tailwind có thể nhúng mà không cần sửa config Tailwind.
-- Desktop/tablet là panel nổi; mobile dưới 640px mở toàn màn hình, khóa cuộn và làm nền inert. Không còn hành vi thu chiều rộng website để dành chỗ cho iframe.
-- Đóng/mở giữ hội thoại và draft trong memory của trang. Reload hoặc unmount xóa phiên; chưa có lưu dài hạn hoặc đồng bộ tài khoản.
-- Chưa kết nối Backend, AI model hoặc catalog thật. Contract FE → NestJS vẫn là đề xuất. Không đặt API key AI hoặc WooCommerce secret trong trình duyệt.
+## Cấu trúc và tài liệu
 
-Xem [INTEGRATION.md](INTEGRATION.md) trước khi tích hợp Task 13 và [VERIFICATION.md](VERIFICATION.md) cho bằng chứng của bản tách.
+```text
+src/ForHerChatbot.tsx              Portal, mobile/inert, phiên hành động
+src/components/SalesAssistantWidget.tsx
+src/components/blocks/            7 loại block + modal + trạng thái xác nhận chung
+src/chat/useChat.ts               Gửi, progress, retry, draft, history
+src/adapters/task8Adapter.ts      Kiểm tra/normalize hợp đồng Task 8
+src/types/                       Domain, block, transport và callback
+src/mock/                        Fixture và hành động giả lập
+examples/                        Mẫu nhúng React và Task 8
+dist/                            ESM/CSS/declarations đã build
+```
+
+Đọc [INTEGRATION.md](INTEGRATION.md) cho API nhúng; [TASK8_REVIEW_HANDOFF.md](TASK8_REVIEW_HANDOFF.md) cho phạm vi review và các contract cần thống nhất; [VERIFICATION.md](VERIFICATION.md) cho kết quả thực chạy. Giấy phép thư viện trong [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Chưa kết nối AI model, catalog, thanh toán hoặc Backend thật. Không đặt khóa AI/WooCommerce trong trình duyệt. Không tự lưu hội thoại hoặc số đo dài hạn; reload/unmount xóa phiên. Không deploy lên forhershop.vn.

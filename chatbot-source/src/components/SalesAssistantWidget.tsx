@@ -4,19 +4,14 @@ import type { ChatAdapter, ChatMessage as Message, ProductSuggestion, UiError } 
 import { MAX_MESSAGE_CODE_POINTS } from '../types/chat'
 import { useChat } from '../chat/useChat'
 import { MockDataContext } from './MockDataContext'
+import { ArrowUp, Check, ChevronDown, MessageCircle, Shirt, TriangleAlert, X } from 'lucide-react'
+import type { ChatActionServices } from '../types/components'
+import { ChatBlockRenderer, QuickReplies } from './blocks'
 
 type IconName = 'chat' | 'close' | 'send' | 'shirt' | 'check' | 'alert' | 'down'
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
-  const paths: Record<IconName, React.ReactNode> = {
-    chat: <path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2Z" />,
-    close: <path d="m6 6 12 12M18 6 6 18" />,
-    send: <><path d="m12 4 7 8M12 4l-7 8M12 4v17" /></>,
-    shirt: <path d="m8 4-5 3 3 5 2-1v10h8V11l2 1 3-5-5-3c-1 4-7 4-8 0Z" />,
-    check: <path d="m5 12 4 4L19 6" />,
-    alert: <><path d="m12 3 10 18H2L12 3Z" /><path d="M12 9v5m0 3v.1" /></>,
-    down: <path d="m5 9 7 7 7-7" />,
-  }
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>
+  const Component = { chat: MessageCircle, close: X, send: ArrowUp, shirt: Shirt, check: Check, alert: TriangleAlert, down: ChevronDown }[name]
+  return <Component size={size} strokeWidth={1.65} aria-hidden="true" />
 }
 
 export const formatPrice = (price: number | null) => price === null
@@ -34,7 +29,7 @@ function ProductCard({ product, onViewProduct }: { product: ProductSuggestion; o
   const mockData = useContext(MockDataContext)
   return <article className="product-card" aria-label={product.name}>
     <ProductImage product={product} />
-    <div className="min-w-0 flex-1">
+    <div className="fh:min-w-0 fh:flex-1">
       <h4 className="product-name">{product.name}</h4>
       <p className="product-price">{formatPrice(product.price)}</p>
       {product.description && <p className="product-description">{product.description}</p>}
@@ -55,34 +50,40 @@ function ProductSuggestionList({ message, sending, onViewProduct, onRetryProduct
   return <div className="suggestion-list" aria-label="Sản phẩm được gợi ý"><p className="sample-label">{mockData ? 'Sản phẩm và giá minh họa' : 'Sản phẩm được gợi ý'}</p>{message.products?.map(product => <ProductCard key={product.id} product={product} onViewProduct={onViewProduct} />)}</div>
 }
 
-function ChatMessage({ message, ...props }: { message: Message; sending: boolean; onViewProduct: (product: ProductSuggestion) => void; onRetryProducts: (message: Message) => void }) {
+function ChatMessage({ message, actions, onSend, ...props }: { message: Message; sending: boolean; actions?: ChatActionServices; onSend: (text: string) => boolean; onViewProduct: (product: ProductSuggestion) => void; onRetryProducts: (message: Message) => void }) {
   const mockData = useContext(MockDataContext)
   return <li className={`chat-message ${message.role}`} data-role={message.role} data-request-id={message.requestId} data-message-id={message.id}>
     <p className="message-author">{message.role === 'user' ? 'Bạn' : 'Trợ lý For Her'}</p>
-    <div className="message-text">{message.text}</div>
+    {message.text && <div className="message-text">{message.text}</div>}
+    {message.phase === 'pending_backend' && <div className="backend-wait" role="status"><span className="backend-dots" aria-hidden="true"><i /><i /><i /></span>Đang đối chiếu dữ liệu…</div>}
+    {message.phase === 'interrupted' && <p className="fallback-notice">Tra cứu bị gián đoạn. Bạn có thể thử lại bên dưới.</p>}
     {message.role === 'user' && message.delivery === 'failed' && <span className="delivery-label">Chưa gửi thành công</span>}
     {message.role === 'user' && message.delivery === 'pending' && <span className="delivery-label">Đang gửi</span>}
-    {message.role === 'assistant' && <><ProductSuggestionList message={message} {...props} />{message.status === 'fallback' && <p className="fallback-notice">Đang dùng câu trả lời dự phòng{mockData ? ' · mô phỏng' : ''}</p>}</>}
+    {message.role === 'assistant' && <>{message.components?.length
+      ? <ChatBlockRenderer blocks={message.components} disabled={props.sending} onSend={onSend} onViewProduct={props.onViewProduct} services={actions} />
+      : <ProductSuggestionList message={message} {...props} />}{message.status === 'fallback' && <p className="fallback-notice">Đang dùng câu trả lời dự phòng{mockData ? ' · mô phỏng' : ''}</p>}</>}
   </li>
 }
 
 const SUGGESTIONS = ['Gợi ý váy đi làm.', 'Tìm sản phẩm trong ngân sách của tôi.', 'Gợi ý cách phối đồ.']
 
-function MessageList({ messages, sending, open, onChoose, onViewProduct, onRetryProducts }: {
+function MessageList({ messages, sending, open, onChoose, onViewProduct, onRetryProducts, actions, onSend }: {
   messages: Message[]; sending: boolean; open: boolean; onChoose: (text: string) => void;
-  onViewProduct: (product: ProductSuggestion) => void; onRetryProducts: (message: Message) => void
+  onViewProduct: (product: ProductSuggestion) => void; onRetryProducts: (message: Message) => void; actions?: ChatActionServices; onSend: (text: string) => boolean
 }) {
   const mockData = useContext(MockDataContext)
   const viewport = useRef<HTMLDivElement>(null)
   const follow = useRef(true)
   const [hasUnreadBelow, setHasUnreadBelow] = useState(false)
-  const previousLength = useRef(0)
+  const previousReplies = useRef(new Map<string, string>())
   useLayoutEffect(() => {
     const node = viewport.current
     if (!node) return
     if (open && follow.current && messages.length > 0) node.scrollTop = node.scrollHeight
-    else if (messages.length > previousLength.current && messages.at(-1)?.role === 'assistant') setHasUnreadBelow(true)
-    previousLength.current = messages.length
+    else if (messages.some(message => message.role === 'assistant' &&
+      previousReplies.current.get(message.id) !== `${message.phase ?? 'complete'}:${message.text}`)) setHasUnreadBelow(true)
+    previousReplies.current = new Map(messages.filter(message => message.role === 'assistant')
+      .map(message => [message.id, `${message.phase ?? 'complete'}:${message.text}`]))
   }, [messages, sending, open])
   const scrollToLatest = () => {
     const node = viewport.current
@@ -102,8 +103,8 @@ function MessageList({ messages, sending, open, onChoose, onViewProduct, onRetry
         <div className="quick-replies" aria-label="Câu hỏi gợi ý">{SUGGESTIONS.map(text => <button key={text} onClick={() => onChoose(text)}>{text}</button>)}</div>
         {mockData && <p className="welcome-disclosure">Bản mẫu sử dụng dữ liệu giả lập.<br />Không thực hiện đặt hàng hoặc thanh toán.</p>}
       </div>}
-      <ol className="message-list" role="log" aria-label="Tin nhắn" aria-live="off">{messages.map(message => <ChatMessage key={message.id} message={message} sending={sending} onViewProduct={onViewProduct} onRetryProducts={onRetryProducts} />)}</ol>
-      {sending && <div className="loading-row" aria-hidden="true"><span className="loading-pulse" /><span>Đang xử lý câu hỏi…</span></div>}
+      <ol className="message-list" role="log" aria-label="Tin nhắn" aria-live="off">{messages.map(message => <ChatMessage key={message.id} message={message} sending={sending} onViewProduct={onViewProduct} onRetryProducts={onRetryProducts} actions={actions} onSend={onSend} />)}</ol>
+      {sending && !messages.some(message => message.phase === 'pending_backend') && <div className="loading-row" aria-hidden="true"><span className="loading-pulse" /><span>Đang xử lý câu hỏi…</span></div>}
     </div>
     {hasUnreadBelow && <button className="latest-button" onClick={scrollToLatest}><Icon name="down" size={16} />Xem phản hồi mới</button>}
   </div>
@@ -145,8 +146,8 @@ function ChatComposer({ value, sending, onChange, onSubmit, inputRef }: {
   </form>
 }
 
-export function SalesAssistantWidget({ adapter, open, mobile, onOpenChange, onViewProduct, notice }: {
-  adapter: ChatAdapter; open: boolean; mobile: boolean; onOpenChange: (open: boolean) => void; onViewProduct: (product: ProductSuggestion) => void; notice?: string
+export function SalesAssistantWidget({ adapter, actions, open, mobile, onOpenChange, onViewProduct, notice }: {
+  adapter: ChatAdapter; actions?: ChatActionServices; open: boolean; mobile: boolean; onOpenChange: (open: boolean) => void; onViewProduct: (product: ProductSuggestion) => void; notice?: string
 }) {
   const mockData = useContext(MockDataContext)
   const panelId = useId()
@@ -158,11 +159,15 @@ export function SalesAssistantWidget({ adapter, open, mobile, onOpenChange, onVi
   const heading = useRef<HTMLHeadingElement>(null)
   const panel = useRef<HTMLElement>(null)
   const [unread, setUnread] = useState(0)
-  const lastCount = useRef(0)
+  const completedIds = useRef(new Set<string>())
+  const latestAssistant = [...chat.messages].reverse().find(message => message.role === 'assistant' && message.phase !== 'pending_backend' && message.phase !== 'interrupted')
+  const quickOptions = latestAssistant?.components?.flatMap(block => block.type === 'quick_replies' ? block.data.options : []) ?? []
   useEffect(() => {
-    if (chat.messages.length > lastCount.current && chat.messages.at(-1)?.role === 'assistant' && !open) setUnread(value => value + 1)
+    const complete = chat.messages.filter(message => message.role === 'assistant' && message.phase !== 'pending_backend' && message.phase !== 'interrupted')
+    const added = complete.filter(message => !completedIds.current.has(message.id)).length
+    if (added && !open) setUnread(value => value + added)
     if (open) setUnread(0)
-    lastCount.current = chat.messages.length
+    completedIds.current = new Set(complete.map(message => message.id))
   }, [chat.messages, open])
   useEffect(() => {
     if (!open) return
@@ -193,9 +198,10 @@ export function SalesAssistantWidget({ adapter, open, mobile, onOpenChange, onVi
   const choose = (text: string) => { chat.setDraft(text); input.current?.focus() }
   const onPanelKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.nativeEvent.isComposing || event.keyCode === 229) return
+    if (event.target instanceof Element && event.target.closest('dialog[open]')) return
     if (event.key === 'Escape') { event.preventDefault(); close() }
     if (!mobile || event.key !== 'Tab') return
-    const focusable = Array.from(panel.current?.querySelectorAll<HTMLElement>('button:not([disabled]),textarea,[tabindex="0"]') ?? []).filter(node => node.offsetParent !== null)
+    const focusable = Array.from(panel.current?.querySelectorAll<HTMLElement>('button:not([disabled]),textarea,input:not([disabled]),select:not([disabled]),a[href],[tabindex="0"]') ?? []).filter(node => node.offsetParent !== null)
     const first = focusable[0]; const last = focusable.at(-1)
     if (event.shiftKey && (document.activeElement === first || document.activeElement === heading.current)) { event.preventDefault(); last?.focus() }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() }
@@ -205,9 +211,10 @@ export function SalesAssistantWidget({ adapter, open, mobile, onOpenChange, onVi
       <Icon name={open ? 'close' : 'chat'} /><span>{open ? 'Thu gọn' : 'Tư vấn cùng AI'}</span>{unread > 0 && <span className="unread-count" aria-label={`${unread} phản hồi mới`}>{unread}</span>}
     </button>
     <section id={panelId} className="chat-panel" ref={panel} role="dialog" aria-labelledby={titleId} aria-describedby={roleId} aria-modal={mobile || undefined} hidden={!open} onKeyDown={onPanelKeyDown}>
-      <header className="chat-header"><div className="assistant-symbol"><Icon name="chat" size={24} /></div><div className="min-w-0 flex-1"><h2 id={titleId} ref={heading} tabIndex={-1}>AI Sales Assistant</h2><p id={roleId}>Tư vấn sản phẩm &amp; phong cách</p></div><button className="icon-button" onClick={close} aria-label="Đóng trò chuyện"><Icon name="close" /></button></header>
+      <header className="chat-header"><div className="assistant-symbol"><Icon name="chat" size={24} /></div><div className="fh:min-w-0 fh:flex-1"><h2 id={titleId} ref={heading} tabIndex={-1}>AI Sales Assistant</h2><p id={roleId}>Tư vấn sản phẩm &amp; phong cách</p></div><button className="icon-button" onClick={close} aria-label="Đóng trò chuyện"><Icon name="close" /></button></header>
       {(notice || mockData) && <div className="demo-strip">{notice ?? 'Bản mẫu Task 8.2 · dữ liệu giả lập'}</div>}
-      <MessageList messages={chat.messages} sending={chat.sending} open={open} onChoose={choose} onViewProduct={onViewProduct} onRetryProducts={chat.retryProducts} />
+      <MessageList messages={chat.messages} sending={chat.sending} open={open} onChoose={choose} onViewProduct={onViewProduct} onRetryProducts={chat.retryProducts} actions={actions} onSend={chat.sendText} />
+      <QuickReplies options={quickOptions} disabled={chat.sending} onSend={chat.sendText} />
       <ChatStatus error={chat.error} sending={chat.sending} retryAvailable={chat.retryAvailable} onRetry={chat.retry} />
       <ChatComposer value={chat.draft} sending={chat.sending} onChange={chat.setDraft} onSubmit={chat.send} inputRef={input} />
     </section>

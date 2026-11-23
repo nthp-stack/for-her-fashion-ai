@@ -11,6 +11,7 @@ export type ChatRole = 'user' | 'assistant';
 
 export interface ProductSuggestion {
   id: string;
+  code?: string;
   name: string;
   imageUrl: string | null;
   imageAlt: string;
@@ -38,6 +39,9 @@ export interface ChatMessage {
   status?: ChatStatus;
   products?: ProductSuggestion[];
   productResult?: ProductResult;
+  components?: import('./components').ChatBlock[];
+  phase?: 'pending_backend' | 'complete' | 'interrupted';
+  handoff?: boolean;
 }
 
 export interface ChatHistoryTurn {
@@ -56,7 +60,7 @@ export interface ChatRequest {
   context?: Record<string, unknown>;
 }
 
-/** need_backend_data belongs to NestJS orchestration, not to the renderer. */
+/** Final statuses. need_backend_data is a separate gateway progress event. */
 export type ChatStatus =
   | 'success'
   | 'need_more_info'
@@ -97,10 +101,19 @@ export interface ChatResponse {
   quickReplies?: string[];
   /** A fallback may still have usable replyText and an accompanying public error. */
   error?: UiError;
+  components?: import('./components').ChatBlock[];
+}
+
+export interface ChatProgress {
+  requestId: string;
+  status: 'need_backend_data';
+  replyText: string;
 }
 
 export interface ChatSendOptions {
   signal: AbortSignal;
+  /** Gateway progress only. The browser never executes AI tool_calls. */
+  onProgress?: (progress: ChatProgress) => void;
 }
 
 export interface ChatAdapter {
