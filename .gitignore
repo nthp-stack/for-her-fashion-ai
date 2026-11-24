@@ -2,6 +2,7 @@
 # Environment variables
 .env
 .env.*
+!.env.example
 
 # Python virtual environments
 .venv/
@@ -24,3 +25,9 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+
+# Python virtual environments
+.venv/
+.venv-1/
+.venv_backup/
+venv/
