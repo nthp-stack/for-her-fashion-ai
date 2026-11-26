@@ -213,7 +213,7 @@ Các tiêu chí được xây dựng theo định dạng **Given - When - Then**
 
 ---
 
-## 5. KẾ HỢP KIỂM THỬ & MA TRẬN PHÊ DUYỆT NGHIỆM THU
+## 5. KẾT HỢP KIỂM THỬ & MA TRẬN PHÊ DUYỆT NGHIỆM THU
 
 ### 5.1. Bộ Kịch bản Kiểm thử Nghiệm thu (Test Scenarios Matrix)
 Để kết luận Task 9 hoàn thành, hệ thống phải vượt qua bài kiểm tra tự động và thủ công trên ma trận 21+ kịch bản hội thoại chuẩn hóa (kế thừa từ `tests/scenarios.json` và bổ sung các ca biên):
