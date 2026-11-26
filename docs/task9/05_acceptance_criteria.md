@@ -231,15 +231,4 @@ Các tiêu chí được xây dựng theo định dạng **Given - When - Then**
 - **Thời gian phản hồi P95:** Không vượt quá **3.0 giây** trong môi trường kiểm thử.
 
 ---
-
-## 6. KÝ DUYỆT & XÁC NHẬN BÀN GIAO
-
-| Vai Trò | Người Phụ Trách | Ý Kiến / Đánh Giá | Chữ Ký / Trạng Thái |
-| :--- | :--- | :--- | :--- |
-| **AI Business Analyst (Lập tiêu chí)** | **Trần Phú Quốc** | Tài liệu phản ánh chính xác ranh giới Task 9, bám sát MVP Task 1 và bảo vệ chất lượng bàn giao. | *Đã ký (26/11/2026)* |
-| **AI Engineer (Thực hiện Task 9)** | **Đặng Ngọc Anh Đức** | Tiếp nhận đầy đủ danh mục chức năng và tiêu chí AC để hoàn thiện mã nguồn và kịch bản chạy thử nghiệm. | *Chờ xác nhận* |
-| **AI Technical Lead (Thẩm định kỹ thuật)** | **Trần Hữu Lợi** | Xác nhận tính tương thích với Pipeline & Prompt design đã bàn giao tại Task 8. | *Chờ xác nhận* |
-| **Project Manager (Phê duyệt phạm vi)** | **Nguyễn Văn A** | Đồng thuận chuyển các hạng mục phức tạp (WooCommerce live, CRM, ML Recommender) sang Phase sau. | *Chờ phê duyệt* |
-
----
 *Tài liệu được lưu trữ chính thức tại kho lưu trữ dự án: `docs/task9/05_acceptance_criteria.md`.*
