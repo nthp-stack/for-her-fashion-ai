@@ -2,7 +2,7 @@
   "dataset": "ForHer Fashion - AI Sales Assistant sample dataset (15 products)",
   "version": "2.10",
   "generatedAt": "2026-11-26T13:40:00+07:00",
-  "description": "Bộ dữ liệu sản phẩm mẫu ForHer phục vụ kiểm thử AI Sales Assistant. Phiên bản 2.7 loại bỏ các phần mô tả schema, giới hạn dữ liệu và báo cáo kiểm định SKU khỏi JSON; nội dung mô tả được chuyển sang tài liệu DOC. Đã chuẩn hóa tên trường số đo, quan hệ bảng size dùng chung và bổ sung các dòng XL ước tính có ghi chú. Bản cập nhật: hiệu chỉnh vòng 2 tối đa size S của chartId 15 từ 76 cm thành 66 cm theo yêu cầu. Phiên bản 2.9: hoàn thiện các dòng XL còn thiếu và đồng bộ ghi chú bảng size. Phiên bản 2.10: đồng bộ test scenarios với bảng size đã hiệu chỉnh, bổ sung kiểm thử XL ước tính và cập nhật ghi chú chất lượng dữ liệu.",
+  "description": "Bộ dữ liệu sản phẩm mẫu ForHer phục vụ kiểm thử AI Sales Assistant.",
   "selection": {
     "productCount": 15,
     "variantCount": 169,
