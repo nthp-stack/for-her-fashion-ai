@@ -1,6 +1,6 @@
 # UI/UX Task 9 — Nguyễn Đặng Xuân Phát
 
-Bộ thiết kế chuẩn được lưu tại [ui-ux/HANDOFF.md](ui-ux/HANDOFF.md). File này chỉ dẫn tới bộ bàn giao, không tạo bản đặc tả trùng lặp. **Phần việc Task 9 của Phát là thiết kế mẫu; không yêu cầu lập trình Frontend hoặc tích hợp Website để hoàn thành phần thiết kế.**
+Bộ thiết kế chuẩn được lưu tại [ui-ux/HANDOFF.md](ui-ux/HANDOFF.md). File này chỉ dẫn tới bộ bàn giao, không tạo bản đặc tả trùng lặp. **Phần việc là thiết kế mẫu; không yêu cầu lập trình Frontend hoặc tích hợp Website để hoàn thành phần thiết kế.**
 
 - [Thư viện mockup/ảnh để review](ui_mockup/index.html)
 - Vị trí nút mở/cửa sổ trên khung Website minh họa: desktop [SVG chỉnh sửa được](ui_mockup/desktop-placement.svg) / [PNG](ui_mockup/desktop-placement.png), mobile [SVG chỉnh sửa được](ui_mockup/mobile-placement.svg) / [PNG](ui_mockup/mobile-placement.png)
