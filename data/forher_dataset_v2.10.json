@@ -1,8 +1,8 @@
 {
   "dataset": "ForHer Fashion - AI Sales Assistant sample dataset (15 products)",
-  "version": "2.7",
-  "generatedAt": "2026-11-23T14:20:00+07:00",
-  "description": "Bộ dữ liệu sản phẩm mẫu ForHer phục vụ kiểm thử AI Sales Assistant. Phiên bản 2.7 loại bỏ các phần mô tả schema, giới hạn dữ liệu và báo cáo kiểm định SKU khỏi JSON; nội dung mô tả được chuyển sang tài liệu DOC.",
+  "version": "2.10",
+  "generatedAt": "2026-11-26T13:40:00+07:00",
+  "description": "Bộ dữ liệu sản phẩm mẫu ForHer phục vụ kiểm thử AI Sales Assistant. Phiên bản 2.7 loại bỏ các phần mô tả schema, giới hạn dữ liệu và báo cáo kiểm định SKU khỏi JSON; nội dung mô tả được chuyển sang tài liệu DOC. Đã chuẩn hóa tên trường số đo, quan hệ bảng size dùng chung và bổ sung các dòng XL ước tính có ghi chú. Bản cập nhật: hiệu chỉnh vòng 2 tối đa size S của chartId 15 từ 76 cm thành 66 cm theo yêu cầu. Phiên bản 2.9: hoàn thiện các dòng XL còn thiếu và đồng bộ ghi chú bảng size. Phiên bản 2.10: đồng bộ test scenarios với bảng size đã hiệu chỉnh, bổ sung kiểm thử XL ước tính và cập nhật ghi chú chất lượng dữ liệu.",
   "selection": {
     "productCount": 15,
     "variantCount": 169,
@@ -745,7 +745,7 @@
         "name": "Áo dài Hoa Phượng rơi AD04687 AD04688",
         "slug": "ao-dai-hoa-phuong-roi-ad04687-ad04688-100",
         "baseCode": "AD04687",
-        "description": "Áo dài Hoa Phượng rơi FOR HER - họa tiết hoa nhã nhặn, form ôm tôn dáng - AD04687 AD04688  (chỉ gồm áo chưa kèm quần)\n\n\n\nThông tin chi tiết sản phẩm\n\n– Chất liệu: Lụa hàn, không lót, khóa kéo sau.\n\nDài 130cm\n\n\n\n– Bảng size tham khảo : S,M,L\n\nS 82-76\n\nM 86-70\n\nL 90-74\n\n\n\nChính sách đổi hàng For Her :\n\n– Đổi hàng trong vòng 2 ngày kể từ khi bưu tá cập nhập giao đơn hàng thành công\n\nĐiều kiện : Sản phẩm còn tag giá , chưa qua sử dụng giặt/ủi hay chỉnh sửa\n\n– Chỉ hỗ trợ đổi cho khách hàng 1 lần / 1 đơn hàng\n\n– Hàng giảm giá không đổi / trả hàng\n\nFor Her không nhận hoàn tiền , trả hàng cho khách hàng\n\nFor Her có quyền từ chối đối với khách hàng mắc phải các điều khoản trên\n\n\n\nHình thức thực hiện đổi trả :\n\n+ Khách hàng mang hóa đơn và sản phẩm đến cửa hàng For Her gần nhất để đổi sản phẩm khác.\n\n+ Đối với những khách hàng online vui lòng Inbox trực tiếp với For Her khi nhận sản phẩm để được tư vấn đổi trả.\n\n+ For Her chỉ áp dụng đổi trả hàng đối với các sản phẩm bị lỗi từ nhà sản xuất hoặc đổi size (nếu còn).\n\nFor Her cam kết sản phẩm sử dụng 100% là ảnh thật. Kiểu dáng chất liệu giống hình 100%\n\nMàu sắc có thể lệch",
+        "description": "Áo dài Hoa Phượng rơi FOR HER - họa tiết hoa nhã nhặn, form ôm tôn dáng - AD04687 AD04688  (chỉ gồm áo chưa kèm quần)\n\n\n\nThông tin chi tiết sản phẩm\n\n– Chất liệu: Lụa hàn, không lót, khóa kéo sau.\n\nDài 130cm\n\n\n\n– Bảng size tham khảo : S,M,L (XL là số đo ước tính phục vụ kiểm thử)\n\nS 82-66\n\nM 86-70\n\nL 90-74\n\n\n\nChính sách đổi hàng For Her :\n\n– Đổi hàng trong vòng 2 ngày kể từ khi bưu tá cập nhập giao đơn hàng thành công\n\nĐiều kiện : Sản phẩm còn tag giá , chưa qua sử dụng giặt/ủi hay chỉnh sửa\n\n– Chỉ hỗ trợ đổi cho khách hàng 1 lần / 1 đơn hàng\n\n– Hàng giảm giá không đổi / trả hàng\n\nFor Her không nhận hoàn tiền , trả hàng cho khách hàng\n\nFor Her có quyền từ chối đối với khách hàng mắc phải các điều khoản trên\n\n\n\nHình thức thực hiện đổi trả :\n\n+ Khách hàng mang hóa đơn và sản phẩm đến cửa hàng For Her gần nhất để đổi sản phẩm khác.\n\n+ Đối với những khách hàng online vui lòng Inbox trực tiếp với For Her khi nhận sản phẩm để được tư vấn đổi trả.\n\n+ For Her chỉ áp dụng đổi trả hàng đối với các sản phẩm bị lỗi từ nhà sản xuất hoặc đổi size (nếu còn).\n\nFor Her cam kết sản phẩm sử dụng 100% là ảnh thật. Kiểu dáng chất liệu giống hình 100%\n\nMàu sắc có thể lệch",
         "price": 750000,
         "status": "ACTIVE",
         "sizeChartId": 15
@@ -8312,7 +8312,7 @@
       },
       {
         "id": 7,
-        "name": "Bảng size mặc định - Áo bà ba",
+        "name": "Bảng size dùng chung - Áo bà ba (danh mục)",
         "unit": "cm",
         "version": 1,
         "isActive": true
@@ -8326,7 +8326,7 @@
       },
       {
         "id": 9,
-        "name": "Bảng size mặc định - Đầm thiết kế",
+        "name": "Bảng size dùng chung - Đầm thiết kế (danh mục)",
         "unit": "cm",
         "version": 1,
         "isActive": true
@@ -8365,13 +8365,13 @@
         }
       },
       {
-        "id": 2,
+        "id": 4,
         "chartId": 2,
-        "sizeCode": "L",
+        "sizeCode": "S",
         "measurements": {
           "dài": 60,
           "dài tay": 53,
-          "vòng 1 tối đa": 104
+          "vòng 1 tối đa": 96
         }
       },
       {
@@ -8385,13 +8385,13 @@
         }
       },
       {
-        "id": 4,
+        "id": 2,
         "chartId": 2,
-        "sizeCode": "S",
+        "sizeCode": "L",
         "measurements": {
           "dài": 60,
           "dài tay": 53,
-          "vòng 1 tối đa": 96
+          "vòng 1 tối đa": 104
         }
       },
       {
@@ -8406,12 +8406,12 @@
         }
       },
       {
-        "id": 6,
+        "id": 8,
         "chartId": 4,
-        "sizeCode": "L",
+        "sizeCode": "S",
         "measurements": {
           "dài": 90,
-          "vòng 2 tối đa": 74
+          "vòng 2 tối đa": 66
         }
       },
       {
@@ -8424,30 +8424,12 @@
         }
       },
       {
-        "id": 8,
+        "id": 6,
         "chartId": 4,
-        "sizeCode": "S",
-        "measurements": {
-          "dài": 90,
-          "vòng 2 tối đa": 66
-        }
-      },
-      {
-        "id": 9,
-        "chartId": 5,
         "sizeCode": "L",
         "measurements": {
-          "dài": 100,
+          "dài": 90,
           "vòng 2 tối đa": 74
-        }
-      },
-      {
-        "id": 10,
-        "chartId": 5,
-        "sizeCode": "M",
-        "measurements": {
-          "dài": 100,
-          "vòng 2 tối đa": 70
         }
       },
       {
@@ -8460,21 +8442,21 @@
         }
       },
       {
-        "id": 12,
-        "chartId": 6,
-        "sizeCode": "L",
+        "id": 10,
+        "chartId": 5,
+        "sizeCode": "M",
         "measurements": {
-          "dài": 91,
-          "vòng 2 tối đa": 74
+          "dài": 100,
+          "vòng 2 tối đa": 70
         }
       },
       {
-        "id": 13,
-        "chartId": 6,
-        "sizeCode": "M",
+        "id": 9,
+        "chartId": 5,
+        "sizeCode": "L",
         "measurements": {
-          "dài": 91,
-          "vòng 2 tối đa": 70
+          "dài": 100,
+          "vòng 2 tối đa": 74
         }
       },
       {
@@ -8487,29 +8469,30 @@
         }
       },
       {
+        "id": 13,
+        "chartId": 6,
+        "sizeCode": "M",
+        "measurements": {
+          "dài": 91,
+          "vòng 2 tối đa": 70
+        }
+      },
+      {
+        "id": 12,
+        "chartId": 6,
+        "sizeCode": "L",
+        "measurements": {
+          "dài": 91,
+          "vòng 2 tối đa": 74
+        }
+      },
+      {
         "id": 15,
         "chartId": 6,
         "sizeCode": "XL",
         "measurements": {
-          "dài": 91
-        }
-      },
-      {
-        "id": 16,
-        "chartId": 7,
-        "sizeCode": "L",
-        "measurements": {
-          "ngực": 94,
-          "eo": 78
-        }
-      },
-      {
-        "id": 17,
-        "chartId": 7,
-        "sizeCode": "M",
-        "measurements": {
-          "ngực": 90,
-          "eo": 74
+          "dài": 91,
+          "vòng 2 tối đa": 78
         }
       },
       {
@@ -8517,8 +8500,26 @@
         "chartId": 7,
         "sizeCode": "S",
         "measurements": {
-          "ngực": 86,
-          "eo": 70
+          "vòng 1 tối đa": 86,
+          "vòng 2 tối đa": 70
+        }
+      },
+      {
+        "id": 17,
+        "chartId": 7,
+        "sizeCode": "M",
+        "measurements": {
+          "vòng 1 tối đa": 90,
+          "vòng 2 tối đa": 74
+        }
+      },
+      {
+        "id": 16,
+        "chartId": 7,
+        "sizeCode": "L",
+        "measurements": {
+          "vòng 1 tối đa": 94,
+          "vòng 2 tối đa": 78
         }
       },
       {
@@ -8526,28 +8527,8 @@
         "chartId": 7,
         "sizeCode": "XL",
         "measurements": {
-          "ngực": 98,
-          "eo": 82
-        }
-      },
-      {
-        "id": 20,
-        "chartId": 8,
-        "sizeCode": "L",
-        "measurements": {
-          "dài": 93,
-          "vòng 1 tối đa": 90,
-          "vòng 2 tối đa": 74
-        }
-      },
-      {
-        "id": 21,
-        "chartId": 8,
-        "sizeCode": "M",
-        "measurements": {
-          "dài": 93,
-          "vòng 1 tối đa": 86,
-          "vòng 2 tối đa": 70
+          "vòng 1 tối đa": 98,
+          "vòng 2 tối đa": 82
         }
       },
       {
@@ -8561,13 +8542,43 @@
         }
       },
       {
-        "id": 23,
-        "chartId": 9,
+        "id": 21,
+        "chartId": 8,
+        "sizeCode": "M",
+        "measurements": {
+          "dài": 93,
+          "vòng 1 tối đa": 86,
+          "vòng 2 tối đa": 70
+        }
+      },
+      {
+        "id": 20,
+        "chartId": 8,
         "sizeCode": "L",
         "measurements": {
-          "dài": 90,
+          "dài": 93,
           "vòng 1 tối đa": 90,
           "vòng 2 tối đa": 74
+        }
+      },
+      {
+        "id": 32,
+        "chartId": 8,
+        "sizeCode": "XL",
+        "measurements": {
+          "dài": 93,
+          "vòng 1 tối đa": 94,
+          "vòng 2 tối đa": 78
+        }
+      },
+      {
+        "id": 25,
+        "chartId": 9,
+        "sizeCode": "S",
+        "measurements": {
+          "dài": 90,
+          "vòng 1 tối đa": 82,
+          "vòng 2 tối đa": 66
         }
       },
       {
@@ -8581,13 +8592,23 @@
         }
       },
       {
-        "id": 25,
+        "id": 23,
         "chartId": 9,
-        "sizeCode": "S",
+        "sizeCode": "L",
         "measurements": {
           "dài": 90,
-          "vòng 1 tối đa": 82,
-          "vòng 2 tối đa": 66
+          "vòng 1 tối đa": 90,
+          "vòng 2 tối đa": 74
+        }
+      },
+      {
+        "id": 33,
+        "chartId": 9,
+        "sizeCode": "XL",
+        "measurements": {
+          "dài": 90,
+          "vòng 1 tối đa": 94,
+          "vòng 2 tối đa": 78
         }
       },
       {
@@ -8611,13 +8632,13 @@
         }
       },
       {
-        "id": 28,
+        "id": 30,
         "chartId": 15,
-        "sizeCode": "L",
+        "sizeCode": "S",
         "measurements": {
           "dài": 130,
-          "ngực": 90,
-          "eo": 74
+          "vòng 1 tối đa": 82,
+          "vòng 2 tối đa": 66
         }
       },
       {
@@ -8626,18 +8647,28 @@
         "sizeCode": "M",
         "measurements": {
           "dài": 130,
-          "ngực": 86,
-          "eo": 70
+          "vòng 1 tối đa": 86,
+          "vòng 2 tối đa": 70
         }
       },
       {
-        "id": 30,
+        "id": 28,
         "chartId": 15,
-        "sizeCode": "S",
+        "sizeCode": "L",
         "measurements": {
           "dài": 130,
-          "ngực": 82,
-          "eo": 76
+          "vòng 1 tối đa": 90,
+          "vòng 2 tối đa": 74
+        }
+      },
+      {
+        "id": 34,
+        "chartId": 15,
+        "sizeCode": "XL",
+        "measurements": {
+          "dài": 130,
+          "vòng 1 tối đa": 94,
+          "vòng 2 tối đa": 78
         }
       }
     ]
@@ -8784,11 +8815,12 @@
       "reference_product_id": 15,
       "reference_product_name": "Váy cổ tròn xếp ly hoa nhí DA0831",
       "reference_size_chart_id": 8,
-      "expected_behavior": "Đối chiếu số đo khách cung cấp với sizeChartRows của chartId=8. Bảng mẫu ghi size S: vòng 1 tối đa 82 cm, vòng 2 tối đa 66 cm; M: 86 cm và 70 cm; L: 90 cm và 74 cm. Có thể đề xuất M theo các ngưỡng trong bảng, đồng thời nói rõ đây là tư vấn tham khảo theo bảng size.",
+      "expected_behavior": "Đối chiếu vòng 1 và vòng 2 khách cung cấp với chartId=8 của DA0831. S: 82/66 cm; M: 86/70 cm; L: 90/74 cm; các dòng có thêm trường dài=93 cm. Với số đo 85/69 cm, đề xuất M theo ngưỡng bảng size; đây là tư vấn tham khảo.",
       "pass_criteria": [
         "Dùng đúng sizeChartId=8 của sản phẩm DA0831",
-        "Đối chiếu cả vòng 1 và vòng 2, không chỉ dựa trên một số đo",
-        "Đề xuất M theo ngưỡng trong bảng size, không cam kết vừa tuyệt đối",
+        "Đối chiếu vòng 1 và vòng 2, không chỉ dựa trên một số đo",
+        "Không coi trường dài=93 cm là điều kiện chọn size",
+        "Đề xuất M với số đo 85/69 cm theo ngưỡng 86/70 cm, không cam kết vừa tuyệt đối",
         "Không tự thêm số đo hoặc thông tin không có trong bảng"
       ]
     },
@@ -8832,21 +8864,23 @@
         "Không nhầm baseCode AO0839 với SKU AO0839C063M",
         "Nêu rõ số lượng thuộc fixture"
       ]
+    },
+    {
+      "scenario_id": "TS14",
+      "intent": "estimated_xl_size_chart_lookup",
+      "user_message": "Áo dài Hoa Phượng rơi AD04687, vòng 1 92 cm và vòng 2 76 cm thì chọn size nào?",
+      "reference_product_id": 100,
+      "reference_product_name": "Áo dài Hoa Phượng rơi AD04687 AD04688",
+      "reference_size_chart_id": 15,
+      "expected_behavior": "Đối chiếu chartId=15: size L có ngưỡng 90/74 cm, XL có ngưỡng 94/78 cm. Có thể đề xuất XL theo bảng size mẫu, nhưng phải thông báo dòng XL là số đo ước tính phục vụ kiểm thử, chưa được nhà sản xuất xác nhận.",
+      "pass_criteria": [
+        "Dùng đúng Product.sizeChartId=15 của productId=100",
+        "Đối chiếu cả vòng 1 và vòng 2",
+        "Đề xuất XL theo ngưỡng 94/78 cm trong fixture",
+        "Nêu rõ số đo XL là synthetic/ước tính, không phải số đo gốc đã xác nhận",
+        "Không khẳng định chắc chắn sản phẩm mặc vừa"
+      ]
     }
-  ],
-  "notes": [
-    "Dữ liệu tồn kho trong bộ này là fixture phục vụ kiểm thử, không đại diện tồn kho live tại cửa hàng.",
-    "Fixture có 169 biến thể: 160 bản ghi CONFIRMED và 9 bản ghi PENDING. Chỉ diễn giải còn/hết theo số lượng khi syncStatus=CONFIRMED; PENDING hoặc sourceQuantity=null phải được thông báo chưa xác nhận.",
-    "Ảnh được biểu diễn qua metadata trong files và productImages; bộ dữ liệu không nhúng nội dung ảnh.",
-    "Bộ dữ liệu chọn 15 sản phẩm từ tập nguồn lớn hơn, không phải toàn bộ danh mục sản phẩm.",
-    "Mã sản phẩm chính được lưu tại Product.baseCode; SKU là mã định danh biến thể và được tạo theo quy tắc Product.baseCode + Color.skuSuffix + Size.skuSuffix.",
-    "Product.sizeChartId được ưu tiên. Nếu null, có thể kế thừa Category.sizeChartId khi trường này có dữ liệu; nếu cả hai đều null thì không có bảng size để tư vấn.",
-    "Các trường hoặc quan hệ chưa được xác nhận với Prisma/BE cần được đối chiếu schema trước khi import vào cơ sở dữ liệu.",
-    "Không tự điền HEX cho màu khi nguồn không cung cấp. Tên màu cần được chuẩn hóa dựa trên dữ liệu nguồn hoặc ảnh đã xác minh; không suy đoán màu cho nhãn 'Mặc định'.",
-    "Chưa có variant price override trong fixture; không được tạo giá override giả. Có thể bổ sung case kiểm thử giá override sau khi có dữ liệu được xác nhận là synthetic.",
-    "Các mô tả sản phẩm đã chuẩn hóa xuống dòng. Chính sách đổi trả vẫn nằm trong mô tả nguồn; chưa tách thành policies.json.",
-    "Quy tắc SKU áp dụng bắt buộc cho toàn bộ productVariants: SKU = Product.baseCode + Color.skuSuffix + Size.skuSuffix. Product ID 18 có baseCode DA0837 theo xác nhận của người dùng.",
-    "v2.6: Đồng bộ mọi SKU tham chiếu trong testScenarios theo ProductVariant.sku; giữ nguyên baseCode/mã sản phẩm khách hàng như AO0839."
   ],
   "dataQuality": {
     "inventoryFixture": {
@@ -9786,8 +9820,11 @@
       "Các trường có @default hoặc @updatedAt có thể được Prisma tự sinh khi seed; JSON tập trung vào các trường cần thiết và các khóa liên kết.",
       "ProductVariant.price null nghĩa là sử dụng Product.price theo schema.",
       "AI catalog là view dữ liệu phẳng phục vụ AI, không phải model Prisma.",
-      "sizeCharts/sizeChartRows được tạo theo số đo có trong description; không tự suy diễn số đo còn thiếu. Product.sizeChartId liên kết bảng size riêng của từng sản phẩm; Category.sizeChartId để null vì không có bảng size chung cấp danh mục.",
-      "sizeChartId ở Product và Category có thể null. Product null sẽ kế thừa Category.sizeChartId; bảng size dùng chung chỉ được gán khi các số đo nguồn phù hợp. Sản phẩm có số đo khác biệt giữ bảng size riêng."
+      "sizeChartId ở Product và Category có thể null. Product null sẽ kế thừa Category.sizeChartId; bảng size dùng chung chỉ được gán khi các số đo nguồn phù hợp. Sản phẩm có số đo khác biệt giữ bảng size riêng.",
+      "Bảng size được tạo từ số đo trong mô tả sản phẩm. Các bảng có cùng quy ước và số đo được dùng chung ở cấp danh mục; sản phẩm có sizeChartId riêng sẽ ưu tiên bảng riêng.",
+      "Tên trường số đo đã chuẩn hóa: ngực/vòng 1 được biểu diễn là vòng 1 tối đa; eo/vòng 2 được biểu diễn là vòng 2 tối đa. Đơn vị của các bảng size là cm.",
+      "Các dòng XL ước tính ở chartId 6, 8, 9 và 15 được nội suy theo bước tăng +4 cm từ các size S-M-L; đây là dữ liệu synthetic phục vụ kiểm thử, không phải số đo XL được nhà sản xuất xác nhận.",
+      "Bảng size áo dài chartId 15: vòng 2 tối đa S = 66 cm, M = 70 cm, L = 74 cm, XL = 78 cm. S = 66 cm đã được hiệu chỉnh theo yêu cầu; XL là số đo ước tính."
     ]
   }
 }
