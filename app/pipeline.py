@@ -16,6 +16,8 @@ from dataclasses import dataclass
 from app import guard
 from app.config import Settings
 from app.llm import LLMClient, LLMContextTooLong, LLMUnavailable
+from app.modules.sales_assistant import prompt as sales_prompt
+from app.modules.sales_assistant.service import OCCASION_NOTE, SalesAssistant, search_reply
 from app.nlu import analyze
 from app.pii import PIIMasker, RegexPIIMasker, mask_obj
 from app.prompts import PROMPT_VERSION, build_system, compact_verified
@@ -42,10 +44,12 @@ class Plan:
 
 
 class Orchestrator:
-    def __init__(self, settings: Settings, llm: LLMClient, masker: PIIMasker | None = None):
+    def __init__(self, settings: Settings, llm: LLMClient, masker: PIIMasker | None = None,
+                 sales: SalesAssistant | None = None):
         self.s = settings
         self.llm = llm
         self.masker = masker if masker is not None else RegexPIIMasker()
+        self.sales = sales
 
     # ------------------------------------------------------------ public ---
     async def handle(self, req: OrchestrateRequest) -> OrchestrateResponse:
@@ -64,12 +68,20 @@ class Orchestrator:
         if ctx.product and "product_code" not in ent:
             ent["product_code"] = ctx.product.code
 
-        plan = self._plan(nlu.intent, ent, nlu.invalid, ctx, message) if message else Plan(
-            final=self._resp(T.CLARIFY, Status.need_more_info, missing=["query"]))
-        if plan.final is not None:
+        resp = None
+        if self.sales and message and not ctx.has_verified_data() and nlu.intent not in NO_LLM_INTENTS:
+            resp = self.sales.respond(message, history, nlu.intent, ent, nlu.invalid)
+            if resp is not None:
+                nlu.intent = resp.intent
+                ent = resp.entities
+                if self.llm.is_live and resp.intent == Intent.product_search and len(resp.ui_components) > 1:
+                    await self._rank_sales_results(resp, message)
+        if resp is None:
+            plan = self._plan(nlu.intent, ent, nlu.invalid, ctx, message) if message else Plan(
+                final=self._resp(T.CLARIFY, Status.need_more_info, missing=["query"]))
             resp = plan.final
-        else:
-            resp = await self._generate(nlu.intent, ent, plan, history, message)
+            if resp is None:
+                resp = await self._generate(nlu.intent, ent, plan, history, message)
         resp.request_id = req.request_id
         resp.intent = nlu.intent
         resp.entities = ent
@@ -77,6 +89,28 @@ class Orchestrator:
             resp.meta = self._meta()
         resp.meta.sanitized = sorted(set(flags))
         return resp
+
+    async def _rank_sales_results(self, response: OrchestrateResponse, message: str) -> None:
+        cards = response.ui_components
+        payload = sales_prompt.ranking_input(message, cards)
+        trim = fit_messages(sales_prompt.SYSTEM_PROMPT, [], {"role": "user", "content": payload},
+                            self.s.llm_max_input_tokens)
+        if not trim.within_budget:
+            response.meta = self._meta(fallback_reason="sales_ranking_token_budget", trim=trim)
+        else:
+            try:
+                result = await self.llm.complete(trim.messages)
+            except LLMUnavailable as exc:
+                response.meta = self._meta(llm_called=True, fallback_reason=exc.code.lower(), trim=trim)
+            else:
+                ranked = sales_prompt.validate_ranking(result.text, cards)
+                reason = None if ranked else "invalid_sales_ranking"
+                response.meta = self._meta(llm_called=True, tokens=result.tokens, fallback_reason=reason,
+                                           trim=trim, provider=result.provider)
+                if ranked:
+                    response.ui_components = ranked
+                    response.reply_text = search_reply(ranked, response.reply_text.endswith(OCCASION_NOTE))
+        response.meta.prompt_version = sales_prompt.PROMPT_VERSION
 
     # -------------------------------------------------------------- plan ---
     def _plan(self, intent: Intent, ent: dict, invalid: list[str], ctx: RequestContext, message: str) -> Plan:
