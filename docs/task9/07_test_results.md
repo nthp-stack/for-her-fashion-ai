@@ -37,7 +37,6 @@ Người phụ trách: Trần Đình Thiện Nhân
 ## 4. Nhận xét
 AI xử lý tốt các trường hợp tra cứu sản phẩm theo mã, tìm kiếm theo màu sắc, kiểm tra giá và yêu cầu bổ sung thông tin khi thiếu dữ liệu.
 Tuy nhiên, AI còn hạn chế trong việc tư vấn size theo số đo và nhận diện các yêu cầu liên quan đến ưu đãi, mã giảm giá và chương trình khuyến mãi.
-
 ## II. KIỂM TRA KHẢ NĂNG HỎI LẠI KHI THIẾU THÔNG TIN
 
 | Mã test | Thông tin còn thiếu | Phản hồi thực tế của AI | Đánh giá |
