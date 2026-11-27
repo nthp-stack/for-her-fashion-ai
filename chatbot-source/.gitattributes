@@ -1,0 +1,2 @@
+# Preserve the distributed source bytes so SHA256SUMS also works after checkout.
+* -text whitespace=trailing-space,space-before-tab,cr-at-eol
