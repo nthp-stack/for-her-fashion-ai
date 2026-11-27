@@ -15,7 +15,7 @@ Người phụ trách: TRần Đình Thiện Nhân
 | A10 | Hỏi chương trình khuyến mãi | Chưa nhận diện đúng yêu cầu khuyến mãi và chuyển sang hỏi nhu cầu tìm sản phẩm. | Fail |
 
 ## 2. Tổng hợp kết quả
-
+ 
 | Trạng thái    | Số lượng |
 | ------------- | -------- |
 | Pass          | 6        |
