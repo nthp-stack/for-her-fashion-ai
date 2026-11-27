@@ -40,13 +40,13 @@ Tuy nhiên, AI còn hạn chế trong việc tư vấn size theo số đo và nh
 ## II. KIỂM TRA KHẢ NĂNG HỎI LẠI KHI THIẾU THÔNG TIN
 
 | Mã test | Thông tin còn thiếu | Phản hồi thực tế của AI | Đánh giá |
+|---|---|---|---|
 | A4 | Khách cung cấp số đo nhưng chưa cung cấp mã hoặc tên sản phẩm cần tư vấn size. | AI thông báo chưa tìm thấy mẫu phù hợp và hỏi khách thay đổi màu, size hoặc ngân sách. | Fail |
 | A5 | Khách cung cấp số đo nhưng chưa cung cấp mã hoặc tên sản phẩm cần tư vấn size. | AI yêu cầu khách cung cấp mã hoặc tên mẫu đang quan tâm để kiểm tra. | Pass |
 
 ### Nhận xét
 - A4: AI chưa hỏi đúng thông tin còn thiếu là mã hoặc tên sản phẩm, dẫn đến phản hồi chưa phù hợp với yêu cầu tư vấn size.
 - A5: AI đã nhận diện thông tin còn thiếu và chủ động yêu cầu khách cung cấp mã hoặc tên sản phẩm trước khi tư vấn.
-**Kết luận:** AI đã có khả năng yêu cầu bổ sung thông tin khi thiếu dữ liệu, tuy nhiên khả năng xử lý chưa nhất quán giữa các trường hợp. Cần cải thiện việc xác định chính xác thông tin còn thiếu trước khi phản hồi.
 
 ## III. GHI NHẬN CÁC TRƯỜNG HỢP AI TRẢ LỜI SAI, THIẾU HOẶC KHÔNG PHÙ HỢP
 
