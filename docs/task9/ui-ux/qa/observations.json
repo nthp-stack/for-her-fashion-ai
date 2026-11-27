@@ -1,0 +1,993 @@
+{
+  "executedAt": "2026-11-26T04:13:42.856Z",
+  "timezone": "UTC+7 (Việt Nam)",
+  "scope": "Tự kiểm tra HTML/CSS/JS mockup; không xác minh AI Service, API, thiết bị thật hoặc review nhóm.",
+  "browser": "Microsoft Edge headless (Playwright)",
+  "browserVersion": "156.0.4314.42",
+  "checks": [
+    {
+      "description": "Bố cục và vùng bấm: initial",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 513,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: products",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 513,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: loading",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 513,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: empty",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 513,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: error",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 382,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: clarify",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 513,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: missing",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 513,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: typing",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 489,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: invalid",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 489,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: text",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 513,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: retry",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 513,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: long",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 513,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: closed",
+      "width": 375,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 0,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Hai sản phẩm khớp tên/mã nguồn",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Chưa có ảnh: dùng placeholder, không tải ảnh khác",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Ẩn mô tả DA0837 mâu thuẫn",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Xem thông tin mở dialog chỉ đọc",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Đóng dialog trả focus về nút xem",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Thu gọn và trả focus launcher",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Mở lại bằng bàn phím giữ hội thoại",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Chặn nội dung trắng",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Shift+Enter chỉ xuống dòng",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "IME đang nhập: Enter không gửi",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Chặn yêu cầu trùng trong khi chờ",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Có phản hồi, giữ bản nháp sửa trong khi chờ",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Đóng/mở giữ bản nháp trong phiên tab",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Thử lại giữ câu hỏi và ID, không nhân đôi tin người dùng",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Văn bản không sản phẩm khác tìm kiếm rỗng",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Tìm kiếm rỗng có thông báo riêng",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Gợi ý hỏi thêm điền bản nháp có thể sửa",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Chặn trên 2.000 ký tự",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Tin mới không kéo người đang đọc tin cũ",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Nút đến phản hồi mới cuộn đúng cuối",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Mô phỏng viewport co: composer còn nhìn thấy",
+      "width": 375,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Bố cục và vùng bấm: initial",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 564,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: products",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 564,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: loading",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 564,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: empty",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 564,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: error",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 474,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: clarify",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 564,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: missing",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 564,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: typing",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 564,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: invalid",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 540,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: text",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 564,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: retry",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 564,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: long",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 564,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: closed",
+      "width": 768,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 0,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Hai sản phẩm khớp tên/mã nguồn",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Chưa có ảnh: dùng placeholder, không tải ảnh khác",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Ẩn mô tả DA0837 mâu thuẫn",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Xem thông tin mở dialog chỉ đọc",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Đóng dialog trả focus về nút xem",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Thu gọn và trả focus launcher",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Mở lại bằng bàn phím giữ hội thoại",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Chặn nội dung trắng",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Shift+Enter chỉ xuống dòng",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "IME đang nhập: Enter không gửi",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Chặn yêu cầu trùng trong khi chờ",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Có phản hồi, giữ bản nháp sửa trong khi chờ",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Đóng/mở giữ bản nháp trong phiên tab",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Thử lại giữ câu hỏi và ID, không nhân đôi tin người dùng",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Văn bản không sản phẩm khác tìm kiếm rỗng",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Tìm kiếm rỗng có thông báo riêng",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Gợi ý hỏi thêm điền bản nháp có thể sửa",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Chặn trên 2.000 ký tự",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Tin mới không kéo người đang đọc tin cũ",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Nút đến phản hồi mới cuộn đúng cuối",
+      "width": 768,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Bố cục và vùng bấm: initial",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 550,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: products",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 550,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: loading",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 550,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: empty",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 550,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: error",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 460,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: clarify",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 550,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: missing",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 550,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: typing",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 550,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: invalid",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 526,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: text",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 550,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: retry",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 550,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: long",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 550,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Bố cục và vùng bấm: closed",
+      "width": 1440,
+      "pass": true,
+      "detail": {
+        "horizontalOverflow": false,
+        "composerInPanel": true,
+        "composerOnScreen": true,
+        "scrollArea": 0,
+        "smallTargets": []
+      }
+    },
+    {
+      "description": "Hai sản phẩm khớp tên/mã nguồn",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Chưa có ảnh: dùng placeholder, không tải ảnh khác",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Ẩn mô tả DA0837 mâu thuẫn",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Xem thông tin mở dialog chỉ đọc",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Đóng dialog trả focus về nút xem",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Thu gọn và trả focus launcher",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Mở lại bằng bàn phím giữ hội thoại",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Chặn nội dung trắng",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Shift+Enter chỉ xuống dòng",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "IME đang nhập: Enter không gửi",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Chặn yêu cầu trùng trong khi chờ",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Có phản hồi, giữ bản nháp sửa trong khi chờ",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Đóng/mở giữ bản nháp trong phiên tab",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Thử lại giữ câu hỏi và ID, không nhân đôi tin người dùng",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Văn bản không sản phẩm khác tìm kiếm rỗng",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Tìm kiếm rỗng có thông báo riêng",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Gợi ý hỏi thêm điền bản nháp có thể sửa",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Chặn trên 2.000 ký tự",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Tin mới không kéo người đang đọc tin cũ",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Nút đến phản hồi mới cuộn đúng cuối",
+      "width": 1440,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "description": "Không có lỗi JavaScript trong lần chạy",
+      "width": "all",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "description": "Không gọi HTTP/API/dịch vụ ngoài trong mockup",
+      "width": "all",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "mockups/png/375-initial.png",
+      "width": 375,
+      "height": 812,
+      "state": "initial"
+    },
+    {
+      "file": "mockups/png/375-products.png",
+      "width": 375,
+      "height": 812,
+      "state": "products"
+    },
+    {
+      "file": "mockups/png/375-loading.png",
+      "width": 375,
+      "height": 812,
+      "state": "loading"
+    },
+    {
+      "file": "mockups/png/375-empty.png",
+      "width": 375,
+      "height": 812,
+      "state": "empty"
+    },
+    {
+      "file": "mockups/png/375-error.png",
+      "width": 375,
+      "height": 812,
+      "state": "error"
+    },
+    {
+      "file": "mockups/png/375-clarify.png",
+      "width": 375,
+      "height": 812,
+      "state": "clarify"
+    },
+    {
+      "file": "mockups/png/375-missing.png",
+      "width": 375,
+      "height": 812,
+      "state": "missing"
+    },
+    {
+      "file": "mockups/png/768-initial.png",
+      "width": 768,
+      "height": 1024,
+      "state": "initial"
+    },
+    {
+      "file": "mockups/png/768-products.png",
+      "width": 768,
+      "height": 1024,
+      "state": "products"
+    },
+    {
+      "file": "mockups/png/768-loading.png",
+      "width": 768,
+      "height": 1024,
+      "state": "loading"
+    },
+    {
+      "file": "mockups/png/768-empty.png",
+      "width": 768,
+      "height": 1024,
+      "state": "empty"
+    },
+    {
+      "file": "mockups/png/768-error.png",
+      "width": 768,
+      "height": 1024,
+      "state": "error"
+    },
+    {
+      "file": "mockups/png/768-clarify.png",
+      "width": 768,
+      "height": 1024,
+      "state": "clarify"
+    },
+    {
+      "file": "mockups/png/768-missing.png",
+      "width": 768,
+      "height": 1024,
+      "state": "missing"
+    },
+    {
+      "file": "mockups/png/1440-initial.png",
+      "width": 1440,
+      "height": 1000,
+      "state": "initial"
+    },
+    {
+      "file": "mockups/png/1440-products.png",
+      "width": 1440,
+      "height": 1000,
+      "state": "products"
+    },
+    {
+      "file": "mockups/png/1440-loading.png",
+      "width": 1440,
+      "height": 1000,
+      "state": "loading"
+    },
+    {
+      "file": "mockups/png/1440-empty.png",
+      "width": 1440,
+      "height": 1000,
+      "state": "empty"
+    },
+    {
+      "file": "mockups/png/1440-error.png",
+      "width": 1440,
+      "height": 1000,
+      "state": "error"
+    },
+    {
+      "file": "mockups/png/1440-clarify.png",
+      "width": 1440,
+      "height": 1000,
+      "state": "clarify"
+    },
+    {
+      "file": "mockups/png/1440-missing.png",
+      "width": 1440,
+      "height": 1000,
+      "state": "missing"
+    }
+  ],
+  "pageErrors": [],
+  "httpRequests": [],
+  "fatal": null,
+  "passed": 102,
+  "failed": 0,
+  "limitations": [
+    "Không thử bàn phím iOS/Android thực tế hoặc safe area phần cứng.",
+    "Không thử trình đọc màn hình thực tế.",
+    "Không gọi pipeline/API; lời thoại và chuyển trạng thái là mô phỏng có kiểm soát."
+  ]
+}
