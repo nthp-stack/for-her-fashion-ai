@@ -15,11 +15,15 @@ BUDGET = re.compile(
 )
 STOP_WORDS = set(
     "shop oi tim cho minh toi em chi ban muon xem co mau nao nhung cac loai san pham "
-    "giup voi nhe a goi y tu van tham khao mot vai nay trong va size sz gia tam toi "
+    "giup voi nhe a goi y tu van tham khao mot vai chiec nay trong va size sz gia tam toi "
     "da duoi tu tren hon den khoang khong qua vnd dong ngan nghin trieu ngan sach di "
     "lam tiec choi dep hop phu nhe mau do nao la mac them con lich su chat lieu".split()
 )
-OCCASION = re.compile(r"\b(?:di lam|di tiec|di choi|dao pho|cong so)\b")
+OCCASION = re.compile(r"\b(?:de )?(?:di lam|di tiec|di choi|dao pho|cong so)\b")
+OCCASION_PRODUCT_TERMS = {"ao", "chan", "dam", "quan", "vay"}
+PROMOTION = re.compile(
+    r"\b(?:khuyen\s*ma[iy]|uu dai|giam gia|coupon|voucher|ma giam|ma uu dai)\b"
+)
 SEARCH_ACTION = re.compile(r"\b(?:tim|goi y|cho (?:minh|chi|em) xem|tu van)\b")
 REFERENCE = re.compile(r"\b(?:mau (?:nay|do)|chiec (?:nay|do)|con|the|bao nhieu|gia sao|mau gi|size gi)\b")
 SPECIFIC_REFERENCE = re.compile(r"\b(?:mau|chiec) (?:nay|do)\b")
@@ -75,6 +79,9 @@ class SalesAssistant:
         if HANDOFF.search(text):
             return _reply("Chị có thể liên hệ nhân viên để được hỗ trợ thêm ạ.", Intent.unknown, handoff=True,
                           cards=[UIComponent(type="handoff_button", data={"label": "Liên hệ nhân viên"})])
+        if PROMOTION.search(text):
+            return _reply("Dạ, em chưa có nguồn đã xác nhận để kiểm tra chương trình ưu đãi hoặc mã giảm giá. "
+                          "Chị có thể liên hệ cửa hàng để kiểm tra điều kiện áp dụng ạ.", Intent.policy_faq)
         if intent == Intent.order:
             return _reply("Dạ, bản thử nghiệm hỗ trợ tra cứu và tư vấn sản phẩm. "
                           "Chị có thể liên hệ cửa hàng để đặt hàng hoặc thanh toán ạ.", intent)
@@ -250,7 +257,8 @@ class SalesAssistant:
 
     def _search_context(self, message, text, users):
         # A short refinement inherits the prior search, while a new search replaces it.
-        if not SEARCH_ACTION.search(text) and text.startswith(("con ", "duoi ", "chi ", "mau ", "size ")):
+        is_refinement = text.startswith(("con ", "chi ", "mau ", "size ")) or BUDGET.match(text)
+        if not SEARCH_ACTION.search(text) and is_refinement:
             for prior in reversed(users):
                 if SEARCH_ACTION.search(normalize(prior)) and not self.catalog.codes(prior):
                     return f"{prior} {message}"
@@ -267,6 +275,12 @@ class SalesAssistant:
         has_occasion = OCCASION.search(text) is not None
         text = OCCASION.sub("", text)
         tokens = set(re.findall(r"[a-z0-9]+", text)) - STOP_WORDS
+        if has_occasion and not (color or size or budgets) and tokens <= OCCASION_PRODUCT_TERMS:
+            if not tokens:
+                return _reply("Dạ, chị muốn tìm đầm, áo hay quần cho dịp này ạ?",
+                              Intent.product_search, status=Status.need_more_info, missing=["query"])
+            return _reply("Dạ, chị muốn tìm trong khoảng ngân sách bao nhiêu cho dịp này ạ?",
+                          Intent.product_search, status=Status.need_more_info, missing=["budget"])
         if not tokens and not (color or size or budgets):
             return _reply("Dạ, chị muốn tìm đầm, áo hay quần? Chị có thể cho em biết thêm màu "
                           "hoặc mức giá mong muốn ạ.", Intent.product_search,

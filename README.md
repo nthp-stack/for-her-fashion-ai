@@ -36,7 +36,7 @@ Gọi `POST /v1/ai/orchestrate` với câu “AO0474 giá bao nhiêu?” hoặc
 ## Kiểm thử
 
 ```powershell
-python -m pytest -q                                   # 73 ca
+python -m pytest -q
 python -m scripts.run_scenarios                       # 21 hội thoại mẫu → docs/scenario_results.md
 python -m scripts.run_scenarios --url http://127.0.0.1:8000   # gọi service đang chạy (mock hoặc live)
 ```
