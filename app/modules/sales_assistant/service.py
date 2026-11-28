@@ -25,6 +25,7 @@ PROMOTION = re.compile(
     r"\b(?:khuyen\s*ma[iy]|uu dai|giam gia|coupon|voucher|ma giam|ma uu dai)\b"
 )
 SEARCH_ACTION = re.compile(r"\b(?:tim|goi y|cho (?:minh|chi|em) xem|tu van)\b")
+SIZE_ADVICE_REQUEST = re.compile(r"\b(?:tu van|chon|mac) (?:size|sz|kich co)\b")
 REFERENCE = re.compile(r"\b(?:mau (?:nay|do)|chiec (?:nay|do)|con|the|bao nhieu|gia sao|mau gi|size gi)\b")
 SPECIFIC_REFERENCE = re.compile(r"\b(?:mau|chiec) (?:nay|do)\b")
 COMPARE = re.compile(r"\b(?:so sanh|re hon|dat hon|chenh lech)\b")
@@ -103,6 +104,16 @@ class SalesAssistant:
         if len(codes) > 1:
             return _reply("Dạ, chị muốn em xem chi tiết mẫu nào hoặc so sánh các mẫu theo tiêu chí gì ạ?",
                           Intent.product_info, status=Status.need_more_info, missing=["query"])
+        if intent == Intent.size_advice:
+            current, _ = extract_entities(message)
+            if SIZE_ADVICE_REQUEST.search(text) or LIMITS.keys() & current.keys():
+                response = _reply(
+                    "Dạ, em đối chiếu số đo theo bảng size của từng sản phẩm. "
+                    "Chị gửi giúp em mã hoặc tên mẫu đang quan tâm ạ.",
+                    intent, status=Status.need_more_info, missing=["product_code"],
+                )
+                response.entities = entities
+                return response
         query = message if SPECIFIC_REFERENCE.search(text) else self._search_context(message, text, users)
         if intent == Intent.product_search or SEARCH_ACTION.search(text) or query != message:
             return self._search(query)
@@ -161,7 +172,8 @@ class SalesAssistant:
         variants = self._variants(product, color, size, exact)
         current, _ = extract_entities(message)
         is_sizing = intent == Intent.size_advice and (
-            bool(re.search(r"\b(?:mac|chon|tu van|so do)\b", text))
+            text == normalize(code)
+            or bool(re.search(r"\b(?:mac|chon|tu van|so do)\b", text))
             or bool(MEASURE_LABELS.keys() & current.keys())
         )
         if not variants and (color or size):

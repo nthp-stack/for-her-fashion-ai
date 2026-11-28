@@ -116,6 +116,28 @@ def test_size_reference_does_not_claim_fit(sales_api):
     assert "tham khảo" in result["reply_text"]
 
 
+@pytest.mark.parametrize("message", [
+    "Tôi có vòng ngực 90cm, vòng eo 72cm, vòng mông 96cm. "
+    "Bạn hãy tư vấn những sản phẩm phù hợp với số đo của tôi.",
+    "Tôi muốn được tư vấn size phù hợp với cơ thể. Bạn có thể giúp tôi chọn size không?",
+])
+def test_size_consultation_without_product_asks_for_product(sales_api, message):
+    result = sales_api(message)
+    assert result["intent"] == "size_advice"
+    assert result["status"] == "need_more_info"
+    assert result["missing_fields"] == ["product_code"]
+    assert "mã hoặc tên mẫu" in result["reply_text"]
+    assert not cards(result)
+
+
+def test_size_consultation_resumes_when_customer_sends_only_product_code(sales_api):
+    result = sales_api("QUA0109", history=[{
+        "role": "user", "content": "Vòng eo 66 cm, bạn tư vấn size giúp mình nhé.",
+    }])
+    assert result["ui_components"][0]["type"] == "size_result"
+    assert result["ui_components"][0]["data"]["recommended_size"] == "M"
+
+
 @pytest.mark.parametrize(("waist", "expected"), [(65, "S"), (66, "M"), (74, None)])
 def test_size_recommendation_uses_strict_upper_bound(sales_api, waist, expected):
     result = sales_api(f"QUA0109 eo {waist} cm mặc size gì?")
