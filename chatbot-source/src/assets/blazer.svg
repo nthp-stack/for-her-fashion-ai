@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Minh họa blazer dáng suông</title>
+  <desc id="desc">Áo blazer nâu trầm với cổ ve và túi trước, hình vẽ gốc cho bản demo.</desc>
+  <rect width="480" height="600" fill="#E9E4DC"/>
+  <path d="M65 551H415" stroke="#D2C9BD"/>
+  <ellipse cx="240" cy="496" rx="141" ry="14" fill="#D9D0C4"/>
+  <path d="M196 115L158 134L123 179L93 443L144 451L170 276L171 483H309L310 276L336 451L387 443L357 179L322 134L284 115H196Z" fill="#927E6C"/>
+  <path d="M211 117L240 136L269 117L258 218H222L211 117Z" fill="#D5CEC1"/>
+  <path d="M196 115L211 117L240 210L219 253L176 171L199 166L187 143L196 115Z" fill="#B19C87"/>
+  <path d="M284 115L269 117L240 210L261 253L304 171L281 166L293 143L284 115Z" fill="#B19C87"/>
+  <path d="M240 211V478M170 276L163 173M310 276L317 173" stroke="#715F52" stroke-width="3"/>
+  <path d="M183 331H224V380H183V331ZM256 331H297V380H256V331Z" fill="#A18B76"/>
+  <path d="M181 331H226M254 331H299" stroke="#6F5E51" stroke-width="4"/>
+  <circle cx="254" cy="284" r="5" fill="#54494A"/>
+  <circle cx="254" cy="312" r="5" fill="#54494A"/>
+  <path d="M101 426L146 433M334 433L379 426M182 469H298" stroke="#B19C87" stroke-width="3"/>
+  <path d="M211 112L240 94L269 112M240 94V77C240 65 254 66 254 76" stroke="#6E5B64" stroke-width="3" stroke-linecap="round"/>
+  <path d="M46 38H74M46 38V66M434 38H406M434 38V66" stroke="#C6BEB3" stroke-width="2"/>
+</svg>

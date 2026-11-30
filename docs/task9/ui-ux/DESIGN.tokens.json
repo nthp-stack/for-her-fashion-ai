@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T16:57:11Z",
+  "title": "Design System: For Her · Task 9 mockup",
+  "extensions": {
+    "scope": {
+      "source": "mockups/mockup.css",
+      "primitives": "DESIGN.md frontmatter",
+      "status": "Đề xuất UI/UX hiện có, chờ nhóm review",
+      "purpose": "Chỉ lưu thuộc tính ngoài schema frontmatter; không thay source hoặc token của ứng dụng."
+    },
+    "shadows": [
+      {
+        "name": "panel",
+        "value": "0 14px 42px #392b3514",
+        "purpose": "Khung chat desktop/tablet; mobile bỏ bóng."
+      },
+      {
+        "name": "latest",
+        "value": "0 4px 16px #392b3524",
+        "purpose": "Nút đến phản hồi mới."
+      },
+      {
+        "name": "launcher",
+        "value": "0 6px 20px #392b3524",
+        "purpose": "Nút mở chat."
+      },
+      {
+        "name": "dialog",
+        "value": "0 18px 64px #392b3533",
+        "purpose": "Thông tin sản phẩm mẫu."
+      }
+    ],
+    "focus": {
+      "visible": {
+        "outline": "3px solid var(--action-text)",
+        "outlineOffset": "3px"
+      },
+      "composer": {
+        "borderColor": "var(--action-text)",
+        "boxShadow": "0 0 0 1px var(--action-text)"
+      },
+      "textarea": "Focus thể hiện qua composer-field:focus-within."
+    },
+    "motion": [
+      {
+        "name": "waiting",
+        "value": "1.2s ease-in-out infinite",
+        "purpose": "Opacity 0.35 → 1 → 0.35; chấm 2/3 trễ 0.15s/0.3s."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation:none!important; scroll-behavior:auto!important",
+        "purpose": "Khi prefers-reduced-motion:reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "(max-width:639px)"
+      },
+      {
+        "name": "tablet",
+        "value": "(min-width:640px) and (max-width:1099px)"
+      },
+      {
+        "name": "compact-mobile",
+        "value": "(max-height:580px) and (max-width:639px)"
+      }
+    ],
+    "dialogBackdrop": "#22181880",
+    "placementRefs": {
+      "index": "../ui_mockup/index.html",
+      "desktop": ["../ui_mockup/desktop-placement.svg", "../ui_mockup/desktop-placement.png"],
+      "mobile": ["../ui_mockup/mobile-placement.svg", "../ui_mockup/mobile-placement.png"],
+      "scope": "Sơ đồ vị trí design-only trên nền Website minh họa; đề xuất kế thừa Task 8.2, chờ nhóm Web đối chiếu. Không phải token brand hoặc yêu cầu triển khai Frontend/tích hợp.",
+      "desktopProposal": {
+        "launcherHeight": "52px",
+        "illustrativeLauncherWidth": "212px",
+        "launcherRight": "24px",
+        "launcherBottom": "24px",
+        "panelWidth": "440px",
+        "panelRight": "24px",
+        "panelBottom": "96px",
+        "panelMaxHeight": "740px"
+      },
+      "mobileProposal": {
+        "frameSize": "375px 812px",
+        "launcherSize": "52px",
+        "launcherRight": "16px",
+        "launcherBottom": "88px",
+        "illustrativeBottomControlsHeight": "72px",
+        "openPanel": "fullscreen"
+      },
+      "standalonePanel": "Giữ khung tối đa 560px tại ui-ux/mockups; các offset đề xuất trên chỉ thuộc sơ đồ vị trí."
+    }
+  }
+}

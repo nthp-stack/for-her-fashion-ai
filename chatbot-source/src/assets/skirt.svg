@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Minh họa chân váy chữ A</title>
+  <desc id="desc">Chân váy màu mận nhạt với đường xếp mềm, hình vẽ gốc cho bản demo.</desc>
+  <rect width="480" height="600" fill="#ECE6E2"/>
+  <path d="M65 551H415" stroke="#D7CBC6"/>
+  <ellipse cx="240" cy="498" rx="133" ry="13" fill="#DDD0CD"/>
+  <path d="M174 157H306L350 477C286 502 194 502 130 477L174 157Z" fill="#9A7E8A"/>
+  <path d="M174 157H306L309 184H171L174 157Z" fill="#775B6B"/>
+  <path d="M191 185L167 474M219 186L210 485M261 186L270 485M289 185L313 474" stroke="#775B6B" stroke-width="3"/>
+  <path d="M181 192L150 465M228 193L225 485M281 193L298 479" stroke="#B99FAA" stroke-width="4"/>
+  <path d="M141 474C199 493 281 493 339 474" stroke="#CCB7C0" stroke-width="4"/>
+  <path d="M225 157V183M242 158V181" stroke="#C3ACB7" stroke-width="3"/>
+  <circle cx="251" cy="169" r="4" fill="#D7C9CE"/>
+  <path d="M174 145L240 108L306 145H174Z" stroke="#6E5B64" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M240 108V90C240 79 254 79 254 89" stroke="#6E5B64" stroke-width="3" stroke-linecap="round"/>
+  <path d="M183 145V157M297 145V157" stroke="#6E5B64" stroke-width="3"/>
+  <path d="M46 38H74M46 38V66M434 38H406M434 38V66" stroke="#C6BEB3" stroke-width="2"/>
+</svg>

@@ -26,10 +26,17 @@ Nếu PowerShell chặn kích hoạt, dùng `.\.venv\Scripts\python.exe` thay ch
 Swagger ở http://127.0.0.1:8000/docs và OpenAPI ở http://127.0.0.1:8000/openapi.json.
 Với Docker Compose v2.24 trở lên, chạy `docker compose up --build`.
 
+## Thử AI Sales Assistant với dữ liệu mẫu
+
+Đặt `SALES_FIXTURE_ENABLED=true` và `LLM_MODE=mock` trong `.env`, rồi khởi động lại.
+Gọi `POST /v1/ai/orchestrate` với câu “AO0474 giá bao nhiêu?” hoặc
+“So sánh AO0474 và AO0839, mẫu nào rẻ hơn?”. Xem [hướng dẫn Task 9](docs/task9/sales_assistant_poc.md)
+để thử hội thoại và xem phạm vi kiểm chứng.
+
 ## Kiểm thử
 
 ```powershell
-python -m pytest -q                                   # 73 ca
+python -m pytest -q
 python -m scripts.run_scenarios                       # 21 hội thoại mẫu → docs/scenario_results.md
 python -m scripts.run_scenarios --url http://127.0.0.1:8000   # gọi service đang chạy (mock hoặc live)
 ```
