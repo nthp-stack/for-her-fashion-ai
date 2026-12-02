@@ -1,0 +1,673 @@
+{
+  "startedAt": "2026-12-02T06:51:54.063Z",
+  "completedAt": "2026-12-02T06:53:10.464Z",
+  "baseURL": "http://127.0.0.1:5183/",
+  "scope": "Independent demo with controlled playback of recorded Task 9 sample responses. No live AI/Backend integration acceptance.",
+  "browser": "Microsoft Edge, headless via existing Playwright; reduced motion",
+  "viewports": [
+    375,
+    768,
+    1440
+  ],
+  "blockedExternalRequests": [],
+  "pageErrors": [],
+  "checks": [
+    {
+      "width": 375,
+      "id": "initial-empty",
+      "criterion": "Empty/whitespace cannot submit; no phantom turns",
+      "status": "PASS",
+      "observed": "No request, no user bubble; disabled for empty and whitespace input",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "unselected-validation",
+      "criterion": "A free note cannot bypass required product and keyboard focus goes to error",
+      "status": "PASS",
+      "observed": "Missing product shown with text, aria-invalid and focus; zero requests",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "product-fields",
+      "criterion": "Product-only form asks for no body measurements",
+      "status": "PASS",
+      "observed": "Product response distinct from size advice; no required measurements",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "per-product-fields",
+      "criterion": "Required fields follow QUA0109 waist and DA0831 chest/waist, AO reference only",
+      "status": "PASS",
+      "observed": "QUA waist only; DA chest+waist; AO one optional reference measure",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "missing-required",
+      "criterion": "Required field error does not send",
+      "status": "PASS",
+      "observed": "Missing waist retained; validation focuses field; zero requests",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "invalid-unit",
+      "criterion": "Unit/format and out-of-input-range rejected without fabricating size",
+      "status": "PASS",
+      "observed": "68cm, decimal and 440 cm rejected; value remains available to correct",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "success-busy-duplicate",
+      "criterion": "Valid QUA sample produces M, repeated synchronous submit blocked while busy",
+      "status": "PASS",
+      "observed": "One request/one user bubble; result M from recorded size-QUA0109-waist-68; result heading focus",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "need-info",
+      "criterion": "Recorded missing-information response names missing field and no size",
+      "status": "PASS",
+      "observed": "DA0831 needs waist; no invented size",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "need-info-completed",
+      "criterion": "Completing missing field creates fresh advice for both required measurements",
+      "status": "PASS",
+      "observed": "Recorded DA0831 chest 85 cm + waist 69 cm → M, no UI algorithm",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "recorded-boundaries",
+      "criterion": "Exact source boundaries display corresponding recorded response without interpolation",
+      "status": "PASS",
+      "observed": "Recorded examples 66 cm → M and 70 cm → L; data source IDs retained",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "reference-only",
+      "criterion": "Garment measurements remain reference; no body-fit calculation",
+      "status": "PASS",
+      "observed": "AO0474 chart explicitly garment cm; no recommendation from body/chest",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "missing-chart",
+      "criterion": "Missing-chart simulation clearly blocks sizing",
+      "status": "PASS",
+      "observed": "Explicit simulated missing chart, no provider request/no guessed size",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "no-results",
+      "criterion": "No matching product distinct from product-only text response",
+      "status": "PASS",
+      "observed": "Recorded no-result message, zero product suggestions",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "out-of-chart",
+      "criterion": "Boundary outside strict chart does not select nearest size",
+      "status": "PASS",
+      "observed": "QUA waist 74 outside strict under-74 limit, no guessed L",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "error-retry-network",
+      "criterion": "Failure preserves draft; retry replaces delivery of same user turn",
+      "status": "PASS",
+      "observed": "network injected, safe error, preserved 68 cm, retry 2 attempts/1 user turn/size M",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "error-retry-timeout",
+      "criterion": "Failure preserves draft; retry replaces delivery of same user turn",
+      "status": "PASS",
+      "observed": "timeout injected, safe error, preserved 68 cm, retry 2 attempts/1 user turn/size M",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "error-retry-invalid_response",
+      "criterion": "Failure preserves draft; retry replaces delivery of same user turn",
+      "status": "PASS",
+      "observed": "invalid_response injected, safe error, preserved 68 cm, retry 2 attempts/1 user turn/size M",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "stale-edited",
+      "criterion": "Editing data marks old answer stale; unrecorded combination cannot invent recommendation",
+      "status": "PASS",
+      "observed": "Old M labeled stale; new 67 cm unrecorded response shows insufficient data, no size",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "stale-product-change",
+      "criterion": "Changing product marks result stale and retains original summary context",
+      "status": "PASS",
+      "observed": "Current product DA0831, old QUA0109 result visibly stale and original summary retained",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "cancel-outdated-response",
+      "criterion": "Editing mid-flight cancels old response; old data cannot overwrite new result",
+      "status": "PASS",
+      "observed": "Old 68 cm attempt aborted, new 67 cm owns result; 1 final assistant turn after original delay",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "late-response-generation-guard",
+      "criterion": "A transport ignoring cancellation still cannot flash or append an obsolete result",
+      "status": "PASS",
+      "observed": "Test-only AbortController.abort no-op; generation/revision guards reject original M without a flash or extra assistant turn",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "partial-product",
+      "criterion": "Missing price/description/photo represented explicitly with no zero-price invention",
+      "status": "PASS",
+      "observed": "Context fallback has no image, no fabricated zero price; simulation labeled",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "long-content-responsive",
+      "criterion": "Long content and all UI regions fit viewport without horizontal overflow",
+      "status": "PASS",
+      "observed": {
+        "viewport": 375,
+        "document": 375,
+        "body": 375
+      },
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "keyboard-labels",
+      "criterion": "Form controls have labels and resolvable description IDs; edit button restores field focus",
+      "status": "PASS",
+      "observed": {
+        "labelledControls": "all",
+        "focus": {
+          "outlineStyle": "solid",
+          "outlineWidth": "3px"
+        }
+      },
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 375,
+      "id": "required-units-result-jump",
+      "criterion": "Required semantics, spoken cm units, no-result optional context and keyboard jump to feedback",
+      "status": "PASS",
+      "observed": {
+        "required": "strict QUA true; AO reference false; no-result selected product optional",
+        "measurementUnitInAccessibleName": "cm",
+        "resultJumpHeading": {
+          "top": 24.3125,
+          "bottom": 48.109375,
+          "viewport": 812
+        }
+      },
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "initial-empty",
+      "criterion": "Empty/whitespace cannot submit; no phantom turns",
+      "status": "PASS",
+      "observed": "No request, no user bubble; disabled for empty and whitespace input",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "unselected-validation",
+      "criterion": "A free note cannot bypass required product and keyboard focus goes to error",
+      "status": "PASS",
+      "observed": "Missing product shown with text, aria-invalid and focus; zero requests",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "product-fields",
+      "criterion": "Product-only form asks for no body measurements",
+      "status": "PASS",
+      "observed": "Product response distinct from size advice; no required measurements",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "per-product-fields",
+      "criterion": "Required fields follow QUA0109 waist and DA0831 chest/waist, AO reference only",
+      "status": "PASS",
+      "observed": "QUA waist only; DA chest+waist; AO one optional reference measure",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "missing-required",
+      "criterion": "Required field error does not send",
+      "status": "PASS",
+      "observed": "Missing waist retained; validation focuses field; zero requests",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "invalid-unit",
+      "criterion": "Unit/format and out-of-input-range rejected without fabricating size",
+      "status": "PASS",
+      "observed": "68cm, decimal and 440 cm rejected; value remains available to correct",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "success-busy-duplicate",
+      "criterion": "Valid QUA sample produces M, repeated synchronous submit blocked while busy",
+      "status": "PASS",
+      "observed": "One request/one user bubble; result M from recorded size-QUA0109-waist-68; result heading focus",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "need-info",
+      "criterion": "Recorded missing-information response names missing field and no size",
+      "status": "PASS",
+      "observed": "DA0831 needs waist; no invented size",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "need-info-completed",
+      "criterion": "Completing missing field creates fresh advice for both required measurements",
+      "status": "PASS",
+      "observed": "Recorded DA0831 chest 85 cm + waist 69 cm → M, no UI algorithm",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "recorded-boundaries",
+      "criterion": "Exact source boundaries display corresponding recorded response without interpolation",
+      "status": "PASS",
+      "observed": "Recorded examples 66 cm → M and 70 cm → L; data source IDs retained",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "reference-only",
+      "criterion": "Garment measurements remain reference; no body-fit calculation",
+      "status": "PASS",
+      "observed": "AO0474 chart explicitly garment cm; no recommendation from body/chest",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "missing-chart",
+      "criterion": "Missing-chart simulation clearly blocks sizing",
+      "status": "PASS",
+      "observed": "Explicit simulated missing chart, no provider request/no guessed size",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "no-results",
+      "criterion": "No matching product distinct from product-only text response",
+      "status": "PASS",
+      "observed": "Recorded no-result message, zero product suggestions",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "out-of-chart",
+      "criterion": "Boundary outside strict chart does not select nearest size",
+      "status": "PASS",
+      "observed": "QUA waist 74 outside strict under-74 limit, no guessed L",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "error-retry-network",
+      "criterion": "Failure preserves draft; retry replaces delivery of same user turn",
+      "status": "PASS",
+      "observed": "network injected, safe error, preserved 68 cm, retry 2 attempts/1 user turn/size M",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "error-retry-timeout",
+      "criterion": "Failure preserves draft; retry replaces delivery of same user turn",
+      "status": "PASS",
+      "observed": "timeout injected, safe error, preserved 68 cm, retry 2 attempts/1 user turn/size M",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "error-retry-invalid_response",
+      "criterion": "Failure preserves draft; retry replaces delivery of same user turn",
+      "status": "PASS",
+      "observed": "invalid_response injected, safe error, preserved 68 cm, retry 2 attempts/1 user turn/size M",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "stale-edited",
+      "criterion": "Editing data marks old answer stale; unrecorded combination cannot invent recommendation",
+      "status": "PASS",
+      "observed": "Old M labeled stale; new 67 cm unrecorded response shows insufficient data, no size",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "stale-product-change",
+      "criterion": "Changing product marks result stale and retains original summary context",
+      "status": "PASS",
+      "observed": "Current product DA0831, old QUA0109 result visibly stale and original summary retained",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "cancel-outdated-response",
+      "criterion": "Editing mid-flight cancels old response; old data cannot overwrite new result",
+      "status": "PASS",
+      "observed": "Old 68 cm attempt aborted, new 67 cm owns result; 1 final assistant turn after original delay",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "late-response-generation-guard",
+      "criterion": "A transport ignoring cancellation still cannot flash or append an obsolete result",
+      "status": "PASS",
+      "observed": "Test-only AbortController.abort no-op; generation/revision guards reject original M without a flash or extra assistant turn",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "partial-product",
+      "criterion": "Missing price/description/photo represented explicitly with no zero-price invention",
+      "status": "PASS",
+      "observed": "Context fallback has no image, no fabricated zero price; simulation labeled",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "long-content-responsive",
+      "criterion": "Long content and all UI regions fit viewport without horizontal overflow",
+      "status": "PASS",
+      "observed": {
+        "viewport": 768,
+        "document": 768,
+        "body": 768
+      },
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "keyboard-labels",
+      "criterion": "Form controls have labels and resolvable description IDs; edit button restores field focus",
+      "status": "PASS",
+      "observed": {
+        "labelledControls": "all",
+        "focus": {
+          "outlineStyle": "solid",
+          "outlineWidth": "3px"
+        }
+      },
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 768,
+      "id": "required-units-result-jump",
+      "criterion": "Required semantics, spoken cm units, no-result optional context and keyboard jump to feedback",
+      "status": "PASS",
+      "observed": {
+        "required": "strict QUA true; AO reference false; no-result selected product optional",
+        "measurementUnitInAccessibleName": "cm",
+        "resultJumpHeading": {
+          "top": 23.84375,
+          "bottom": 49.03125,
+          "viewport": 1024
+        }
+      },
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "initial-empty",
+      "criterion": "Empty/whitespace cannot submit; no phantom turns",
+      "status": "PASS",
+      "observed": "No request, no user bubble; disabled for empty and whitespace input",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "unselected-validation",
+      "criterion": "A free note cannot bypass required product and keyboard focus goes to error",
+      "status": "PASS",
+      "observed": "Missing product shown with text, aria-invalid and focus; zero requests",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "product-fields",
+      "criterion": "Product-only form asks for no body measurements",
+      "status": "PASS",
+      "observed": "Product response distinct from size advice; no required measurements",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "per-product-fields",
+      "criterion": "Required fields follow QUA0109 waist and DA0831 chest/waist, AO reference only",
+      "status": "PASS",
+      "observed": "QUA waist only; DA chest+waist; AO one optional reference measure",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "missing-required",
+      "criterion": "Required field error does not send",
+      "status": "PASS",
+      "observed": "Missing waist retained; validation focuses field; zero requests",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "invalid-unit",
+      "criterion": "Unit/format and out-of-input-range rejected without fabricating size",
+      "status": "PASS",
+      "observed": "68cm, decimal and 440 cm rejected; value remains available to correct",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "success-busy-duplicate",
+      "criterion": "Valid QUA sample produces M, repeated synchronous submit blocked while busy",
+      "status": "PASS",
+      "observed": "One request/one user bubble; result M from recorded size-QUA0109-waist-68; result heading focus",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "need-info",
+      "criterion": "Recorded missing-information response names missing field and no size",
+      "status": "PASS",
+      "observed": "DA0831 needs waist; no invented size",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "need-info-completed",
+      "criterion": "Completing missing field creates fresh advice for both required measurements",
+      "status": "PASS",
+      "observed": "Recorded DA0831 chest 85 cm + waist 69 cm → M, no UI algorithm",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "recorded-boundaries",
+      "criterion": "Exact source boundaries display corresponding recorded response without interpolation",
+      "status": "PASS",
+      "observed": "Recorded examples 66 cm → M and 70 cm → L; data source IDs retained",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "reference-only",
+      "criterion": "Garment measurements remain reference; no body-fit calculation",
+      "status": "PASS",
+      "observed": "AO0474 chart explicitly garment cm; no recommendation from body/chest",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "missing-chart",
+      "criterion": "Missing-chart simulation clearly blocks sizing",
+      "status": "PASS",
+      "observed": "Explicit simulated missing chart, no provider request/no guessed size",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "no-results",
+      "criterion": "No matching product distinct from product-only text response",
+      "status": "PASS",
+      "observed": "Recorded no-result message, zero product suggestions",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "out-of-chart",
+      "criterion": "Boundary outside strict chart does not select nearest size",
+      "status": "PASS",
+      "observed": "QUA waist 74 outside strict under-74 limit, no guessed L",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "error-retry-network",
+      "criterion": "Failure preserves draft; retry replaces delivery of same user turn",
+      "status": "PASS",
+      "observed": "network injected, safe error, preserved 68 cm, retry 2 attempts/1 user turn/size M",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "error-retry-timeout",
+      "criterion": "Failure preserves draft; retry replaces delivery of same user turn",
+      "status": "PASS",
+      "observed": "timeout injected, safe error, preserved 68 cm, retry 2 attempts/1 user turn/size M",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "error-retry-invalid_response",
+      "criterion": "Failure preserves draft; retry replaces delivery of same user turn",
+      "status": "PASS",
+      "observed": "invalid_response injected, safe error, preserved 68 cm, retry 2 attempts/1 user turn/size M",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "stale-edited",
+      "criterion": "Editing data marks old answer stale; unrecorded combination cannot invent recommendation",
+      "status": "PASS",
+      "observed": "Old M labeled stale; new 67 cm unrecorded response shows insufficient data, no size",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "stale-product-change",
+      "criterion": "Changing product marks result stale and retains original summary context",
+      "status": "PASS",
+      "observed": "Current product DA0831, old QUA0109 result visibly stale and original summary retained",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "cancel-outdated-response",
+      "criterion": "Editing mid-flight cancels old response; old data cannot overwrite new result",
+      "status": "PASS",
+      "observed": "Old 68 cm attempt aborted, new 67 cm owns result; 1 final assistant turn after original delay",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "late-response-generation-guard",
+      "criterion": "A transport ignoring cancellation still cannot flash or append an obsolete result",
+      "status": "PASS",
+      "observed": "Test-only AbortController.abort no-op; generation/revision guards reject original M without a flash or extra assistant turn",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "partial-product",
+      "criterion": "Missing price/description/photo represented explicitly with no zero-price invention",
+      "status": "PASS",
+      "observed": "Context fallback has no image, no fabricated zero price; simulation labeled",
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "long-content-responsive",
+      "criterion": "Long content and all UI regions fit viewport without horizontal overflow",
+      "status": "PASS",
+      "observed": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440
+      },
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "keyboard-labels",
+      "criterion": "Form controls have labels and resolvable description IDs; edit button restores field focus",
+      "status": "PASS",
+      "observed": {
+        "labelledControls": "all",
+        "focus": {
+          "outlineStyle": "solid",
+          "outlineWidth": "3px"
+        }
+      },
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    },
+    {
+      "width": 1440,
+      "id": "required-units-result-jump",
+      "criterion": "Required semantics, spoken cm units, no-result optional context and keyboard jump to feedback",
+      "status": "PASS",
+      "observed": {
+        "required": "strict QUA true; AO reference false; no-result selected product optional",
+        "measurementUnitInAccessibleName": "cm",
+        "resultJumpHeading": {
+          "top": 23.875,
+          "bottom": 49.0625,
+          "viewport": 1000
+        }
+      },
+      "evidence": "Rendered DOM and browser assertions; no screenshots in this script"
+    }
+  ],
+  "total": 75,
+  "passed": 75,
+  "failed": 0
+}

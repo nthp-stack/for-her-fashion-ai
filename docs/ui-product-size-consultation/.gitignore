@@ -1,0 +1,14 @@
+# Generated caches and local publication checkout.
+node_modules/
+.vite/
+.publish/
+__pycache__/
+*.pyc
+
+# Original backend/data snapshot is reproducible from the supplied archive.
+qa/reference-runtime/
+
+# Do not commit local credentials or machine-specific environment settings.
+.env
+.env.*
+!.env.example

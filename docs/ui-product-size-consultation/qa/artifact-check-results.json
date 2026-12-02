@@ -1,0 +1,123 @@
+{
+  "checkedAt": "2026-12-02T06:51:54.027Z",
+  "scope": "Artifact links + representative computed contrast/targets; not full WCAG",
+  "checks": [
+    {
+      "id": "gallery-links",
+      "status": "PASS",
+      "references": 18
+    },
+    {
+      "id": "png-dimensions",
+      "status": "PASS",
+      "images": 15
+    },
+    {
+      "id": "offline-gallery",
+      "status": "PASS",
+      "viewports": [
+        375,
+        768,
+        1440
+      ],
+      "images": 15
+    }
+  ],
+  "contrast": [
+    {
+      "selector": ".page-intro p",
+      "foreground": "rgb(109, 97, 105)",
+      "background": "rgb(246, 244, 241)",
+      "ratio": 5.367131531230799,
+      "fontSize": "14px",
+      "status": "PASS"
+    },
+    {
+      "selector": ".reply-text",
+      "foreground": "rgb(37, 32, 32)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 16.078098706801953,
+      "fontSize": "16px",
+      "status": "PASS"
+    },
+    {
+      "selector": ".product-context .source-note",
+      "foreground": "rgb(114, 89, 99)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 6.316542893801717,
+      "fontSize": "12px",
+      "status": "PASS"
+    },
+    {
+      "selector": ".block-price",
+      "foreground": "rgb(149, 29, 29)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 8.49720863610804,
+      "fontSize": "17px",
+      "status": "PASS"
+    },
+    {
+      "selector": ".primary-button",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(170, 30, 30)",
+      "ratio": 7.207414213862061,
+      "fontSize": "14px",
+      "status": "PASS"
+    },
+    {
+      "selector": ".size-letter",
+      "foreground": "rgb(149, 29, 29)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 8.49720863610804,
+      "fontSize": "52px",
+      "status": "PASS"
+    },
+    {
+      "selector": ".result-jump",
+      "foreground": "rgb(149, 29, 29)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 8.49720863610804,
+      "fontSize": "14px",
+      "status": "PASS"
+    }
+  ],
+  "targets": [
+    {
+      "selector": "#product-code",
+      "height": 46,
+      "status": "PASS"
+    },
+    {
+      "selector": "#measure-waist",
+      "height": 46,
+      "status": "PASS"
+    },
+    {
+      "selector": ".primary-button",
+      "height": 45,
+      "status": "PASS"
+    },
+    {
+      "selector": ".block-button",
+      "height": 44,
+      "status": "PASS"
+    },
+    {
+      "selector": ".result-jump",
+      "height": 44,
+      "status": "PASS"
+    }
+  ],
+  "dist": [
+    {
+      "filename": "index-BiILCrfZ.css",
+      "bytes": 25713,
+      "sha256": "cc386d1915b5f84b685b321e2bca0060b368047024520c215b2b125d51c3d11d"
+    },
+    {
+      "filename": "index-CrMC_RBn.js",
+      "bytes": 295231,
+      "sha256": "d0823b26c4525baaf26919f1ae8faeb5c4b67f679e8edd39cd3245100f3aacc7"
+    }
+  ]
+}

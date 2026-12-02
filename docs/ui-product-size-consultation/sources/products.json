@@ -1,0 +1,494 @@
+{
+  "source": {
+    "zip": "D:\\Download\\for-her-fashion-ai-main (1).zip",
+    "zipSha256": "72244a811d7ebcdaa80aee7fa6da401f4a625adf193749b2813376698abf91a6",
+    "archiveRoot": "for-her-fashion-ai-main/",
+    "datasetPath": "data/forher_dataset_v2.10.json",
+    "datasetVersion": "2.10",
+    "datasetSha256": "5b3feac4a00f034c4d36a1bc8c277fbb9e0c62d6446153acbcdff6608269d41d",
+    "datasetGeneratedAt": "2026-11-26T13:40:00+07:00",
+    "referenceManifest": "../qa/reference-manifest.json",
+    "note": "Supplied Task 9 code and v2.10 fixture; not an approved Task 10 API revision."
+  },
+  "capture": {
+    "mode": "offline_testclient_fixture",
+    "capturedAt": "2026-12-02T11:10:26.266655+07:00",
+    "endpoint": "POST /v1/ai/orchestrate",
+    "externalNetworkBlocked": true,
+    "aiProviderConnected": false,
+    "codeModified": false,
+    "note": "Recorded Task 9 module responses for controlled UI review, not live AI or Task 10 acceptance."
+  },
+  "products": [
+    {
+      "productId": 12,
+      "code": "QUA0109",
+      "name": "Quần cullotes QUA0109",
+      "price": 435000,
+      "currency": "VND",
+      "material": "Cotton. Dài 100cm",
+      "descriptionExcerpt": "Quần cullotes QUA0109\n\nThông tin chi tiết sản phẩm\n\n– Chất liệu: Cotton. Dài 100cm \n\n– Bảng size tham khảo: S, M, L.\n+ Size S: Vòng 2 dưới 66cm\n+ Size M: Vòng 2 dưới 70cm\n+ Size L: Vòng 2 dưới 74cm",
+      "colors": [
+        "trắng",
+        "Đen"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "chartId": 5,
+      "chartRows": [
+        {
+          "id": 11,
+          "chartId": 5,
+          "sizeCode": "S",
+          "measurements": {
+            "dài": 100,
+            "vòng 2 tối đa": 66
+          },
+          "sourcePointer": "#/data/sizeChartRows/8"
+        },
+        {
+          "id": 10,
+          "chartId": 5,
+          "sizeCode": "M",
+          "measurements": {
+            "dài": 100,
+            "vòng 2 tối đa": 70
+          },
+          "sourcePointer": "#/data/sizeChartRows/9"
+        },
+        {
+          "id": 9,
+          "chartId": 5,
+          "sizeCode": "L",
+          "measurements": {
+            "dài": 100,
+            "vòng 2 tối đa": 74
+          },
+          "sourcePointer": "#/data/sizeChartRows/10"
+        }
+      ],
+      "chartUnit": "cm",
+      "strictSizeLimits": true,
+      "requiredFields": [
+        "waist"
+      ],
+      "imageUrl": null,
+      "imageAlt": "Chưa có ảnh của Quần cullotes QUA0109",
+      "imageReferences": [
+        {
+          "id": 50,
+          "productId": 12,
+          "colorId": null,
+          "fileId": 49,
+          "sortOrder": 0,
+          "sourceUrl": "https://forhershop.vn/wp-content/uploads/2024/07/AO09153-QUA010912.webp",
+          "file": {
+            "id": 49,
+            "storageKey": "external/49/ao09153-qua010912-webp",
+            "originalName": "AO09153-QUA010912.webp",
+            "mimeType": "image/webp",
+            "sizeBytes": 0,
+            "purpose": "PRODUCT_IMAGE",
+            "uploadedBy": null
+          },
+          "sourcePointer": "#/data/productImages/19",
+          "assetVerified": false
+        },
+        {
+          "id": 51,
+          "productId": 12,
+          "colorId": null,
+          "fileId": 50,
+          "sortOrder": 1,
+          "sourceUrl": "https://forhershop.vn/wp-content/uploads/2024/07/AO09044-QUA010913-scaled.webp",
+          "file": {
+            "id": 50,
+            "storageKey": "external/50/ao09044-qua010913-scaled-webp",
+            "originalName": "AO09044-QUA010913-scaled.webp",
+            "mimeType": "image/webp",
+            "sizeBytes": 0,
+            "purpose": "PRODUCT_IMAGE",
+            "uploadedBy": null
+          },
+          "sourcePointer": "#/data/productImages/20",
+          "assetVerified": false
+        },
+        {
+          "id": 52,
+          "productId": 12,
+          "colorId": null,
+          "fileId": 51,
+          "sortOrder": 2,
+          "sourceUrl": "https://forhershop.vn/wp-content/uploads/2024/07/AO06438-QUA010926-scaled.webp",
+          "file": {
+            "id": 51,
+            "storageKey": "external/51/ao06438-qua010926-scaled-webp",
+            "originalName": "AO06438-QUA010926-scaled.webp",
+            "mimeType": "image/webp",
+            "sizeBytes": 0,
+            "purpose": "PRODUCT_IMAGE",
+            "uploadedBy": null
+          },
+          "sourcePointer": "#/data/productImages/21",
+          "assetVerified": false
+        },
+        {
+          "id": 53,
+          "productId": 12,
+          "colorId": null,
+          "fileId": 52,
+          "sortOrder": 3,
+          "sourceUrl": "https://forhershop.vn/wp-content/uploads/2024/07/AO06438-QUA010925-scaled.webp",
+          "file": {
+            "id": 52,
+            "storageKey": "external/52/ao06438-qua010925-scaled-webp",
+            "originalName": "AO06438-QUA010925-scaled.webp",
+            "mimeType": "image/webp",
+            "sizeBytes": 0,
+            "purpose": "PRODUCT_IMAGE",
+            "uploadedBy": null
+          },
+          "sourcePointer": "#/data/productImages/22",
+          "assetVerified": false
+        }
+      ],
+      "imageNote": "Archive contains metadata, not product image files; source URLs were not fetched.",
+      "inStock": true,
+      "stockIsSample": true,
+      "stockLabel": "Tồn kho mô phỏng; không phải tồn kho cửa hàng hiện tại",
+      "sources": {
+        "datasetPath": "data/forher_dataset_v2.10.json",
+        "datasetSha256": "5b3feac4a00f034c4d36a1bc8c277fbb9e0c62d6446153acbcdff6608269d41d",
+        "jsonPointer": "#/data/products/4",
+        "productRecordId": "product-QUA0109",
+        "missingRecordId": "missing-QUA0109",
+        "estimatedRowsExcluded": [
+          15,
+          32,
+          33,
+          34
+        ]
+      }
+    },
+    {
+      "productId": 15,
+      "code": "DA0831",
+      "name": "Váy cổ tròn xếp ly hoa nhí DA0831",
+      "price": 495000,
+      "currency": "VND",
+      "material": "Cotton, khóa kéo sau",
+      "descriptionExcerpt": "– Váy cổ tròn xếp ly hoa nhí DA0831\n\nThông tin chi tiết sản phẩm\n\n– Chất liệu: Cotton, khóa kéo sau\n\n– Bảng size tham khảo : S M L XL . Dài 93cm .\n+ Size S: Vòng 1 dưới 82cm, Vòng 2 dưới 66cm\n+ Size M: Vòng 1 dưới 86cm, Vòng 2 dưới 70cm\n+ Size L: Vòng 1 dưới 90cm, Vòng 2 dưới 74cm",
+      "colors": [
+        "đỏ",
+        "xanh dương",
+        "Xanh ngọc"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "chartId": 8,
+      "chartRows": [
+        {
+          "id": 22,
+          "chartId": 8,
+          "sizeCode": "S",
+          "measurements": {
+            "dài": 93,
+            "vòng 1 tối đa": 82,
+            "vòng 2 tối đa": 66
+          },
+          "sourcePointer": "#/data/sizeChartRows/19"
+        },
+        {
+          "id": 21,
+          "chartId": 8,
+          "sizeCode": "M",
+          "measurements": {
+            "dài": 93,
+            "vòng 1 tối đa": 86,
+            "vòng 2 tối đa": 70
+          },
+          "sourcePointer": "#/data/sizeChartRows/20"
+        },
+        {
+          "id": 20,
+          "chartId": 8,
+          "sizeCode": "L",
+          "measurements": {
+            "dài": 93,
+            "vòng 1 tối đa": 90,
+            "vòng 2 tối đa": 74
+          },
+          "sourcePointer": "#/data/sizeChartRows/21"
+        }
+      ],
+      "chartUnit": "cm",
+      "strictSizeLimits": true,
+      "requiredFields": [
+        "chest",
+        "waist"
+      ],
+      "imageUrl": null,
+      "imageAlt": "Chưa có ảnh của Váy cổ tròn xếp ly hoa nhí DA0831",
+      "imageReferences": [
+        {
+          "id": 71,
+          "productId": 15,
+          "colorId": null,
+          "fileId": 70,
+          "sortOrder": 0,
+          "sourceUrl": "https://forhershop.vn/wp-content/uploads/2025/10/DA08313.webp",
+          "file": {
+            "id": 70,
+            "storageKey": "external/70/da08313-webp",
+            "originalName": "DA08313.webp",
+            "mimeType": "image/webp",
+            "sizeBytes": 0,
+            "purpose": "PRODUCT_IMAGE",
+            "uploadedBy": null
+          },
+          "sourcePointer": "#/data/productImages/40",
+          "assetVerified": false
+        },
+        {
+          "id": 72,
+          "productId": 15,
+          "colorId": null,
+          "fileId": 71,
+          "sortOrder": 1,
+          "sourceUrl": "https://forhershop.vn/wp-content/uploads/2025/10/DA08312.webp",
+          "file": {
+            "id": 71,
+            "storageKey": "external/71/da08312-webp",
+            "originalName": "DA08312.webp",
+            "mimeType": "image/webp",
+            "sizeBytes": 0,
+            "purpose": "PRODUCT_IMAGE",
+            "uploadedBy": null
+          },
+          "sourcePointer": "#/data/productImages/41",
+          "assetVerified": false
+        },
+        {
+          "id": 73,
+          "productId": 15,
+          "colorId": null,
+          "fileId": 72,
+          "sortOrder": 2,
+          "sourceUrl": "https://forhershop.vn/wp-content/uploads/2025/10/DA0831.webp",
+          "file": {
+            "id": 72,
+            "storageKey": "external/72/da0831-webp",
+            "originalName": "DA0831.webp",
+            "mimeType": "image/webp",
+            "sizeBytes": 0,
+            "purpose": "PRODUCT_IMAGE",
+            "uploadedBy": null
+          },
+          "sourcePointer": "#/data/productImages/42",
+          "assetVerified": false
+        }
+      ],
+      "imageNote": "Archive contains metadata, not product image files; source URLs were not fetched.",
+      "inStock": true,
+      "stockIsSample": true,
+      "stockLabel": "Tồn kho mô phỏng; không phải tồn kho cửa hàng hiện tại",
+      "sources": {
+        "datasetPath": "data/forher_dataset_v2.10.json",
+        "datasetSha256": "5b3feac4a00f034c4d36a1bc8c277fbb9e0c62d6446153acbcdff6608269d41d",
+        "jsonPointer": "#/data/products/7",
+        "productRecordId": "product-DA0831",
+        "missingRecordId": "missing-DA0831",
+        "estimatedRowsExcluded": [
+          15,
+          32,
+          33,
+          34
+        ]
+      }
+    },
+    {
+      "productId": 1,
+      "code": "AO0474",
+      "name": "Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589",
+      "price": 345000,
+      "currency": "VND",
+      "material": "LỤA",
+      "descriptionExcerpt": "Sản phẩm Áo sơ mi nữ tay ngắn AO0474 - AO0404 - AO0589\n\nThông tin chi tiết sản phẩm\n\n- Chất liệu : LỤA\n\n- Bảng size tham khảo : FREESIZE\n\n+ Dài: 57cm\n\n+ Vòng 1: 96cm\n\n+ Tay: 19cm",
+      "colors": [
+        "trắng",
+        "Đen",
+        "hồng",
+        "Kem",
+        "xanh đen",
+        "cam nude",
+        "xanh min",
+        "Cam đất",
+        "hồng đất",
+        "cam đất đậm",
+        "xám",
+        "đỏ",
+        "xanh mạ",
+        "xanh rêu",
+        "xanh đậu đậm",
+        "tím",
+        "hồng dâu",
+        "xanh lá",
+        "trắng tinh",
+        "xanh rêu đậm",
+        "xanh lá nhạt",
+        "hồng nhạt",
+        "vàng",
+        "xanh da trời",
+        "nâu cafe sữa",
+        "nâu cam",
+        "xanh coban",
+        "xanh navy",
+        "hồng phấn"
+      ],
+      "sizes": [
+        "FREESIZE"
+      ],
+      "chartId": 1,
+      "chartRows": [
+        {
+          "id": 1,
+          "chartId": 1,
+          "sizeCode": "FREESIZE",
+          "measurements": {
+            "dài": 57,
+            "vòng 1": 96,
+            "dài tay": 19
+          },
+          "sourcePointer": "#/data/sizeChartRows/0"
+        }
+      ],
+      "chartUnit": "cm",
+      "strictSizeLimits": false,
+      "requiredFields": [
+        "body_measurement"
+      ],
+      "imageUrl": null,
+      "imageAlt": "Chưa có ảnh của Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589",
+      "imageReferences": [
+        {
+          "id": 1,
+          "productId": 1,
+          "colorId": null,
+          "fileId": 1,
+          "sortOrder": 0,
+          "sourceUrl": "https://forhershop.vn/wp-content/uploads/2023/06/AO04745-QUA00491-2.jpg",
+          "file": {
+            "id": 1,
+            "storageKey": "external/1/ao04745-qua00491-2-jpg",
+            "originalName": "AO04745-QUA00491-2.jpg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 0,
+            "purpose": "PRODUCT_IMAGE",
+            "uploadedBy": null
+          },
+          "sourcePointer": "#/data/productImages/0",
+          "assetVerified": false
+        },
+        {
+          "id": 2,
+          "productId": 1,
+          "colorId": null,
+          "fileId": 2,
+          "sortOrder": 1,
+          "sourceUrl": "https://forhershop.vn/wp-content/uploads/2023/06/z3348368150696_68d929cddb999c49c9e290b499763258.jpg",
+          "file": {
+            "id": 2,
+            "storageKey": "external/2/z3348368150696-68d929cddb999c49c9e290b499763258-jpg",
+            "originalName": "z3348368150696_68d929cddb999c49c9e290b499763258.jpg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 0,
+            "purpose": "PRODUCT_IMAGE",
+            "uploadedBy": null
+          },
+          "sourcePointer": "#/data/productImages/1",
+          "assetVerified": false
+        },
+        {
+          "id": 3,
+          "productId": 1,
+          "colorId": null,
+          "fileId": 3,
+          "sortOrder": 2,
+          "sourceUrl": "https://forhershop.vn/wp-content/uploads/2023/06/z4133102988800_e4d359f53d6dc009947d62c03f61f11a.jpg",
+          "file": {
+            "id": 3,
+            "storageKey": "external/3/z4133102988800-e4d359f53d6dc009947d62c03f61f11a-jpg",
+            "originalName": "z4133102988800_e4d359f53d6dc009947d62c03f61f11a.jpg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 0,
+            "purpose": "PRODUCT_IMAGE",
+            "uploadedBy": null
+          },
+          "sourcePointer": "#/data/productImages/2",
+          "assetVerified": false
+        },
+        {
+          "id": 4,
+          "productId": 1,
+          "colorId": null,
+          "fileId": 4,
+          "sortOrder": 3,
+          "sourceUrl": "https://forhershop.vn/wp-content/uploads/2023/06/z4133103089551_f870af978fa4ce874858b1ceedaf378c.jpg",
+          "file": {
+            "id": 4,
+            "storageKey": "external/4/z4133103089551-f870af978fa4ce874858b1ceedaf378c-jpg",
+            "originalName": "z4133103089551_f870af978fa4ce874858b1ceedaf378c.jpg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 0,
+            "purpose": "PRODUCT_IMAGE",
+            "uploadedBy": null
+          },
+          "sourcePointer": "#/data/productImages/3",
+          "assetVerified": false
+        },
+        {
+          "id": 5,
+          "productId": 1,
+          "colorId": null,
+          "fileId": 5,
+          "sortOrder": 4,
+          "sourceUrl": "https://forhershop.vn/wp-content/uploads/2023/06/z4133102992580_03bf170fc80e939f501f06c6ff11bb48.jpg",
+          "file": {
+            "id": 5,
+            "storageKey": "external/5/z4133102992580-03bf170fc80e939f501f06c6ff11bb48-jpg",
+            "originalName": "z4133102992580_03bf170fc80e939f501f06c6ff11bb48.jpg",
+            "mimeType": "image/jpeg",
+            "sizeBytes": 0,
+            "purpose": "PRODUCT_IMAGE",
+            "uploadedBy": null
+          },
+          "sourcePointer": "#/data/productImages/4",
+          "assetVerified": false
+        }
+      ],
+      "imageNote": "Archive contains metadata, not product image files; source URLs were not fetched.",
+      "inStock": true,
+      "stockIsSample": true,
+      "stockLabel": "Tồn kho mô phỏng; không phải tồn kho cửa hàng hiện tại",
+      "sources": {
+        "datasetPath": "data/forher_dataset_v2.10.json",
+        "datasetSha256": "5b3feac4a00f034c4d36a1bc8c277fbb9e0c62d6446153acbcdff6608269d41d",
+        "jsonPointer": "#/data/products/0",
+        "productRecordId": "product-AO0474",
+        "missingRecordId": "missing-AO0474",
+        "estimatedRowsExcluded": [
+          15,
+          32,
+          33,
+          34
+        ]
+      }
+    }
+  ]
+}

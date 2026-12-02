@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png -text
+# Preserve captured text inside generated bundles, including source whitespace.
+dist/** -text whitespace=-blank-at-eol linguist-generated=true

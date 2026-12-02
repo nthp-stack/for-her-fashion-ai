@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext", "moduleResolution": "Bundler", "jsx": "react-jsx",
+    "strict": true, "noEmit": true, "skipLibCheck": true,
+    "allowImportingTsExtensions": true, "resolveJsonModule": true,
+    "verbatimModuleSyntax": true, "isolatedModules": true,
+    "noUnusedLocals": true, "noUnusedParameters": true,
+    "paths": {
+      "@chatbot/*": ["../../Task8.2/ai-sales-assistant/chatbot-source/src/*", "../../chatbot-source/src/*"],
+      "react": ["../../Task8.2/ai-sales-assistant/demo/node_modules/@types/react/index.d.ts", "../../Task8.2/ai-sales-assistant/chatbot-source/node_modules/@types/react/index.d.ts", "../../chatbot-source/node_modules/@types/react/index.d.ts"],
+      "react/*": ["../../Task8.2/ai-sales-assistant/demo/node_modules/@types/react/*", "../../Task8.2/ai-sales-assistant/chatbot-source/node_modules/@types/react/*", "../../chatbot-source/node_modules/@types/react/*"],
+      "react-dom/*": ["../../Task8.2/ai-sales-assistant/demo/node_modules/@types/react-dom/*", "../../Task8.2/ai-sales-assistant/chatbot-source/node_modules/@types/react-dom/*", "../../chatbot-source/node_modules/@types/react-dom/*"],
+      "lucide-react": ["../../Task8.2/ai-sales-assistant/chatbot-source/node_modules/lucide-react/dist/lucide-react.d.ts", "../../chatbot-source/node_modules/lucide-react/dist/lucide-react.d.ts"]
+    }
+  },
+  "include": ["src", "sources/*.json"]
+}

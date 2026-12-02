@@ -1,0 +1,92 @@
+{
+  "startedAt": "2026-12-02T06:56:45.560Z",
+  "completedAt": "2026-12-02T06:57:00.801Z",
+  "baseURL": "http://127.0.0.1:5183/",
+  "scope": "Targeted regression after final no-result resubmit logic fix. Compiled UI with recorded Task 9 responses; no live AI/API acceptance.",
+  "buildAsset": "index-CrMC_RBn.js",
+  "browser": "Microsoft Edge headless via existing Playwright",
+  "viewports": [
+    375,
+    768,
+    1440
+  ],
+  "blockedExternalRequests": [],
+  "pageErrors": [],
+  "checks": [
+    {
+      "width": 375,
+      "id": "unchanged-no-result-resubmit",
+      "criterion": "Unchanged recorded search can be submitted again without requiring a product",
+      "status": "PASS",
+      "observed": "2 requests, 2 recorded no-result assistant responses, 2 intentional user turns; no missing-product error",
+      "evidence": "Compiled standalone demo, DOM/browser assertions; no screenshots"
+    },
+    {
+      "width": 375,
+      "id": "changed-note-requires-context",
+      "criterion": "Editing search note invalidates old replay exemption and normal required-product validation resumes",
+      "status": "PASS",
+      "observed": "Edited note retained; prior result stale; product-required error and focus; request count remains 1",
+      "evidence": "Compiled standalone demo, DOM/browser assertions; no screenshots"
+    },
+    {
+      "width": 375,
+      "id": "choose-product-after-no-result",
+      "criterion": "Selecting a sample product leaves no-result context and produces a fresh recorded product response",
+      "status": "PASS",
+      "observed": "Selected QUA0109 and explicitly cleared old search note; request 2 uses product-QUA0109 recording, fresh summary/context, no invented size",
+      "evidence": "Compiled standalone demo, DOM/browser assertions; no screenshots"
+    },
+    {
+      "width": 768,
+      "id": "unchanged-no-result-resubmit",
+      "criterion": "Unchanged recorded search can be submitted again without requiring a product",
+      "status": "PASS",
+      "observed": "2 requests, 2 recorded no-result assistant responses, 2 intentional user turns; no missing-product error",
+      "evidence": "Compiled standalone demo, DOM/browser assertions; no screenshots"
+    },
+    {
+      "width": 768,
+      "id": "changed-note-requires-context",
+      "criterion": "Editing search note invalidates old replay exemption and normal required-product validation resumes",
+      "status": "PASS",
+      "observed": "Edited note retained; prior result stale; product-required error and focus; request count remains 1",
+      "evidence": "Compiled standalone demo, DOM/browser assertions; no screenshots"
+    },
+    {
+      "width": 768,
+      "id": "choose-product-after-no-result",
+      "criterion": "Selecting a sample product leaves no-result context and produces a fresh recorded product response",
+      "status": "PASS",
+      "observed": "Selected QUA0109 and explicitly cleared old search note; request 2 uses product-QUA0109 recording, fresh summary/context, no invented size",
+      "evidence": "Compiled standalone demo, DOM/browser assertions; no screenshots"
+    },
+    {
+      "width": 1440,
+      "id": "unchanged-no-result-resubmit",
+      "criterion": "Unchanged recorded search can be submitted again without requiring a product",
+      "status": "PASS",
+      "observed": "2 requests, 2 recorded no-result assistant responses, 2 intentional user turns; no missing-product error",
+      "evidence": "Compiled standalone demo, DOM/browser assertions; no screenshots"
+    },
+    {
+      "width": 1440,
+      "id": "changed-note-requires-context",
+      "criterion": "Editing search note invalidates old replay exemption and normal required-product validation resumes",
+      "status": "PASS",
+      "observed": "Edited note retained; prior result stale; product-required error and focus; request count remains 1",
+      "evidence": "Compiled standalone demo, DOM/browser assertions; no screenshots"
+    },
+    {
+      "width": 1440,
+      "id": "choose-product-after-no-result",
+      "criterion": "Selecting a sample product leaves no-result context and produces a fresh recorded product response",
+      "status": "PASS",
+      "observed": "Selected QUA0109 and explicitly cleared old search note; request 2 uses product-QUA0109 recording, fresh summary/context, no invented size",
+      "evidence": "Compiled standalone demo, DOM/browser assertions; no screenshots"
+    }
+  ],
+  "total": 9,
+  "passed": 9,
+  "failed": 0
+}

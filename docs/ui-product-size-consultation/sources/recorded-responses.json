@@ -1,0 +1,1263 @@
+{
+  "source": {
+    "zip": "D:\\Download\\for-her-fashion-ai-main (1).zip",
+    "zipSha256": "72244a811d7ebcdaa80aee7fa6da401f4a625adf193749b2813376698abf91a6",
+    "archiveRoot": "for-her-fashion-ai-main/",
+    "datasetPath": "data/forher_dataset_v2.10.json",
+    "datasetVersion": "2.10",
+    "datasetSha256": "5b3feac4a00f034c4d36a1bc8c277fbb9e0c62d6446153acbcdff6608269d41d",
+    "datasetGeneratedAt": "2026-11-26T13:40:00+07:00",
+    "referenceManifest": "../qa/reference-manifest.json",
+    "note": "Supplied Task 9 code and v2.10 fixture; not an approved Task 10 API revision."
+  },
+  "capture": {
+    "mode": "offline_testclient_fixture",
+    "capturedAt": "2026-12-02T11:10:26.266655+07:00",
+    "endpoint": "POST /v1/ai/orchestrate",
+    "externalNetworkBlocked": true,
+    "aiProviderConnected": false,
+    "codeModified": false,
+    "note": "Recorded Task 9 module responses for controlled UI review, not live AI or Task 10 acceptance."
+  },
+  "records": [
+    {
+      "id": "product-QUA0109",
+      "request": {
+        "request_id": "ui-task10-1",
+        "conversation_id": "ui-review-product-QUA0109",
+        "message": "Cho mình xem QUA0109",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, Quần cullotes QUA0109 (QUA0109). Giá mẫu: 435.000đ. Chất liệu theo mô tả mẫu: Cotton. Dài 100cm. Màu được ghi nhận: trắng, Đen. Size có biến thể: S, M, L. Có biến thể còn hàng trong dữ liệu mẫu.",
+        "ui_components": [
+          {
+            "type": "product_card",
+            "data": {
+              "code": "QUA0109",
+              "name": "Quần cullotes QUA0109",
+              "price": 435000,
+              "currency": "VND",
+              "colors": [
+                "trắng",
+                "Đen"
+              ],
+              "sizes": [
+                "S",
+                "M",
+                "L"
+              ],
+              "in_stock": true,
+              "data_source": "sample_catalog",
+              "stock_is_sample": true,
+              "material": "Cotton. Dài 100cm"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "product_info",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-1",
+        "status": "success",
+        "entities": {
+          "product_code": "QUA0109"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "missing-QUA0109",
+      "request": {
+        "request_id": "ui-task10-2",
+        "conversation_id": "ui-review-missing-QUA0109",
+        "message": "Tư vấn size QUA0109",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, chị cho em số đo vòng eo để đối chiếu bảng của QUA0109 ạ.",
+        "ui_components": [
+          {
+            "type": "measurement_form",
+            "data": {
+              "missing_fields": [
+                "waist"
+              ],
+              "invalid_fields": [],
+              "prefill": {
+                "product_code": "QUA0109"
+              }
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-2",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "QUA0109"
+        },
+        "missing_fields": [
+          "waist"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "product-DA0831",
+      "request": {
+        "request_id": "ui-task10-3",
+        "conversation_id": "ui-review-product-DA0831",
+        "message": "Cho mình xem DA0831",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, Váy cổ tròn xếp ly hoa nhí DA0831 (DA0831). Giá mẫu: 495.000đ. Chất liệu theo mô tả mẫu: Cotton, khóa kéo sau. Màu được ghi nhận: đỏ, xanh dương, Xanh ngọc. Size có biến thể: S, M, L. Có biến thể còn hàng trong dữ liệu mẫu.",
+        "ui_components": [
+          {
+            "type": "product_card",
+            "data": {
+              "code": "DA0831",
+              "name": "Váy cổ tròn xếp ly hoa nhí DA0831",
+              "price": 495000,
+              "currency": "VND",
+              "colors": [
+                "đỏ",
+                "xanh dương",
+                "Xanh ngọc"
+              ],
+              "sizes": [
+                "S",
+                "M",
+                "L"
+              ],
+              "in_stock": true,
+              "data_source": "sample_catalog",
+              "stock_is_sample": true,
+              "material": "Cotton, khóa kéo sau"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "product_info",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-3",
+        "status": "success",
+        "entities": {
+          "product_code": "DA0831"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "missing-DA0831",
+      "request": {
+        "request_id": "ui-task10-4",
+        "conversation_id": "ui-review-missing-DA0831",
+        "message": "Tư vấn size DA0831",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, chị cho em số đo vòng ngực, vòng eo để đối chiếu bảng của DA0831 ạ.",
+        "ui_components": [
+          {
+            "type": "measurement_form",
+            "data": {
+              "missing_fields": [
+                "chest",
+                "waist"
+              ],
+              "invalid_fields": [],
+              "prefill": {
+                "product_code": "DA0831"
+              }
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-4",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "DA0831"
+        },
+        "missing_fields": [
+          "chest",
+          "waist"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "product-AO0474",
+      "request": {
+        "request_id": "ui-task10-5",
+        "conversation_id": "ui-review-product-AO0474",
+        "message": "Cho mình xem AO0474",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589 (AO0474). Giá mẫu: 345.000đ. Chất liệu theo mô tả mẫu: LỤA. Màu được ghi nhận: trắng, Đen, hồng, Kem, xanh đen, cam nude, xanh min, Cam đất, hồng đất, cam đất đậm, xám, đỏ, xanh mạ, xanh rêu, xanh đậu đậm, tím, hồng dâu, xanh lá, trắng tinh, xanh rêu đậm, xanh lá nhạt, hồng nhạt, vàng, xanh da trời, nâu cafe sữa, nâu cam, xanh coban, xanh navy, hồng phấn. Size có biến thể: FREESIZE. Có biến thể còn hàng trong dữ liệu mẫu.",
+        "ui_components": [
+          {
+            "type": "product_card",
+            "data": {
+              "code": "AO0474",
+              "name": "Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589",
+              "price": 345000,
+              "currency": "VND",
+              "colors": [
+                "trắng",
+                "Đen",
+                "hồng",
+                "Kem",
+                "xanh đen",
+                "cam nude",
+                "xanh min",
+                "Cam đất",
+                "hồng đất",
+                "cam đất đậm",
+                "xám",
+                "đỏ",
+                "xanh mạ",
+                "xanh rêu",
+                "xanh đậu đậm",
+                "tím",
+                "hồng dâu",
+                "xanh lá",
+                "trắng tinh",
+                "xanh rêu đậm",
+                "xanh lá nhạt",
+                "hồng nhạt",
+                "vàng",
+                "xanh da trời",
+                "nâu cafe sữa",
+                "nâu cam",
+                "xanh coban",
+                "xanh navy",
+                "hồng phấn"
+              ],
+              "sizes": [
+                "FREESIZE"
+              ],
+              "in_stock": true,
+              "data_source": "sample_catalog",
+              "stock_is_sample": true,
+              "material": "LỤA"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "product_info",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-5",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0474"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "missing-AO0474",
+      "request": {
+        "request_id": "ui-task10-6",
+        "conversation_id": "ui-review-missing-AO0474",
+        "message": "Tư vấn size AO0474",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, chị cho em số đo vòng ngực, eo hoặc mông để đối chiếu bảng của AO0474 ạ.",
+        "ui_components": [
+          {
+            "type": "measurement_form",
+            "data": {
+              "missing_fields": [
+                "body_measurement"
+              ],
+              "invalid_fields": [],
+              "prefill": {
+                "product_code": "AO0474"
+              }
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-6",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0474"
+        },
+        "missing_fields": [
+          "body_measurement"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "size-QUA0109-waist-65",
+      "request": {
+        "request_id": "ui-task10-7",
+        "conversation_id": "ui-review-size-QUA0109-waist-65",
+        "message": "Tư vấn size QUA0109. Vòng eo 65 cm.",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, size S của QUA0109 là gợi ý tham khảo theo bảng mẫu (vòng eo dưới 66 cm). Độ vừa thực tế còn tùy form và sở thích của chị ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "QUA0109",
+              "recommended_size": "S",
+              "rule_applied": "fixture_strict_upper_bounds",
+              "in_stock": true,
+              "show_size_chart": true,
+              "stock_is_sample": true
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-7",
+        "status": "success",
+        "entities": {
+          "waist": 65,
+          "product_code": "QUA0109"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "size-QUA0109-waist-66",
+      "request": {
+        "request_id": "ui-task10-8",
+        "conversation_id": "ui-review-size-QUA0109-waist-66",
+        "message": "Tư vấn size QUA0109. Vòng eo 66 cm.",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, size M của QUA0109 là gợi ý tham khảo theo bảng mẫu (vòng eo dưới 70 cm). Độ vừa thực tế còn tùy form và sở thích của chị ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "QUA0109",
+              "recommended_size": "M",
+              "rule_applied": "fixture_strict_upper_bounds",
+              "in_stock": true,
+              "show_size_chart": true,
+              "stock_is_sample": true
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-8",
+        "status": "success",
+        "entities": {
+          "waist": 66,
+          "product_code": "QUA0109"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "size-QUA0109-waist-68",
+      "request": {
+        "request_id": "ui-task10-9",
+        "conversation_id": "ui-review-size-QUA0109-waist-68",
+        "message": "Tư vấn size QUA0109. Vòng eo 68 cm.",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, size M của QUA0109 là gợi ý tham khảo theo bảng mẫu (vòng eo dưới 70 cm). Độ vừa thực tế còn tùy form và sở thích của chị ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "QUA0109",
+              "recommended_size": "M",
+              "rule_applied": "fixture_strict_upper_bounds",
+              "in_stock": true,
+              "show_size_chart": true,
+              "stock_is_sample": true
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-9",
+        "status": "success",
+        "entities": {
+          "waist": 68,
+          "product_code": "QUA0109"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "size-QUA0109-waist-69",
+      "request": {
+        "request_id": "ui-task10-10",
+        "conversation_id": "ui-review-size-QUA0109-waist-69",
+        "message": "Tư vấn size QUA0109. Vòng eo 69 cm.",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, size M của QUA0109 là gợi ý tham khảo theo bảng mẫu (vòng eo dưới 70 cm). Độ vừa thực tế còn tùy form và sở thích của chị ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "QUA0109",
+              "recommended_size": "M",
+              "rule_applied": "fixture_strict_upper_bounds",
+              "in_stock": true,
+              "show_size_chart": true,
+              "stock_is_sample": true
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-10",
+        "status": "success",
+        "entities": {
+          "waist": 69,
+          "product_code": "QUA0109"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "size-QUA0109-waist-70",
+      "request": {
+        "request_id": "ui-task10-11",
+        "conversation_id": "ui-review-size-QUA0109-waist-70",
+        "message": "Tư vấn size QUA0109. Vòng eo 70 cm.",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, size L của QUA0109 là gợi ý tham khảo theo bảng mẫu (vòng eo dưới 74 cm). Độ vừa thực tế còn tùy form và sở thích của chị ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "QUA0109",
+              "recommended_size": "L",
+              "rule_applied": "fixture_strict_upper_bounds",
+              "in_stock": true,
+              "show_size_chart": true,
+              "stock_is_sample": true
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-11",
+        "status": "success",
+        "entities": {
+          "waist": 70,
+          "product_code": "QUA0109"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "size-QUA0109-waist-73",
+      "request": {
+        "request_id": "ui-task10-12",
+        "conversation_id": "ui-review-size-QUA0109-waist-73",
+        "message": "Tư vấn size QUA0109. Vòng eo 73 cm.",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, size L của QUA0109 là gợi ý tham khảo theo bảng mẫu (vòng eo dưới 74 cm). Độ vừa thực tế còn tùy form và sở thích của chị ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "QUA0109",
+              "recommended_size": "L",
+              "rule_applied": "fixture_strict_upper_bounds",
+              "in_stock": true,
+              "show_size_chart": true,
+              "stock_is_sample": true
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-12",
+        "status": "success",
+        "entities": {
+          "waist": 73,
+          "product_code": "QUA0109"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "size-QUA0109-waist-74",
+      "request": {
+        "request_id": "ui-task10-13",
+        "conversation_id": "ui-review-size-QUA0109-waist-74",
+        "message": "Tư vấn size QUA0109. Vòng eo 74 cm.",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, em chưa tìm được size của QUA0109 thỏa các giới hạn số đo trong bảng mẫu. Chị có thể nhờ nhân viên tư vấn thêm ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "QUA0109",
+              "recommended_size": null,
+              "rule_applied": "fixture_strict_upper_bounds",
+              "in_stock": null,
+              "show_size_chart": true,
+              "stock_is_sample": true
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-13",
+        "status": "success",
+        "entities": {
+          "waist": 74,
+          "product_code": "QUA0109"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "size-QUA0109-waist-110",
+      "request": {
+        "request_id": "ui-task10-14",
+        "conversation_id": "ui-review-size-QUA0109-waist-110",
+        "message": "Tư vấn size QUA0109. Vòng eo 110 cm.",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, em chưa tìm được size của QUA0109 thỏa các giới hạn số đo trong bảng mẫu. Chị có thể nhờ nhân viên tư vấn thêm ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "QUA0109",
+              "recommended_size": null,
+              "rule_applied": "fixture_strict_upper_bounds",
+              "in_stock": null,
+              "show_size_chart": true,
+              "stock_is_sample": true
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-14",
+        "status": "success",
+        "entities": {
+          "waist": 110,
+          "product_code": "QUA0109"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "size-DA0831-chest-85",
+      "request": {
+        "request_id": "ui-task10-15",
+        "conversation_id": "ui-review-size-DA0831-chest-85",
+        "message": "Tư vấn size DA0831. Vòng ngực 85 cm.",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, chị cho em số đo vòng eo để đối chiếu bảng của DA0831 ạ.",
+        "ui_components": [
+          {
+            "type": "measurement_form",
+            "data": {
+              "missing_fields": [
+                "waist"
+              ],
+              "invalid_fields": [],
+              "prefill": {
+                "product_code": "DA0831"
+              }
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-15",
+        "status": "need_more_info",
+        "entities": {
+          "chest": 85,
+          "product_code": "DA0831"
+        },
+        "missing_fields": [
+          "waist"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "size-DA0831-chest-85-waist-69",
+      "request": {
+        "request_id": "ui-task10-16",
+        "conversation_id": "ui-review-size-DA0831-chest-85-waist-69",
+        "message": "Tư vấn size DA0831. Vòng ngực 85 cm. Vòng eo 69 cm.",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, size M của DA0831 là gợi ý tham khảo theo bảng mẫu (vòng ngực dưới 86 cm, vòng eo dưới 70 cm). Độ vừa thực tế còn tùy form và sở thích của chị ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "DA0831",
+              "recommended_size": "M",
+              "rule_applied": "fixture_strict_upper_bounds",
+              "in_stock": true,
+              "show_size_chart": true,
+              "stock_is_sample": true
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-16",
+        "status": "success",
+        "entities": {
+          "chest": 85,
+          "waist": 69,
+          "product_code": "DA0831"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "size-DA0831-chest-90-waist-74",
+      "request": {
+        "request_id": "ui-task10-17",
+        "conversation_id": "ui-review-size-DA0831-chest-90-waist-74",
+        "message": "Tư vấn size DA0831. Vòng ngực 90 cm. Vòng eo 74 cm.",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, em chưa tìm được size của DA0831 thỏa các giới hạn số đo trong bảng mẫu. Chị có thể nhờ nhân viên tư vấn thêm ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "DA0831",
+              "recommended_size": null,
+              "rule_applied": "fixture_strict_upper_bounds",
+              "in_stock": null,
+              "show_size_chart": true,
+              "stock_is_sample": true
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-17",
+        "status": "success",
+        "entities": {
+          "chest": 90,
+          "waist": 74,
+          "product_code": "DA0831"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "size-AO0474-chest-86",
+      "request": {
+        "request_id": "ui-task10-18",
+        "conversation_id": "ui-review-size-AO0474-chest-86",
+        "message": "Tư vấn size AO0474. Vòng ngực 86 cm.",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, bảng số đo tham khảo của AO0474: FREESIZE: dài 57 cm, vòng 1 96 cm, dài tay 19 cm. Chị có thể nhờ nhân viên đối chiếu độ vừa thực tế ạ.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-18",
+        "status": "success",
+        "entities": {
+          "chest": 86,
+          "product_code": "AO0474"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "no-results",
+      "request": {
+        "request_id": "ui-task10-19",
+        "conversation_id": "ui-review-no-results",
+        "message": "Tìm đầm dưới 1 nghìn",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, em chưa tìm thấy mẫu phù hợp với các tiêu chí này trong dữ liệu mẫu. Chị muốn thử màu, size hoặc ngân sách khác không ạ?",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "product_search",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "ui-task10-19",
+        "status": "success",
+        "entities": {},
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    },
+    {
+      "id": "no-product",
+      "request": {
+        "request_id": "ui-task10-20",
+        "conversation_id": "ui-review-no-product",
+        "message": "Tư vấn size giúp mình",
+        "history": []
+      },
+      "response": {
+        "reply_text": "Dạ, em đối chiếu số đo theo bảng size của từng sản phẩm. Chị gửi giúp em mã hoặc tên mẫu đang quan tâm ạ.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [],
+        "request_id": "ui-task10-20",
+        "status": "need_more_info",
+        "entities": {},
+        "missing_fields": [
+          "product_code"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      },
+      "httpStatus": 200
+    }
+  ],
+  "assertions": [
+    {
+      "id": "product-QUA0109-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "product-QUA0109-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "missing-QUA0109-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "missing-QUA0109-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "product-DA0831-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "product-DA0831-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "missing-DA0831-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "missing-DA0831-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "product-AO0474-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "product-AO0474-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "missing-AO0474-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "missing-AO0474-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-QUA0109-waist-65-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "size-QUA0109-waist-65-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-QUA0109-waist-66-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "size-QUA0109-waist-66-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-QUA0109-waist-68-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "size-QUA0109-waist-68-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-QUA0109-waist-69-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "size-QUA0109-waist-69-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-QUA0109-waist-70-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "size-QUA0109-waist-70-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-QUA0109-waist-73-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "size-QUA0109-waist-73-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-QUA0109-waist-74-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "size-QUA0109-waist-74-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-QUA0109-waist-110-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "size-QUA0109-waist-110-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-DA0831-chest-85-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "size-DA0831-chest-85-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-DA0831-chest-85-waist-69-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "size-DA0831-chest-85-waist-69-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-DA0831-chest-90-waist-74-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "size-DA0831-chest-90-waist-74-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-AO0474-chest-86-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "size-AO0474-chest-86-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "no-results-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "no-results-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "no-product-http",
+      "passed": true,
+      "detail": "Offline TestClient HTTP 200"
+    },
+    {
+      "id": "no-product-provider",
+      "passed": true,
+      "detail": "No LLM provider called"
+    },
+    {
+      "id": "size-QUA0109-waist-65",
+      "passed": true,
+      "detail": "Source module recommendation equals 'S'"
+    },
+    {
+      "id": "size-QUA0109-waist-66",
+      "passed": true,
+      "detail": "Source module recommendation equals 'M'"
+    },
+    {
+      "id": "size-QUA0109-waist-68",
+      "passed": true,
+      "detail": "Source module recommendation equals 'M'"
+    },
+    {
+      "id": "size-QUA0109-waist-69",
+      "passed": true,
+      "detail": "Source module recommendation equals 'M'"
+    },
+    {
+      "id": "size-QUA0109-waist-70",
+      "passed": true,
+      "detail": "Source module recommendation equals 'L'"
+    },
+    {
+      "id": "size-QUA0109-waist-73",
+      "passed": true,
+      "detail": "Source module recommendation equals 'L'"
+    },
+    {
+      "id": "size-QUA0109-waist-74",
+      "passed": true,
+      "detail": "Source module recommendation equals None"
+    },
+    {
+      "id": "size-QUA0109-waist-110",
+      "passed": true,
+      "detail": "Source module recommendation equals None"
+    },
+    {
+      "id": "DA0831-complete",
+      "passed": true,
+      "detail": "Source module returns M for chest 85 cm / waist 69 cm"
+    },
+    {
+      "id": "DA0831-missing",
+      "passed": true,
+      "detail": "Only waist is missing after chest 85 cm"
+    },
+    {
+      "id": "DA0831-outside",
+      "passed": true,
+      "detail": "No size extrapolated beyond strict source limits"
+    },
+    {
+      "id": "AO0474-reference",
+      "passed": true,
+      "detail": "Garment measurements do not become a body fit recommendation"
+    },
+    {
+      "id": "no-product",
+      "passed": true,
+      "detail": "A product must be identified before size consultation"
+    },
+    {
+      "id": "no-results",
+      "passed": true,
+      "detail": "No matching products are represented by an empty component list"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>For Her · Thư viện review Frontend/UI Task 10</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f6f4f1;color:#252020;font:16px/1.6 "Segoe UI",Arial,sans-serif}main{max-width:1200px;margin:auto;padding:32px 24px}h1{font-size:28px;line-height:1.3;margin:0 0 12px}h2{font-size:21px;margin:36px 0 16px}p{max-width:72ch;color:#6d6169}a{color:#951d1d;text-underline-offset:4px}a:focus-visible{outline:3px solid #951d1d;outline-offset:4px}.images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}figure{margin:0;min-width:0}figcaption{margin:10px 0 0;font-size:14px}img{display:block;width:100%;height:360px;object-fit:cover;object-position:top;background:white;border:1px solid #e6dfe3}footer{font-size:13px;margin-top:36px;color:#6d6169}@media(max-width:700px){.images{grid-template-columns:1fr}main{padding:24px 16px}img{height:440px}}
+  </style>
+</head>
+<body><main>
+  <h1>Review giao diện tư vấn sản phẩm & kích cỡ</h1>
+  <p>Nguyễn Đặng Xuân Phát · Task 10. Ảnh chụp demo độc lập dùng phản hồi mẫu; chưa kết nối AI thật hoặc Website chính thức. Bấm ảnh để xem PNG đầy đủ, không chỉ phần xem trước.</p>
+  <p><a href="http://127.0.0.1:5183/">Mở demo nếu server đang chạy</a> · <a href="README.md">Hướng dẫn</a> · <a href="UI_SPEC.md">Đặc tả giao diện</a> · <a href="TEST_RESULTS.md">Kết quả kiểm tra</a></p>
+  <h2>Sản phẩm, thông tin khách và kết quả size</h2>
+  <div class="images">
+    <figure><a href="screenshots/1440-success.png"><img src="screenshots/1440-success.png" alt="Desktop 1440px: sản phẩm QUA0109, eo 68 cm, kết quả size M"></a><figcaption>Desktop · 1440px · Kết quả có căn cứ trong bản ghi mẫu.</figcaption></figure>
+    <figure><a href="screenshots/768-success.png"><img src="screenshots/768-success.png" alt="Tablet 768px: ba nhóm thông tin xếp một cột"></a><figcaption>Tablet · 768px · Bố cục một cột.</figcaption></figure>
+    <figure><a href="screenshots/375-success.png"><img src="screenshots/375-success.png" alt="Mobile 375px: thông tin sản phẩm, khách và kết quả tư vấn"></a><figcaption>Mobile · 375px · Thẻ và form thích ứng chiều rộng.</figcaption></figure>
+  </div>
+  <h2>Cần bổ sung số đo</h2>
+  <div class="images">
+    <figure><a href="screenshots/1440-need_info.png"><img src="screenshots/1440-need_info.png" alt="Desktop: DA0831 đã có ngực 85 cm, còn thiếu vòng eo" loading="lazy"></a><figcaption>Desktop · DA0831 cần thêm vòng eo.</figcaption></figure>
+    <figure><a href="screenshots/768-need_info.png"><img src="screenshots/768-need_info.png" alt="Tablet: phản hồi hỏi vòng eo còn thiếu" loading="lazy"></a><figcaption>Tablet · Không làm mất số đo đã có.</figcaption></figure>
+    <figure><a href="screenshots/375-need_info.png"><img src="screenshots/375-need_info.png" alt="Mobile: form ngực và eo, phản hồi cần bổ sung" loading="lazy"></a><figcaption>Mobile · Phân biệt thông tin đã biết và còn thiếu.</figcaption></figure>
+  </div>
+  <h2>Lỗi mạng mô phỏng và thử lại</h2>
+  <div class="images">
+    <figure><a href="screenshots/1440-network.png"><img src="screenshots/1440-network.png" alt="Desktop: lỗi mạng có thông báo và nút thử lại" loading="lazy"></a><figcaption>Desktop · Thông tin khách vẫn giữ.</figcaption></figure>
+    <figure><a href="screenshots/768-network.png"><img src="screenshots/768-network.png" alt="Tablet: lỗi mạng mô phỏng và hướng xử lý" loading="lazy"></a><figcaption>Tablet · Lỗi có chữ và thao tác phục hồi.</figcaption></figure>
+    <figure><a href="screenshots/375-network.png"><img src="screenshots/375-network.png" alt="Mobile: nút Thử lại và thông tin đã nhập" loading="lazy"></a><figcaption>Mobile · Không chỉ dùng màu để báo lỗi.</figcaption></figure>
+  </div>
+  <h2>Ngoài bảng size và sửa thông tin sau kết quả</h2>
+  <div class="images">
+    <figure><a href="screenshots/1440-out_of_range.png"><img src="screenshots/1440-out_of_range.png" alt="Desktop: eo 74 cm không có size thỏa giới hạn" loading="lazy"></a><figcaption>Desktop · Không tự chọn size gần nhất.</figcaption></figure>
+    <figure><a href="screenshots/375-out_of_range.png"><img src="screenshots/375-out_of_range.png" alt="Mobile: thông báo ngoài phạm vi bảng size" loading="lazy"></a><figcaption>Mobile · Giải thích rõ giới hạn dữ liệu.</figcaption></figure>
+    <figure><a href="screenshots/375-edited.png"><img src="screenshots/375-edited.png" alt="Mobile: eo đã sửa thành 69 cm, kết quả theo eo 68 cm được đánh dấu cần cập nhật" loading="lazy"></a><figcaption>Mobile · Kết quả cũ được đánh dấu cần tư vấn lại.</figcaption></figure>
+    <figure><a href="screenshots/1440-edited.png"><img src="screenshots/1440-edited.png" alt="Desktop: cảnh báo thông tin đã thay đổi, kết quả trước cần cập nhật" loading="lazy"></a><figcaption>Desktop · Giữ rõ bộ thông tin áp dụng.</figcaption></figure>
+  </div>
+  <h2>Tìm kiếm không có kết quả</h2>
+  <div class="images">
+    <figure><a href="screenshots/1440-no_results.png"><img src="screenshots/1440-no_results.png" alt="Desktop: lần tìm đầm dưới một nghìn không có sản phẩm khớp, khác trạng thái chưa chọn" loading="lazy"></a><figcaption>Desktop · Không có kết quả khác với chưa chọn sản phẩm.</figcaption></figure>
+    <figure><a href="screenshots/375-no_results.png"><img src="screenshots/375-no_results.png" alt="Mobile: ngữ cảnh tìm kiếm không khớp và hướng chọn mẫu khác" loading="lazy"></a><figcaption>Mobile · Giữ rõ yêu cầu đã tìm và hướng tiếp tục.</figcaption></figure>
+  </div>
+  <footer>Đây là sản phẩm UI/UX để nhóm review, không phải xác nhận nghiệm thu chức năng AI/Backend.</footer>
+</main></body></html>

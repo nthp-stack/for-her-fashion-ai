@@ -1,0 +1,20 @@
+{
+  "capture": {
+    "mode": "offline_testclient_fixture",
+    "capturedAt": "2026-12-02T11:10:26.266655+07:00",
+    "endpoint": "POST /v1/ai/orchestrate",
+    "externalNetworkBlocked": true,
+    "aiProviderConnected": false,
+    "codeModified": false,
+    "note": "Recorded Task 9 module responses for controlled UI review, not live AI or Task 10 acceptance."
+  },
+  "recordsCaptured": 20,
+  "assertionsPassed": 54,
+  "allAssertionsPassed": true,
+  "products": [
+    "QUA0109",
+    "DA0831",
+    "AO0474"
+  ],
+  "referenceFilesVerified": 20
+}

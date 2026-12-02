@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-12-02T06:55:06.0061378Z",
+  "repository": "nthp-stack/for-her-fashion-ai",
+  "branch": "giao-dien-mau-ai",
+  "expectedParent": "0453de34a613c9d029e896cd1a7da1b1d1b1e4e3",
+  "scope": "UI-only handoff, no production integration or pipeline changes",
+  "workspaceBuild": "PASS: TypeScript check and Vite build via run.ps1",
+  "repositoryLayoutBuild": "PASS: TypeScript check and Vite native-config build with root chatbot-source layout",
+  "repositoryLayoutDependencies": "Existing installed dependencies reused through a temporary node_modules junction; npm ci on a new machine was not run",
+  "sharedModuleComparison": "7 inherited module Git blob hashes equal repository HEAD; useChatAutoScroll copied unchanged into handoff src/inherited",
+  "assets": [
+    {
+      "filename": "index-BiILCrfZ.css",
+      "bytes": 25713,
+      "sha256": "cc386d1915b5f84b685b321e2bca0060b368047024520c215b2b125d51c3d11d",
+      "cloneMatches": true
+    },
+    {
+      "filename": "index-CrMC_RBn.js",
+      "bytes": 295231,
+      "sha256": "d0823b26c4525baaf26919f1ae8faeb5c4b67f679e8edd39cd3245100f3aacc7",
+      "cloneMatches": true
+    }
+  ],
+  "excluded": [
+    ".vite/",
+    ".publish/",
+    "node_modules/",
+    "__pycache__/",
+    "qa/reference-runtime/",
+    ".env*"
+  ],
+  "uiVerification": {
+    "total": 75,
+    "passed": 75,
+    "failed": 0,
+    "evidence": "ui-test-results.json"
+  },
+  "targetedRegression": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "evidence": "no-results-regression-results.json"
+  },
+  "galleryVerification": "PASS: 18 references, 15 PNG files loaded, 375/768/1440px"
+}

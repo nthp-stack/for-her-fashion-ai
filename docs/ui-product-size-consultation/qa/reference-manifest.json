@@ -1,0 +1,135 @@
+{
+  "source": {
+    "zip": "D:\\Download\\for-her-fashion-ai-main (1).zip",
+    "zipSha256": "72244a811d7ebcdaa80aee7fa6da401f4a625adf193749b2813376698abf91a6",
+    "archiveRoot": "for-her-fashion-ai-main/",
+    "datasetPath": "data/forher_dataset_v2.10.json",
+    "datasetVersion": "2.10",
+    "datasetSha256": "5b3feac4a00f034c4d36a1bc8c277fbb9e0c62d6446153acbcdff6608269d41d",
+    "datasetGeneratedAt": "2026-11-26T13:40:00+07:00",
+    "referenceManifest": "../qa/reference-manifest.json",
+    "note": "Supplied Task 9 code and v2.10 fixture; not an approved Task 10 API revision."
+  },
+  "files": [
+    {
+      "archivePath": "for-her-fashion-ai-main/app/breaker.py",
+      "referencePath": "app/breaker.py",
+      "bytes": 2801,
+      "sha256": "c594766fecc3b0631cc2b2e0fd4a31a6e65f4607f6833306166ff269f49b5151"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/config.py",
+      "referencePath": "app/config.py",
+      "bytes": 3148,
+      "sha256": "5314f7954d4bd1fcc532ec4413b154e715a860710943972ad4ff13db422b9075"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/guard.py",
+      "referencePath": "app/guard.py",
+      "bytes": 3744,
+      "sha256": "5b03b529a91d2a0cb00469754184c34deb9a90e2a01eb9d01448263399e4339e"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/llm.py",
+      "referencePath": "app/llm.py",
+      "bytes": 7088,
+      "sha256": "58e6f0a14a2889e30e3140e2d6d241c1b754da7022d67a1f4f33a18e04d2c17c"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/main.py",
+      "referencePath": "app/main.py",
+      "bytes": 8597,
+      "sha256": "d43613c4cce1718700c2072a04b6c9c714d49f20e9f44f5b4a245db4e4daa863"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/modules/sales_assistant/catalog.py",
+      "referencePath": "app/modules/sales_assistant/catalog.py",
+      "bytes": 4567,
+      "sha256": "0e0fbbb934355ec04e26a6266af655b737fda252e2ec3c8b8aa0790382314f8c"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/modules/sales_assistant/prompt.py",
+      "referencePath": "app/modules/sales_assistant/prompt.py",
+      "bytes": 1652,
+      "sha256": "25aaaf61016e47867f180248ed087ecb2c2d697ca3e2b45b522d5bbf064f8733"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/modules/sales_assistant/service.py",
+      "referencePath": "app/modules/sales_assistant/service.py",
+      "bytes": 20046,
+      "sha256": "f16bb3f55e38ec348465d5991de477469fda152a57318cc3dfa1f40a6de46255"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/modules/sales_assistant/sizing.py",
+      "referencePath": "app/modules/sales_assistant/sizing.py",
+      "bytes": 895,
+      "sha256": "167dae086d30589720605cb2485d1f237fedec9c7e08d68e3dc05d4526949e90"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/nlu.py",
+      "referencePath": "app/nlu.py",
+      "bytes": 7819,
+      "sha256": "1f30cfb46caec52b2855f3f6c0e752552ebde6f707bf78ebcee65084104c60ba"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/pii.py",
+      "referencePath": "app/pii.py",
+      "bytes": 857,
+      "sha256": "bb968a0b7967a52a9c9c3c9992f58ed6d698249193b66a7f24524b9bdc2c4fe9"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/pipeline.py",
+      "referencePath": "app/pipeline.py",
+      "bytes": 17331,
+      "sha256": "d411abc03c14ccaddbdb4359a4bffc0af5a8927cf82f05e4fdf364725c0c522e"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/prompts/__init__.py",
+      "referencePath": "app/prompts/__init__.py",
+      "bytes": 1964,
+      "sha256": "a6285067639a9b97f367de80ce018ed945ad19f8e2d5bbcbe8751e0755353c36"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/prompts/intents.py",
+      "referencePath": "app/prompts/intents.py",
+      "bytes": 2259,
+      "sha256": "4f582344ed43a00ab1c8e2afe822f0bde8f462e0977774d3089ed521b1d46fc4"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/prompts/system.py",
+      "referencePath": "app/prompts/system.py",
+      "bytes": 1942,
+      "sha256": "2f2d6d3af0943831cbdf07a63e6cc940c73b66ca3c431b78f63bfb9a5dd14a8b"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/prompts/templates.py",
+      "referencePath": "app/prompts/templates.py",
+      "bytes": 7413,
+      "sha256": "8f0ea94eab348f598dbe9ef291cabca22e61f83292c53c1b77cd3e19fdf198e6"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/sanitize.py",
+      "referencePath": "app/sanitize.py",
+      "bytes": 1775,
+      "sha256": "6d5bf7c740a0aa99eece45d0d1ae42580899dd6cab26f0357894c83d8bef058e"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/schemas.py",
+      "referencePath": "app/schemas.py",
+      "bytes": 7372,
+      "sha256": "9ce7020e173c200bfc557abf1ed86a3e765e287f27761873557762cc23b2c047"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/app/tokens.py",
+      "referencePath": "app/tokens.py",
+      "bytes": 2092,
+      "sha256": "b450c29d59dfe75ae3804fc01994ecdd01c9ea59ee8e012b3a7ba704bbe50647"
+    },
+    {
+      "archivePath": "for-her-fashion-ai-main/data/forher_dataset_v2.10.json",
+      "referencePath": "data/forher_dataset_v2.10.json",
+      "bytes": 537283,
+      "sha256": "5b3feac4a00f034c4d36a1bc8c277fbb9e0c62d6446153acbcdff6608269d41d"
+    }
+  ]
+}
