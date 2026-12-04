@@ -36,6 +36,12 @@ class Product:
     variants: tuple[Variant, ...]
     chart: dict[str, dict[str, int | float]]
     strict_size_limits: bool
+    # Task 10: nguồn gốc bảng size để AI giải thích căn cứ tư vấn.
+    chart_id: int | None = None
+    chart_name: str | None = None
+    chart_source: str | None = None          # "product" | "category" | None
+    estimated_chart: dict[str, dict[str, int | float]] | None = None  # dòng XL nội suy, không dùng để đề xuất
+    category_ids: tuple[int, ...] = ()
 
 
 class Catalog:
@@ -45,11 +51,14 @@ class Catalog:
         categories = {row["id"]: row for row in data["categories"]}
         color_names = {row["id"]: row["name"] for row in data["colors"]}
         inventory = {row["variantId"]: row for row in data["inventories"]}
-        charts = {row["id"] for row in data["sizeCharts"] if row["isActive"]}
+        charts = {row["id"]: row for row in data["sizeCharts"] if row["isActive"]}
         chart_rows = defaultdict(dict)
+        estimated_rows = defaultdict(dict)
         for row in data["sizeChartRows"]:
-            if row["chartId"] in charts and row["id"] not in ESTIMATED_SIZE_ROWS:
-                chart_rows[row["chartId"]][row["sizeCode"]] = row["measurements"]
+            if row["chartId"] not in charts:
+                continue
+            target = estimated_rows if row["id"] in ESTIMATED_SIZE_ROWS else chart_rows
+            target[row["chartId"]][row["sizeCode"]] = row["measurements"]
         variants = defaultdict(list)
         prices = {row["id"]: row["price"] for row in data["products"]}
         for row in data["productVariants"]:
@@ -71,12 +80,21 @@ class Catalog:
             category = categories[row["categoryId"]]
             parent = categories.get(category["parentId"])
             names = (category["name"], parent["name"]) if parent else (category["name"],)
-            chart_id = row["sizeChartId"] if row["sizeChartId"] is not None else category["sizeChartId"]
+            # Ưu tiên bảng size gán cho sản phẩm, sau đó mới kế thừa bảng của danh mục (con → cha).
+            chart_id, chart_source = row["sizeChartId"], "product"
+            if chart_id is None:
+                chart_id = category["sizeChartId"] or (parent["sizeChartId"] if parent else None)
+                chart_source = "category" if chart_id is not None else None
+            if chart_id not in charts:
+                chart_id, chart_source = None, None
             material = MATERIAL_LINE.search(row["description"] or "") if row["baseCode"] != "DA0837" else None
             product = Product(row["baseCode"], row["name"], names, row["price"],
                               material[1].strip() if material else None,
                               tuple(variants[row["id"]]), chart_rows.get(chart_id, {}),
-                              chart_id in STRICT_MAX_CHARTS)
+                              chart_id in STRICT_MAX_CHARTS, chart_id,
+                              charts[chart_id]["name"] if chart_id else None, chart_source,
+                              estimated_rows.get(chart_id) or None,
+                              tuple(i for i in (row["categoryId"], category["parentId"]) if i is not None))
             self.products[product.code.upper()] = product
             for variant in product.variants:
                 self.skus[variant.sku.upper()] = product, variant
