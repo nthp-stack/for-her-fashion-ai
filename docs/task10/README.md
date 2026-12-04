@@ -22,7 +22,7 @@ Gọi thử bằng PowerShell:
 Kiểm thử:
 
 ```powershell
-python -m pytest -q                                   # 119 test (101 cũ + 18 Task 10)
+python -m pytest -q
 python -m pytest -q tests/test_task10_size_consultant.py
 python -m scripts.run_task10_demo                     # 14 hội thoại mẫu → docs/task10/demo_results.md
 ```
@@ -36,7 +36,7 @@ python -m scripts.run_task10_demo                     # 14 hội thoại mẫu �
 | Kiểm tra hợp lệ, xác định thông tin thiếu | Kiểm tra miền giá trị (vd. ngực 60–150 cm). Chỉ hỏi đúng trường mà bảng size cần, giữ lại số đo đã có (`prefill`) | `MeasureCheck`, `measurement_form` |
 | Tra cứu sản phẩm và bảng size | Ưu tiên bảng của sản phẩm, rồi đến bảng danh mục. Trả về `chart_source` = `product`/`category` | `catalog.py` |
 | Đề xuất size kèm giải thích | Chọn size nhỏ nhất thỏa mọi giới hạn "dưới … cm", chỉ trong các size có biến thể đang bán. Có `explanation` và `size_chart` | `SizeConsultant.advise` |
-| Tư vấn sản phẩm theo số đo | Lọc mẫu theo loại, màu và ngân sách, tính size gợi ý cho từng mẫu (`suggested_size`, `size_rule`), ưu tiên còn hàng rồi giá thấp | `SizeConsultant.recommend_products` |
+| Tư vấn sản phẩm theo số đo | Lọc theo loại, ngân sách và biến thể khớp màu/size yêu cầu. Tính size gợi ý và tồn kho mẫu trên các biến thể khớp, ưu tiên còn hàng rồi giá thấp | `SizeConsultant.recommend_products` |
 | Hỏi lại khi thiếu thông tin | `status=need_more_info`, `missing_fields`, `measurement_form` | |
 | Không tìm thấy sản phẩm / bảng size | Báo mã không có. Nếu không có bảng thì chuyển nhân viên. Nếu bảng chỉ có số đo thành phẩm thì chỉ hiện bảng tham khảo | |
 | Không tự suy đoán | Không chọn size gần nhất khi ngoài bảng. Không dùng dòng XL ước tính. Không biến FREESIZE thành cam kết vừa | |
@@ -77,6 +77,7 @@ Các trường mới đều nằm trong `ui_components[].data`. Schema `Orchestr
 
 - Có 18 test mới trong `tests/test_task10_size_consultant.py`, phủ đủ các nhóm tình huống: đề xuất size, kế thừa bảng danh mục, chỉ có bảng tham khảo, chỉ có chiều cao/cân nặng, số đo sai, thiếu số đo qua nhiều lượt, ngoài bảng size, XL ước tính, mã không tồn tại, tư vấn sản phẩm theo số đo, lọc ngân sách, không mẫu nào vừa.
 - 101 test hồi quy của Task 7, 8 và 9 vẫn pass nguyên trạng, không phải sửa test cũ nào.
+- Bổ sung 3 test hồi quy khi review: tồn kho theo màu và size cùng biến thể, tôn trọng size khách yêu cầu, và yêu cầu sửa đúng số đo sai khi số đo bắt buộc đã hợp lệ.
 - Kết quả 14 hội thoại mẫu có trong [demo_results.md](demo_results.md).
 
 ## 6. Giới hạn và việc cần nhóm xác nhận

@@ -2,7 +2,7 @@
 
 import re
 
-from app.modules.sales_assistant.catalog import Catalog, Product, Variant
+from app.modules.sales_assistant.catalog import Catalog, Product, Variant, matching_variants
 from app.modules.sales_assistant.sizing import MEASURE_LABELS
 from app.modules.size_consultant.consultant import SizeConsultant, detect_product_type
 from app.nlu import LIMITS, extract_entities, normalize
@@ -119,8 +119,10 @@ class SalesAssistant:
                 budgets = [m for m in BUDGET.finditer(text) if m[1] in {"duoi", "toi da", "khong qua", "tam"}]
                 limit = min((_budget_amount(m[2], m[3]) - (1 if m[1] == "duoi" else 0)) for m in budgets) \
                     if budgets else None
-                color, _ = self._filters(BUDGET.sub("", text), message)
-                response = self.sizer.recommend_products(*kind, entities, invalid, color, limit)
+                color, size = self._filters(BUDGET.sub("", text), message)
+                response = self.sizer.recommend_products(
+                    *kind, entities, invalid, color=color, max_price=limit, requested_size=size
+                )
                 response.entities = {**entities, "product_type": kind[0]}
                 return response
             if SIZE_ADVICE_REQUEST.search(text) or LIMITS.keys() & current.keys():
@@ -164,10 +166,7 @@ class SalesAssistant:
 
     @staticmethod
     def _variants(product, color, size, exact=None):
-        return [v for v in ([exact] if exact else product.variants)
-                if (color is None or (v.color and re.search(
-                    rf"(?<!\w){re.escape(color)}(?!\w)", normalize(v.color))))
-                and (size is None or v.size == size)]
+        return matching_variants([exact] if exact else product.variants, color, size)
 
     @staticmethod
     def _card(product: Product, variants: list[Variant], *, variant_price=False):

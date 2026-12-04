@@ -147,6 +147,25 @@ def test_budget_filter_applies(ask):
     assert [c["code"] for c in cards(r)] == ["QUA0115"]
 
 
+def test_product_recommendation_uses_stock_of_requested_color(ask):
+    r = ask("Tư vấn áo màu đen, ngực 98")
+    card = next(c for c in cards(r) if c["code"] == "AO0839")
+    assert card["suggested_size"] == "M"
+    assert card["colors"] == ["Đen"]
+    assert card["in_stock"] is False
+
+
+def test_product_recommendation_respects_explicit_size(ask):
+    r = ask("Quần eo 68 size S")
+    assert not cards(r)
+
+
+def test_invalid_nonrequired_measure_does_not_ask_for_valid_measure_again(ask):
+    r = ask("QUA0109 eo 68, ngực 300, size gì?")
+    assert r["missing_fields"] == ["chest"]
+    assert block(r, "measurement_form")["prefill"]["waist"] == 68
+
+
 @pytest.mark.parametrize("message", ["Tư vấn quần eo 68", "Mình eo 68 thì quần nào mặc vừa?"])
 def test_suggested_size_exists_as_variant(ask, message):
     catalog = Catalog()

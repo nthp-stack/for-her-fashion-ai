@@ -19,7 +19,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from app.modules.sales_assistant.catalog import Catalog, Product, Variant
+from app.modules.sales_assistant.catalog import Catalog, Product, Variant, matching_variants
 from app.modules.sales_assistant.sizing import MEASURE_LABELS, limits_by_size, smallest_match
 from app.nlu import LIMITS, normalize
 from app.schemas import Intent, OrchestrateResponse, Status, UIComponent
@@ -161,7 +161,7 @@ class SizeConsultant:
         # (c) Có quy tắc giới hạn số đo cơ thể: kiểm tra hợp lệ và đủ thông tin.
         missing = [k for k in required if k not in check.measures]
         if check.invalid or missing:
-            fields = missing or list(required)
+            fields = list(dict.fromkeys([*missing, *check.invalid]))
             notes = []
             if check.invalid:
                 notes.append(_invalid_text(check.invalid))
@@ -246,18 +246,19 @@ class SizeConsultant:
 
     # ---------------------------------------------- nhiều sản phẩm theo số đo ---
     def recommend_products(self, type_key: str, type_label: str, entities: dict, invalid: list[str],
-                           color: str | None = None, max_price: int | None = None) -> OrchestrateResponse:
+                           *, color: str | None = None, max_price: int | None = None,
+                           requested_size: str | None = None) -> OrchestrateResponse:
         """Khách nêu loại sản phẩm + số đo → mẫu có size phù hợp trong dữ liệu mẫu."""
         check = MeasureCheck.from_entities(entities, invalid)
-        candidates = [p for p in self.catalog.products.values() if _matches_type(p, type_key)]
-        if color:
-            candidates = [p for p in candidates
-                          if any(v.color and color in normalize(v.color) for v in p.variants)]
-        if max_price is not None:
-            candidates = [p for p in candidates if p.price <= max_price]
+        candidates = [
+            (p, matching_variants(p.variants, color, requested_size))
+            for p in self.catalog.products.values()
+            if _matches_type(p, type_key) and (max_price is None or p.price <= max_price)
+        ]
+        candidates = [(p, variants) for p, variants in candidates if variants]
         if not candidates:
             return _reply(f"Dạ, em chưa tìm thấy mẫu {type_label} phù hợp các tiêu chí này trong dữ liệu mẫu. "
-                          "Chị muốn đổi màu, ngân sách hoặc loại sản phẩm khác không ạ?", entities=entities)
+                          "Chị muốn đổi màu, size, ngân sách hoặc loại sản phẩm khác không ạ?", entities=entities)
         if check.invalid:
             return _reply("Dạ, " + _invalid_text(check.invalid), status=Status.need_more_info,
                           missing=check.invalid, entities=entities,
@@ -265,14 +266,18 @@ class SizeConsultant:
                               "missing_fields": check.invalid, "invalid_fields": check.invalid,
                               "prefill": check.measures})])
 
-        rated = [(p, limits_by_size({s: r for s, r in p.chart.items() if s in {v.size for v in p.variants}}))
-                 for p in candidates if p.strict_size_limits]
-        rated = [(p, lim) for p, lim in rated if lim]
-        needed = sorted(set().union(*(set().union(*(r.keys() for r in lim.values())) for _, lim in rated)),
+        rated = []
+        for product, variants in candidates:
+            sizes = {v.size for v in variants}
+            limits = limits_by_size({s: r for s, r in product.chart.items() if s in sizes}) \
+                if product.strict_size_limits else {}
+            if limits:
+                rated.append((product, variants, limits))
+        needed = sorted(set().union(*(set().union(*(r.keys() for r in lim.values())) for _, _, lim in rated)),
                         key=list(MEASURE_LABELS).index) if rated else []
         missing = [k for k in needed if k not in check.measures]
         if rated and (missing and not any(set().union(*(r.keys() for r in lim.values())) <= check.measures.keys()
-                                          for _, lim in rated)):
+                                          for _, _, lim in rated)):
             note = (f" Bảng size không dùng {_labels(check.body_only)} để chọn size." if check.body_only else "")
             return _reply(f"Dạ, để tư vấn {type_label} theo bảng size, chị cho em thêm {_labels(missing)} (cm) ạ."
                           + note, status=Status.need_more_info, missing=missing, entities=entities,
@@ -281,7 +286,7 @@ class SizeConsultant:
                               "prefill": check.measures})])
 
         fits, outside = [], []
-        for product, limits in rated:
+        for product, variants, limits in rated:
             keys = set().union(*(r.keys() for r in limits.values()))
             if not keys <= check.measures.keys():
                 continue
@@ -289,17 +294,17 @@ class SizeConsultant:
             if size is None:
                 outside.append(product.code)
                 continue
-            variants = [v for v in product.variants if v.size == size]
-            fits.append((product, size, limits[size], _stock(variants)))
-        unrated = [p.code for p in candidates if p.code not in {f[0].code for f in fits} and p.code not in outside]
+            stock = _stock([v for v in variants if v.size == size])
+            fits.append((product, size, limits[size], stock, variants))
+        unrated = [p.code for p, _ in candidates if p.code not in {f[0].code for f in fits} and p.code not in outside]
         fits.sort(key=lambda f: (f[3] is not True, f[0].price, f[0].code))
 
         cards = []
-        for product, size, limit, stock in fits[:3]:
+        for product, size, limit, stock, variants in fits[:3]:
             cards.append(UIComponent(type="product_card", data={
                 "code": product.code, "name": product.name, "price": product.price, "currency": "VND",
-                "colors": list(dict.fromkeys(v.color for v in product.variants if v.color)),
-                "sizes": list(dict.fromkeys(v.size for v in product.variants)),
+                "colors": list(dict.fromkeys(v.color for v in variants if v.color)),
+                "sizes": list(dict.fromkeys(v.size for v in variants)),
                 "in_stock": stock, "suggested_size": size,
                 "size_rule": ", ".join(f"{MEASURE_LABELS[k]} dưới {_fmt(v)} cm" for k, v in limit.items()),
                 "chart_source": product.chart_source, "data_source": "sample_catalog", "stock_is_sample": True,
@@ -308,7 +313,7 @@ class SizeConsultant:
         if not cards:
             text = f"Dạ, với số đo {measured}, em chưa tìm được mẫu {type_label} có size phù hợp đã xác nhận trong dữ liệu mẫu."
             if outside:
-                text += f" {_codes(outside)} có giới hạn size lớn nhất đã xác nhận nhỏ hơn số đo của chị."
+                text += f" Số đo của chị không thỏa giới hạn bảng size cho lựa chọn ở {', '.join(outside)}."
             if unrated:
                 text += f" {_codes(unrated)} chưa có quy tắc size đủ để đối chiếu."
             return _reply(text + " Chị có thể nhờ nhân viên tư vấn thêm ạ.", handoff=bool(outside),

@@ -26,6 +26,13 @@ class Variant:
     stock: bool | None
 
 
+def matching_variants(variants, color: str | None, size: str | None) -> list[Variant]:
+    return [v for v in variants
+            if (color is None or (v.color and re.search(
+                rf"(?<!\w){re.escape(color)}(?!\w)", normalize(v.color))))
+            and (size is None or v.size == size)]
+
+
 @dataclass(frozen=True)
 class Product:
     code: str
