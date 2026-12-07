@@ -40,6 +40,10 @@ python -m scripts.run_task10_demo                     # 14 hội thoại mẫu �
 | Hỏi lại khi thiếu thông tin | `status=need_more_info`, `missing_fields`, `measurement_form` | |
 | Không tìm thấy sản phẩm / bảng size | Báo mã không có. Nếu không có bảng thì chuyển nhân viên. Nếu bảng chỉ có số đo thành phẩm thì chỉ hiện bảng tham khảo | |
 | Không tự suy đoán | Không chọn size gần nhất khi ngoài bảng. Không dùng dòng XL ước tính. Không biến FREESIZE thành cam kết vừa | |
+| So sánh mẫu | Nhận các cách hỏi như “khác nhau thế nào”; so sánh tên, giá, màu, size và chất liệu khi dữ liệu có sẵn | `service.py` |
+| Handoff khi không có mẫu vừa | Trả cờ `handoff` cùng nút `handoff_button` | `consultant.py` |
+
+Quy tắc tính size dùng chung nằm trong `app/modules/size_consultant/sizing.py`. Các mã bảng size được xác nhận theo fixture v2.10 do `sales_assistant/catalog.py` quản lý cùng dữ liệu catalog.
 
 ## 3. Luồng xử lý
 
@@ -51,9 +55,11 @@ python -m scripts.run_task10_demo                     # 14 hội thoại mẫu �
    - Không có gì để xác định sản phẩm → hỏi mã, tên hoặc loại sản phẩm.
 3. `advise` đi theo nhánh sau:
    - Không có bảng size → `size_result{reason: no_size_chart}` và chuyển nhân viên.
-   - Bảng không có quy tắc giới hạn → chỉ hiện bảng tham khảo (`reason: reference_only`). Nếu khách chưa gửi số đo thì mời gửi trước.
+   - Bảng không có quy tắc giới hạn → chỉ hiện bảng tham khảo (`reason: reference_only`), không tuyên bố độ vừa. Với bảng dùng chung của danh mục, thiếu số đo khách không được coi là có thể sửa được việc thiếu quy tắc size; bảng riêng của sản phẩm vẫn có thể yêu cầu số đo trước khi hiển thị thông tin tham khảo.
    - Số đo sai hoặc còn thiếu → `need_more_info` kèm `measurement_form`.
    - Đủ số đo → `smallest_match`. Không có size nào thỏa → `recommended_size: null` và chuyển nhân viên.
+
+Chiều cao và cân nặng ngoài miền hợp lệ (lần lượt 130–200 cm và 30–150 kg) bị đánh dấu không hợp lệ, không được âm thầm bỏ qua khi hệ thống tính size từ các số đo khác.
 
 ## 4. Hợp đồng dữ liệu (bổ sung, không phá vỡ Task 8/9)
 
@@ -75,9 +81,9 @@ Các trường mới đều nằm trong `ui_components[].data`. Schema `Orchestr
 
 ## 5. Kết quả kiểm thử
 
-- Có 18 test mới trong `tests/test_task10_size_consultant.py`, phủ đủ các nhóm tình huống: đề xuất size, kế thừa bảng danh mục, chỉ có bảng tham khảo, chỉ có chiều cao/cân nặng, số đo sai, thiếu số đo qua nhiều lượt, ngoài bảng size, XL ước tính, mã không tồn tại, tư vấn sản phẩm theo số đo, lọc ngân sách, không mẫu nào vừa.
+- Có 24 test Task 10 trong `tests/test_task10_size_consultant.py`, phủ đề xuất size, bảng tham khảo, số đo sai/thiếu, ngữ cảnh nhiều lượt, XL ước tính, mã không tồn tại, gợi ý sản phẩm, lọc ngân sách, không mẫu nào vừa, nút handoff và so sánh tự nhiên.
 - 101 test hồi quy của Task 7, 8 và 9 vẫn pass nguyên trạng, không phải sửa test cũ nào.
-- Bổ sung 3 test hồi quy khi review: tồn kho theo màu và size cùng biến thể, tôn trọng size khách yêu cầu, và yêu cầu sửa đúng số đo sai khi số đo bắt buộc đã hợp lệ.
+- Kết quả hiện tại: **125/125 test pass** (24 Task 10 + 101 hồi quy); có một `DeprecationWarning` từ Starlette/AnyIO.
 - Kết quả 14 hội thoại mẫu có trong [demo_results.md](demo_results.md).
 
 ## 6. Giới hạn và việc cần nhóm xác nhận
@@ -86,4 +92,12 @@ Các trường mới đều nằm trong `ui_components[].data`. Schema `Orchestr
 - **Dòng XL ước tính** (id 15, 32, 33, 34) không được dùng để đề xuất. Hiện không mẫu nào trong dữ liệu đang bán XL thuộc các bảng này.
 - **Tồn kho và giá** là dữ liệu mẫu (`stock_is_sample: true`), không phải số liệu kinh doanh thật.
 - **Loại sản phẩm** nhận diện bằng từ khóa. Câu hỏi như "đồ đi tiệc" chưa được map sang loại cụ thể và sẽ được hỏi lại.
+- **Nguồn catalog chỉ được dùng khi `SALES_FIXTURE_ENABLED=true`**. Khi tắt cờ, AI Service chạy pipeline Task 8 và không gọi `SizeConsultant`; tích hợp dữ liệu động từ NestJS cần một data provider/interface riêng, hiện chưa có.
+- **Bộ lọc qua nhiều lượt**: mã/loại sản phẩm và một số số đo có thể lấy từ lịch sử, nhưng màu, size yêu cầu và ngân sách của luồng gợi ý hiện được đọc từ lượt hiện tại. Cần thống nhất với BA/Backend khi nào giữ hoặc thay các bộ lọc trước khi đổi hành vi.
+- **Các điểm chất lượng dữ liệu cần AI Data/đầu mối sản phẩm xác nhận, không tự suy diễn trong code**:
+  - Phạm vi bảng chart 7 dùng chung và size được bán riêng cho AO0998/AO1076.
+  - Mô tả DA0837 đang cần đối chiếu với mã và tên sản phẩm; dữ liệu nguồn chưa được xác minh.
+  - Ý nghĩa ngưỡng “dưới” so với “tối đa”, đặc biệt trường hợp số đo bằng đúng ngưỡng.
+  - XL nội suy, xung đột số đo mô tả/biến thể của AD04687, và từ điển tên trường số đo.
+- Việc nhận diện XL ước tính còn dựa trên row IDs của fixture v2.10; khi đổi dataset phải xác minh lại mapping trước khi dùng.
 - Chưa tích hợp Website chính thức hay dữ liệu kinh doanh thực, đúng phạm vi mục 8 của Task 10.

@@ -20,7 +20,7 @@ import re
 from dataclasses import dataclass
 
 from app.modules.sales_assistant.catalog import Catalog, Product, Variant, matching_variants
-from app.modules.sales_assistant.sizing import MEASURE_LABELS, limits_by_size, smallest_match
+from app.modules.size_consultant.sizing import MEASURE_LABELS, limits_by_size, smallest_match
 from app.nlu import LIMITS, normalize
 from app.schemas import Intent, OrchestrateResponse, Status, UIComponent
 
@@ -144,18 +144,18 @@ class SizeConsultant:
                                                                     "reason": "no_size_chart"}),
                               UIComponent(type="handoff_button", data={"label": "Liên hệ nhân viên"})])
 
-        # (b) Bảng chỉ có số đo thành phẩm / không có quy tắc vừa → chỉ cung cấp bảng tham khảo.
-        #     Khách chưa gửi số đo nào → mời gửi số đo trước để đối chiếu cùng bảng.
-        if not required and rows and not check.measures and not check.invalid:
-            form = UIComponent(type="measurement_form", data={
-                "missing_fields": ["body_measurement"], "invalid_fields": [],
-                "prefill": {"product_code": product.code}})
-            note = (f" Bảng size của {product.code} không dùng {_labels(check.body_only)} để chọn size."
-                    if check.body_only else "")
-            return _reply(f"Dạ, chị cho em số đo vòng ngực, eo hoặc mông để đối chiếu bảng của {product.code} ạ."
-                          + note, status=Status.need_more_info, cards=[form],
-                          missing=["body_measurement"], entities=entities)
+        # (b) Bảng tham khảo không có quy tắc để đề xuất độ vừa.
         if not required:
+            if (product.chart_source == "product" and rows
+                    and not check.measures and not check.invalid):
+                form = UIComponent(type="measurement_form", data={
+                    "missing_fields": ["body_measurement"], "invalid_fields": [],
+                    "prefill": {"product_code": product.code}})
+                note = (f" Bảng size của {product.code} không dùng {_labels(check.body_only)} để chọn size."
+                        if check.body_only else "")
+                return _reply(f"Dạ, chị cho em số đo vòng ngực, eo hoặc mông để đối chiếu bảng của {product.code} ạ."
+                              + note, status=Status.need_more_info, cards=[form],
+                              missing=["body_measurement"], entities=entities)
             return self._reference_only(product, rows, base, check, entities)
 
         # (c) Có quy tắc giới hạn số đo cơ thể: kiểm tra hợp lệ và đủ thông tin.
@@ -316,8 +316,11 @@ class SizeConsultant:
                 text += f" Số đo của chị không thỏa giới hạn bảng size cho lựa chọn ở {', '.join(outside)}."
             if unrated:
                 text += f" {_codes(unrated)} chưa có quy tắc size đủ để đối chiếu."
-            return _reply(text + " Chị có thể nhờ nhân viên tư vấn thêm ạ.", handoff=bool(outside),
-                          entities=entities)
+            handoff = bool(outside)
+            components = ([UIComponent(type="handoff_button", data={"label": "Liên hệ nhân viên"})]
+                          if handoff else [])
+            return _reply(text + " Chị có thể nhờ nhân viên tư vấn thêm ạ.", handoff=handoff,
+                          cards=components, entities=entities)
         listed = "; ".join(f"{_short(c.data['name'], c.data['code'])} ({c.data['code']}) – gợi ý size {c.data['suggested_size']} "
                            f"({c.data['size_rule']})" for c in cards)
         text = f"Dạ, với số đo {measured}, em gợi ý các mẫu {type_label} sau theo bảng size mẫu: {listed}."

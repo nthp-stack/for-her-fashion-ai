@@ -68,6 +68,14 @@ def test_reference_only_chart_never_claims_fit(ask):
     assert "tham khảo" in r["reply_text"]
 
 
+def test_reference_only_chart_does_not_request_measurements(ask):
+    r = ask("AO1076 mặc size gì?")
+    result = block(r, "size_result")
+    assert result["recommended_size"] is None and result["reason"] == "reference_only"
+    assert block(r, "measurement_form") is None
+    assert "chưa có quy tắc xác nhận" in r["reply_text"]
+
+
 # ----------------------------------------------- thiếu / sai thông tin ---
 def test_height_weight_only_asks_for_body_measurements(ask):
     r = ask("AO0839 cao 1m60 nặng 50kg mặc size gì?")
@@ -81,6 +89,16 @@ def test_invalid_measurement_asks_to_recheck(ask):
     assert r["status"] == "need_more_info"
     assert block(r, "measurement_form")["invalid_fields"] == ["chest"]
     assert "chưa hợp lệ" in r["reply_text"]
+
+
+def test_invalid_height_and_weight_block_size_recommendations(ask):
+    r = ask("Tư vấn đầm ngực 85 eo 69, cao 70 cm, nặng 250 kg")
+    assert r["status"] == "need_more_info"
+    assert r["missing_fields"] == ["height", "weight"]
+    form = block(r, "measurement_form")
+    assert form["invalid_fields"] == ["height", "weight"]
+    assert form["prefill"]["chest"] == 85 and form["prefill"]["waist"] == 69
+    assert not cards(r)
 
 
 def test_keeps_given_measure_and_asks_only_missing(ask):
@@ -135,6 +153,14 @@ def test_product_recommendation_needs_body_measurements(ask):
 def test_no_product_fits_measurements(ask):
     r = ask("Mình ngực 99 eo 85 tìm đầm")
     assert not cards(r) and r["handoff"] is True
+    assert block(r, "handoff_button") == {"label": "Liên hệ nhân viên"}
+
+
+def test_natural_product_comparison_is_recognized(ask):
+    r = ask("AO0839 và DA0839 khác nhau thế nào?")
+    assert r["status"] == "success"
+    assert len(cards(r)) == 2
+    assert "Tên mẫu:" in r["reply_text"] and "AO0839" in r["reply_text"] and "DA0839" in r["reply_text"]
 
 
 def test_type_without_confirmed_rule_is_not_recommended(ask):

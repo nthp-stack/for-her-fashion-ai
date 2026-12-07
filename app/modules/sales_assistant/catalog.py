@@ -7,11 +7,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from app.nlu import normalize
-from app.modules.sales_assistant.sizing import STRICT_MAX_CHARTS
 
 
 FIXTURE = Path(__file__).resolve().parents[3] / "data" / "forher_dataset_v2.10.json"
 CODE_PATTERN = re.compile(r"\b[A-Z]{1,5}\d{2,6}(?:C\d+[A-Z0-9]+)?\b", re.IGNORECASE | re.ASCII)
+# Fixture chart IDs whose source explicitly confirms strict body-measurement limits.
+STRICT_MAX_CHARTS = {2, 4, 5, 6, 8, 9}
 # Row IDs flagged as estimates by the v2.10 quality report.
 ESTIMATED_SIZE_ROWS = {15, 32, 33, 34}
 MATERIAL_LINE = re.compile(r"^\s*[-–•]?\s*chất liệu\s*:\s*(.+)$", re.IGNORECASE | re.MULTILINE)

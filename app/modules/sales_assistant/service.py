@@ -3,7 +3,7 @@
 import re
 
 from app.modules.sales_assistant.catalog import Catalog, Product, Variant, matching_variants
-from app.modules.sales_assistant.sizing import MEASURE_LABELS
+from app.modules.size_consultant.sizing import MEASURE_LABELS
 from app.modules.size_consultant.consultant import SizeConsultant, detect_product_type
 from app.nlu import LIMITS, extract_entities, normalize
 from app.schemas import Intent, OrchestrateResponse, Status, UIComponent
@@ -29,7 +29,10 @@ SEARCH_ACTION = re.compile(r"\b(?:tim|goi y|cho (?:minh|chi|em) xem|tu van)\b")
 SIZE_ADVICE_REQUEST = re.compile(r"\b(?:tu van|chon|mac) (?:size|sz|kich co)\b")
 REFERENCE = re.compile(r"\b(?:mau (?:nay|do)|chiec (?:nay|do)|con|the|bao nhieu|gia sao|mau gi|size gi)\b")
 SPECIFIC_REFERENCE = re.compile(r"\b(?:mau|chiec) (?:nay|do)\b")
-COMPARE = re.compile(r"\b(?:so sanh|re hon|dat hon|chenh lech)\b")
+COMPARE = re.compile(
+    r"\b(?:so sanh|re hon|dat hon|chenh lech|khac nhau(?: the nao| gi| ra sao)?|"
+    r"khac gi|khac diem nao|mau nao phu hop hon|phu hop hon)\b"
+)
 HANDOFF = re.compile(r"\b(?:gap nhan vien|gap (?:nguoi that|tu van vien)|noi chuyen voi nhan vien)\b")
 
 
@@ -244,10 +247,29 @@ class SalesAssistant:
         difference = abs(prices[0] - prices[1])
         verdict = (f"{codes[prices.index(min(prices))]} rẻ hơn {_price(difference)}."
                    if difference else "Hai mẫu có cùng mức giá.")
+        details = []
+        names = [product.name for product, _ in resolved]
+        if names[0] != names[1]:
+            details.append(f"Tên mẫu: {codes[0]} là {names[0]}; {codes[1]} là {names[1]}")
+        if prices[0] != prices[1]:
+            details.append(f"Giá: {codes[0]} {_price(prices[0])}; {codes[1]} {_price(prices[1])}")
+        selected_variants = [([variant] if variant else list(product.variants))
+                             for product, variant in resolved]
+        colors = [", ".join(dict.fromkeys(v.color for v in variants if v.color)) or "chưa có dữ liệu"
+                  for variants in selected_variants]
+        sizes = [", ".join(dict.fromkeys(v.size for v in variants)) or "chưa có dữ liệu"
+                 for variants in selected_variants]
+        if colors[0] != colors[1]:
+            details.append(f"Màu sắc: {codes[0]} {colors[0]}; {codes[1]} {colors[1]}")
+        if sizes[0] != sizes[1]:
+            details.append(f"Size có biến thể: {codes[0]} {sizes[0]}; {codes[1]} {sizes[1]}")
+        materials = [product.material or "chưa có dữ liệu" for product, _ in resolved]
+        if materials[0] != materials[1]:
+            details.append(f"Chất liệu: {codes[0]} {materials[0]}; {codes[1]} {materials[1]}")
         cards = [self._card(product, [variant] if variant else list(product.variants), variant_price=bool(variant))
                  for product, variant in resolved]
-        return _reply(f"Dạ, theo dữ liệu mẫu, {codes[0]} giá {_price(prices[0])}, "
-                      f"{codes[1]} giá {_price(prices[1])}. {verdict}", Intent.product_info,
+        comparison = "; ".join(details) or "Chưa ghi nhận thuộc tính khác nhau trong dữ liệu hiện có."
+        return _reply(f"Dạ, theo dữ liệu mẫu: {comparison}. {verdict}", Intent.product_info,
                       cards=cards, tools=[SOURCE])
 
     def _search_context(self, message, text, users):
