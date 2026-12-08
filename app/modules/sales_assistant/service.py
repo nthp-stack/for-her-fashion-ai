@@ -2,8 +2,9 @@
 
 import re
 
-from app.modules.sales_assistant.catalog import Catalog, Product, Variant
-from app.modules.sales_assistant.sizing import MEASURE_LABELS, limits_by_size, smallest_match
+from app.modules.sales_assistant.catalog import Catalog, Product, Variant, matching_variants
+from app.modules.size_consultant.sizing import MEASURE_LABELS
+from app.modules.size_consultant.consultant import SizeConsultant, detect_product_type
 from app.nlu import LIMITS, extract_entities, normalize
 from app.schemas import Intent, OrchestrateResponse, Status, UIComponent
 
@@ -28,7 +29,10 @@ SEARCH_ACTION = re.compile(r"\b(?:tim|goi y|cho (?:minh|chi|em) xem|tu van)\b")
 SIZE_ADVICE_REQUEST = re.compile(r"\b(?:tu van|chon|mac) (?:size|sz|kich co)\b")
 REFERENCE = re.compile(r"\b(?:mau (?:nay|do)|chiec (?:nay|do)|con|the|bao nhieu|gia sao|mau gi|size gi)\b")
 SPECIFIC_REFERENCE = re.compile(r"\b(?:mau|chiec) (?:nay|do)\b")
-COMPARE = re.compile(r"\b(?:so sanh|re hon|dat hon|chenh lech)\b")
+COMPARE = re.compile(
+    r"\b(?:so sanh|re hon|dat hon|chenh lech|khac nhau(?: the nao| gi| ra sao)?|"
+    r"khac gi|khac diem nao|mau nao phu hop hon|phu hop hon)\b"
+)
 HANDOFF = re.compile(r"\b(?:gap nhan vien|gap (?:nguoi that|tu van vien)|noi chuyen voi nhan vien)\b")
 
 
@@ -67,6 +71,7 @@ def search_reply(cards, has_occasion):
 class SalesAssistant:
     def __init__(self, catalog: Catalog):
         self.catalog = catalog
+        self.sizer = SizeConsultant(catalog)  # Task 10
 
     @classmethod
     def from_fixture(cls):
@@ -106,10 +111,28 @@ class SalesAssistant:
                           Intent.product_info, status=Status.need_more_info, missing=["query"])
         if intent == Intent.size_advice:
             current, _ = extract_entities(message)
+            if current.get("product_code"):  # Task 10: khách nêu mã nhưng mã không có trong dữ liệu
+                return _reply(f"Dạ, em chưa tìm thấy mã {current['product_code']} trong danh mục mẫu nên chưa có "
+                              "bảng size để đối chiếu. Chị kiểm tra lại mã hoặc gửi tên sản phẩm giúp em ạ.",
+                              intent, status=Status.need_more_info, missing=["product_code"], tools=[SOURCE])
+            # Task 10: khách nêu loại sản phẩm + số đo → gợi ý mẫu kèm size phù hợp.
+            kind = detect_product_type(text) or self._previous_type(users)
+            measured = MEASURE_LABELS.keys() & entities.keys() or {"height", "weight"} & entities.keys()
+            if kind and measured:
+                budgets = [m for m in BUDGET.finditer(text) if m[1] in {"duoi", "toi da", "khong qua", "tam"}]
+                limit = min((_budget_amount(m[2], m[3]) - (1 if m[1] == "duoi" else 0)) for m in budgets) \
+                    if budgets else None
+                color, size = self._filters(BUDGET.sub("", text), message)
+                response = self.sizer.recommend_products(
+                    *kind, entities, invalid, color=color, max_price=limit, requested_size=size
+                )
+                response.entities = {**entities, "product_type": kind[0]}
+                return response
             if SIZE_ADVICE_REQUEST.search(text) or LIMITS.keys() & current.keys():
                 response = _reply(
                     "Dạ, em đối chiếu số đo theo bảng size của từng sản phẩm. "
-                    "Chị gửi giúp em mã hoặc tên mẫu đang quan tâm ạ.",
+                    "Chị gửi giúp em mã hoặc tên mẫu đang quan tâm, hoặc loại sản phẩm "
+                    "(đầm, quần, áo, áo dài) để em gợi ý mẫu kèm size ạ.",
                     intent, status=Status.need_more_info, missing=["product_code"],
                 )
                 response.entities = entities
@@ -146,10 +169,7 @@ class SalesAssistant:
 
     @staticmethod
     def _variants(product, color, size, exact=None):
-        return [v for v in ([exact] if exact else product.variants)
-                if (color is None or (v.color and re.search(
-                    rf"(?<!\w){re.escape(color)}(?!\w)", normalize(v.color))))
-                and (size is None or v.size == size)]
+        return matching_variants([exact] if exact else product.variants, color, size)
 
     @staticmethod
     def _card(product: Product, variants: list[Variant], *, variant_price=False):
@@ -205,48 +225,14 @@ class SalesAssistant:
         return _reply(" ".join(details), intent, cards=[card], tools=[SOURCE])
 
     def _size_reference(self, product, variants, size, entities, invalid):
-        available = {v.size for v in variants}
-        rows = {label: values for label, values in product.chart.items()
-                if label in available and (size is None or size == label)}
-        limits = limits_by_size(rows) if product.strict_size_limits else {}
-        required = set().union(*(row.keys() for row in limits.values()))
-        bad = [key for key in MEASURE_LABELS if key in entities
-               and (key in invalid or not LIMITS[key][0] <= entities[key] <= LIMITS[key][1])]
-        measures = {key: entities[key] for key in MEASURE_LABELS if key in entities and key not in bad}
-        missing = [key for key in MEASURE_LABELS if key in required and key not in measures]
-        if missing or (rows and not measures):
-            fields = missing or ["body_measurement"]
-            form = UIComponent(type="measurement_form", data={
-                "missing_fields": fields, "invalid_fields": bad,
-                "prefill": {"product_code": product.code},
-            })
-            labels = ", ".join(MEASURE_LABELS[key] for key in missing) if missing else "vòng ngực, eo hoặc mông"
-            return _reply(f"Dạ, chị cho em số đo {labels} để đối chiếu bảng của {product.code} ạ.",
-                          Intent.size_advice, status=Status.need_more_info, cards=[form],
-                          missing=fields, tools=[SOURCE])
-        if required:
-            recommended = smallest_match(limits, measures)
-            variant_stock = _stock([variant for variant in variants if variant.size == recommended])
-            result = UIComponent(type="size_result", data={
-                "product_code": product.code, "recommended_size": recommended,
-                "rule_applied": "fixture_strict_upper_bounds", "in_stock": variant_stock,
-                "show_size_chart": True, "stock_is_sample": True,
-            })
-            if recommended is None:
-                return _reply(f"Dạ, em chưa tìm được size của {product.code} thỏa các giới hạn số đo "
-                              "trong bảng mẫu. Chị có thể nhờ nhân viên tư vấn thêm ạ.",
-                              Intent.size_advice, cards=[result], tools=[SOURCE])
-            rule = ", ".join(f"{MEASURE_LABELS[key]} dưới {maximum} cm"
-                             for key, maximum in limits[recommended].items())
-            return _reply(f"Dạ, size {recommended} của {product.code} là gợi ý tham khảo theo bảng mẫu "
-                          f"({rule}). Độ vừa thực tế còn tùy form và sở thích của chị ạ.",
-                          Intent.size_advice, cards=[result], tools=[SOURCE])
-        summary = "; ".join(f"{label}: " + ", ".join(f"{key} {value} cm" for key, value in row.items())
-                            for label, row in rows.items())
-        text = f"Dạ, bảng số đo tham khảo của {product.code}: {summary}." if summary else (
-            f"Dạ, em chưa có dòng bảng size đã xác minh cho lựa chọn này của {product.code}.")
-        return _reply(text + " Chị có thể nhờ nhân viên đối chiếu độ vừa thực tế ạ.", Intent.size_advice,
-                      tools=[SOURCE])
+        return self.sizer.advise(product, variants, size, entities, invalid)
+
+    def _previous_type(self, users):
+        for turn in reversed(users[-3:]):
+            kind = detect_product_type(normalize(turn))
+            if kind:
+                return kind
+        return None
 
     def _compare(self, codes):
         if len(codes) != 2:
@@ -261,10 +247,29 @@ class SalesAssistant:
         difference = abs(prices[0] - prices[1])
         verdict = (f"{codes[prices.index(min(prices))]} rẻ hơn {_price(difference)}."
                    if difference else "Hai mẫu có cùng mức giá.")
+        details = []
+        names = [product.name for product, _ in resolved]
+        if names[0] != names[1]:
+            details.append(f"Tên mẫu: {codes[0]} là {names[0]}; {codes[1]} là {names[1]}")
+        if prices[0] != prices[1]:
+            details.append(f"Giá: {codes[0]} {_price(prices[0])}; {codes[1]} {_price(prices[1])}")
+        selected_variants = [([variant] if variant else list(product.variants))
+                             for product, variant in resolved]
+        colors = [", ".join(dict.fromkeys(v.color for v in variants if v.color)) or "chưa có dữ liệu"
+                  for variants in selected_variants]
+        sizes = [", ".join(dict.fromkeys(v.size for v in variants)) or "chưa có dữ liệu"
+                 for variants in selected_variants]
+        if colors[0] != colors[1]:
+            details.append(f"Màu sắc: {codes[0]} {colors[0]}; {codes[1]} {colors[1]}")
+        if sizes[0] != sizes[1]:
+            details.append(f"Size có biến thể: {codes[0]} {sizes[0]}; {codes[1]} {sizes[1]}")
+        materials = [product.material or "chưa có dữ liệu" for product, _ in resolved]
+        if materials[0] != materials[1]:
+            details.append(f"Chất liệu: {codes[0]} {materials[0]}; {codes[1]} {materials[1]}")
         cards = [self._card(product, [variant] if variant else list(product.variants), variant_price=bool(variant))
                  for product, variant in resolved]
-        return _reply(f"Dạ, theo dữ liệu mẫu, {codes[0]} giá {_price(prices[0])}, "
-                      f"{codes[1]} giá {_price(prices[1])}. {verdict}", Intent.product_info,
+        comparison = "; ".join(details) or "Chưa ghi nhận thuộc tính khác nhau trong dữ liệu hiện có."
+        return _reply(f"Dạ, theo dữ liệu mẫu: {comparison}. {verdict}", Intent.product_info,
                       cards=cards, tools=[SOURCE])
 
     def _search_context(self, message, text, users):

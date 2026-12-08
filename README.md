@@ -7,6 +7,7 @@ AI Service cho For Her Fashion, chạy độc lập bằng FastAPI.
   yêu cầu Backend cung cấp dữ liệu xác thực, Prompt, kiểm duyệt đầu ra, dự phòng khi LLM lỗi.
 - Task 8 v2 (theo review của Trần Phú Quốc): kiểm soát token, provider dự phòng + circuit breaker,
   hủy yêu cầu khi client ngắt, làm sạch đầu vào chống tiêm lệnh ẩn.
+- Task 10 (Trần Hữu Lợi): AI Product & Size Consultant – tra bảng size sản phẩm/danh mục, đề xuất size kèm giải thích, hỏi lại khi thiếu số đo, gợi ý mẫu theo số đo. Xem docs/task10/README.md.
 
 ## Cài và chạy
 
