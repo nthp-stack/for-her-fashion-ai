@@ -1,5 +1,7 @@
 # Task 11 — Báo giá và đơn nháp thử nghiệm
 
+Biên bản review luồng báo giá: [quotation-flow-review.md](./quotation-flow-review.md).
+
 Chức năng dùng `POST /v1/ai/orchestrate` với fixture `ForHer_AI_Quotation_Order_Assistant_v2.11.1.json`. Luồng tư vấn Task 9–10 tiếp tục đọc v2.10. Bản chạy thử xử lý một dòng sản phẩm mỗi báo giá. Đơn giá lấy từ biến thể hoặc kế thừa giá sản phẩm khi giá biến thể là `null`. Khi chưa xác định được biến thể hoặc đơn giá hợp lệ, hệ thống yêu cầu kiểm tra lại lựa chọn.
 
 `total_price` là tiền hàng dự kiến bằng đơn giá nhân số lượng, tính theo VND. Trạng thái tồn kho trong phản hồi lấy từ dữ liệu mẫu. Các quy tắc về nhiều dòng hàng, phí vận chuyển mẫu và chặn theo số lượng tồn kho đang chờ nhóm chốt. Snapshot trong fixture dùng để đối chiếu dữ liệu. Mỗi báo giá chạy thử được tạo riêng từ lựa chọn của khách.
