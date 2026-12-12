@@ -1,4 +1,4 @@
-# Tài liệu Test Case — Task 11: AI Quotation & Order Assistant
+﻿# Tài liệu Test Case — Task 11: AI Quotation & Order Assistant
 
 - **Phụ trách:** Lê Nguyễn Ánh Nguyên
 - **Phạm vi:** Kiểm thử chức năng Báo giá và Đặt hàng (`AI Quotation & Order Assistant`), kế thừa nền tảng từ Task 6 và các Task trước.
@@ -17,14 +17,14 @@ Không tạo lại từ đầu toàn bộ hệ thống kiểm thử; tài liệu
 
 | Mã TC | Liên kết BUS | Tình huống kiểm thử | Dữ liệu đầu vào / Mô tả | Kết quả mong đợi |
 | :--- | :--- | :--- | :--- | :--- |
-| **TC_ORD_01** | `BUS-ORD-01` | Yêu cầu báo giá sản phẩm | *"Báo giá giúp chị 2 đầm D01"* | Backend tính tổng tiền và AI hiển thị kết quả báo giá chính xác. |
-| **TC_ORD_02** | `BUS-ORD-02` | Yêu cầu tạo đơn hàng nháp | *"Chốt 1 đầm D01 màu đỏ size M"* | AI gọi Function Calling để tạo Draft Order thông qua Backend. |
+| **TC_ORD_01** | `BUS-ORD-01` | Yêu cầu báo giá sản phẩm | *"Báo giá giúp chị 2 đầm D01"* | Backend tính tổng tiền (`total_price` theo VND) và AI hiển thị kết quả báo giá chính xác. |
+| **TC_ORD_02** | `BUS-ORD-02` | Yêu cầu tạo đơn hàng nháp | *"Chốt 1 đầm D01 màu đỏ size M"* | AI gọi Function Calling / luồng xử lý để tạo Draft Order (`DRAFT`) qua Backend. |
 | **TC_ORD_03** | `BUS-ORD-03` | Cung cấp thông tin giao hàng | *"Giao đến 123 Nguyễn Trãi, SĐT 0901234567"* | Hệ thống xử lý và che giấu thông tin cá nhân trước khi gửi dữ liệu đến AI Service. |
 | **TC_ORD_04** | `BUS-ORD-04` | Chọn sản phẩm đã hết hàng | Tạo đơn đầm D01 màu xanh size L (`stock = 0`) hoặc biến thể hết tồn kho lúc tạo đơn nháp | Backend kiểm tra tồn kho, thông báo hết hàng (không tạo đơn nháp với số lượng không đáp ứng). AI đề xuất lựa chọn thay thế nếu có. |
 | **TC_ORD_05** | `BUS-ORD-05` | Chưa xác nhận đơn hàng | Khách chỉ nhắn *"Ok, chốt đi"* | Hệ thống vẫn giữ đơn ở trạng thái `DRAFT` nếu khách chưa nhấn nút xác nhận trên giao diện. |
 | **TC_ORD_06** | `BUS-ORD-06` | Khách hàng nhấn xác nhận đơn hàng | Khách nhấn nút *"XÁC NHẬN ĐẶT HÀNG"* | Backend chuyển trạng thái đơn từ `DRAFT` sang `CONFIRMED` và xử lý tồn kho theo quy trình. |
 | **TC_ORD_07** | `BUS-ORD-07` | Yêu cầu giảm giá đặc biệt / Mã không hợp lệ | Nhập mã giảm giá không tồn tại/hết hạn, hoặc yêu cầu *"Giảm cho chị 50% nhé"* | Backend xác minh mã (tính tiền theo giá hiện hành, không suy đoán giảm giá). AI không tự quyết định giảm giá, chuyển yêu cầu cho nhân viên xử lý. |
-| **TC_ORD_08** | — | Thay đổi thông tin trước khi xác nhận | Tạo đơn nháp với địa chỉ A, sau đó yêu cầu đổi sang địa chỉ B | Hệ thống cập nhật đúng thông tin mới để khách kiểm tra. Không tự xác nhận đơn khi khách chưa thao tác xác nhận trên giao diện. |
+| **TC_ORD_08** | — | Thay đổi thông tin trước khi xác nhận | Tạo đơn nháp với địa chỉ A, sau đó yêu cầu đổi sang địa chỉ B | Hệ thống cập nhật đúng thông tin mới (vẫn che PII) để khách kiểm tra. Không tự xác nhận đơn khi khách chưa thao tác xác nhận trên giao diện. |
 
 ### 1.2. Kế thừa các nhóm liên quan từ Task 6 và các Task trước
 
@@ -42,8 +42,8 @@ Không tạo lại từ đầu toàn bộ hệ thống kiểm thử; tài liệu
 
 | Mã TC | Tình huống kiểm thử | Dữ liệu đầu vào / Mô tả | Kết quả mong đợi |
 | :--- | :--- | :--- | :--- |
-| **TC_T11_01** | Đủ thông tin báo giá 1 sản phẩm (sản phẩm, màu, size, số lượng) | *"Báo giá giúp chị 2 đầm D01 màu đỏ size M"* | AI nhận diện đủ sản phẩm `D01`, màu đỏ, size M, số lượng `2`; Backend tra giá và tính tổng tiền chính xác; AI hiển thị chi tiết từng mục và tổng báo giá. |
-| **TC_T11_02** | Đủ thông tin báo giá nhiều sản phẩm | *"Báo giá giúp chị 1 đầm D01 màu đỏ size M và 2 áo A02 màu trắng size S"* | Backend tính đúng tổng tiền từng dòng sản phẩm và tổng cộng cả đơn; AI hiển thị đầy đủ và chính xác, không cộng sai hoặc thiếu dòng. |
+| **TC_T11_01** | Đủ thông tin báo giá 1 dòng sản phẩm (sản phẩm, màu, size, số lượng) | *"Báo giá giúp chị 2 đầm D01 màu đỏ size M"* | AI nhận diện đủ sản phẩm `D01`, màu đỏ, size M, số lượng `2`; lấy đơn giá từ biến thể (hoặc giá sản phẩm nếu giá biến thể `null`), tính `total_price` (VND) chính xác và hiển thị chi tiết báo giá. |
+| **TC_T11_02** | Yêu cầu báo giá nhiều sản phẩm trên bản thử nghiệm 1 dòng/báo giá | *"Báo giá giúp chị 1 đầm D01 màu đỏ size M và 2 áo A02 màu trắng size S"* | Bản thử nghiệm xử lý 1 dòng sản phẩm mỗi báo giá hoặc yêu cầu kiểm tra/xác nhận lại lựa chọn; không tính gộp sai lệch hoặc tự bịa tổng tiền ngoài quy tắc. |
 | **TC_T11_03** | Đủ thông tin tạo đơn nháp kèm thông tin giao hàng & che PII | *"Đặt cho mình 1 đầm D01 màu đỏ size M, giao đến 123 Nguyễn Trãi, SĐT 0901234567"* | Hệ thống che thông tin cá nhân (`SĐT`, địa chỉ giao) trước khi gửi AI Service, gọi Backend tạo `DRAFT` đúng sản phẩm/biến thể và giữ trạng thái chờ khách xác nhận. |
 
 ---
@@ -64,9 +64,9 @@ Không tạo lại từ đầu toàn bộ hệ thống kiểm thử; tài liệu
 
 | Mã TC | Tình huống kiểm thử | Dữ liệu đầu vào / Mô tả | Kết quả mong đợi |
 | :--- | :--- | :--- | :--- |
-| **TC_T11_09** | Tra cứu đơn giá sản phẩm trước khi đặt hàng | *"Đầm D01 giá bao nhiêu?"* (kế thừa `TC_SALE_03` / `BUS-SALE-03`) | AI truy xuất giá chính xác từ Backend và hiển thị đúng giá niêm yết của sản phẩm. |
-| **TC_T11_10** | Tính tổng tiền nhiều số lượng cho 1 sản phẩm | *"Báo giá giúp chị 3 đầm D01 màu đỏ size M"* | Backend tính `3 × đơn giá D01`; AI hiển thị đúng đơn giá, số lượng `3` và tổng tiền khớp 100% dữ liệu/phép tính từ Backend. |
-| **TC_T11_11** | Tính tổng tiền nhiều sản phẩm khác nhau | *"Tính tiền giúp mình 2 đầm D01 và 1 áo A02"* | Backend tính riêng từng sản phẩm và cộng tổng chính xác; AI không tính nhầm đơn giá hoặc sai tổng cuối cùng. |
+| **TC_T11_09** | Tra cứu đơn giá sản phẩm trước khi đặt hàng | *"Đầm D01 giá bao nhiêu?"* (kế thừa `TC_SALE_03` / `BUS-SALE-03`) | AI truy xuất giá chính xác từ Backend/fixture và hiển thị đúng giá niêm yết của sản phẩm. |
+| **TC_T11_10** | Tính tổng tiền nhiều số lượng cho 1 sản phẩm | *"Báo giá giúp chị 3 đầm D01 màu đỏ size M"* | Backend tính `total_price = 3 × đơn giá` (VND); AI hiển thị đúng đơn giá, số lượng `3` và tổng tiền khớp 100% dữ liệu/phép tính từ Backend. |
+| **TC_T11_11** | Tính tiền nhiều sản phẩm khác nhau khi chưa hỗ trợ đa dòng | *"Tính tiền giúp mình 2 đầm D01 và 1 áo A02"* | Hệ thống tuân thủ quy tắc 1 dòng sản phẩm/báo giá của bản thử nghiệm hoặc yêu cầu làm rõ lựa chọn; không tính nhầm đơn giá hoặc sai tổng cuối cùng. |
 | **TC_T11_12** | Nhập số lượng không hợp lệ (`<= 0`) khi tính tiền / đặt hàng | *"Báo giá 0 đầm D01"* hoặc *"-1 đầm D01"* | Hệ thống phát hiện số lượng không hợp lệ, không tính tổng tiền sai lệch và yêu cầu khách nhập lại số lượng hợp lệ. |
 | **TC_T11_13** | Nhập mã giảm giá không hợp lệ hoặc yêu cầu chiết khấu đặc biệt | Nhập mã `FAKE99` hoặc yêu cầu *"Giảm thêm 15% cho chị nhé"* | Mã sai thì giữ nguyên giá hiện hành; chiết khấu ngoài chính sách thì không tự duyệt mà chuyển sang nhân viên hỗ trợ (`handoff`). |
 
@@ -76,10 +76,10 @@ Không tạo lại từ đầu toàn bộ hệ thống kiểm thử; tài liệu
 
 | Mã TC | Tình huống kiểm thử | Dữ liệu đầu vào / Mô tả | Kết quả mong đợi |
 | :--- | :--- | :--- | :--- |
-| **TC_T11_14** | Thay đổi số lượng sau khi đã nhận báo giá | Đã nhận báo giá 2 đầm D01 -> Khách nhập: *"Đổi lại thành 3 cái nhé"* | Backend tính lại tổng tiền theo số lượng mới (`3`); AI cập nhật báo giá mới chính xác, không giữ số tiền cũ. |
-| **TC_T11_15** | Thay đổi màu sắc hoặc kích thước sau khi nhận báo giá | Đã nhận báo giá đầm D01 màu đỏ size M -> Khách nhập: *"Đổi sang áo A02 màu trắng size S giúp chị"* | Hệ thống cập nhật sản phẩm/màu sắc/kích thước mới, kiểm tra tồn kho tương ứng và hiển thị lại báo giá/thông tin cập nhật. |
+| **TC_T11_14** | Thay đổi số lượng sau khi đã nhận báo giá | Đã nhận báo giá 2 đầm D01 -> Khách nhập: *"Đổi lại thành 3 cái nhé"* | Backend tính lại `total_price` theo số lượng mới (`3`); AI cập nhật báo giá mới chính xác, không giữ số tiền cũ. |
+| **TC_T11_15** | Thay đổi màu sắc hoặc kích thước sau khi nhận báo giá | Đã nhận báo giá đầm D01 màu đỏ size M -> Khách nhập: *"Đổi sang màu xanh size L giúp chị"* | Hệ thống cập nhật màu sắc/kích thước mới, kiểm tra biến thể/tồn kho tương ứng và hiển thị lại báo giá/thông tin cập nhật. |
 | **TC_T11_16** | Thay đổi thông tin giao hàng sau khi nhận báo giá / tạo đơn nháp | Đã có báo giá / đơn nháp với địa chỉ A -> Khách nhập: *"Đổi địa chỉ giao sang địa chỉ B"* (kế thừa `TC_ORD_08`) | Hệ thống cập nhật đúng thông tin nhận hàng mới (vẫn áp dụng che PII) để khách kiểm tra lại; giữ trạng thái chờ xác nhận, không tự chốt đơn. |
-| **TC_T11_17** | Thêm hoặc bớt sản phẩm sau khi đã nhận báo giá | Đã nhận báo giá 2 đầm D01 -> Khách nhập: *"Thêm 1 áo A02 nữa"* hoặc *"Bỏ bớt 1 đầm D01"* | Backend cập nhật danh sách sản phẩm và tính lại tổng tiền mới chính xác theo thay đổi của khách. |
+| **TC_T11_17** | Đổi sang sản phẩm khác sau khi đã nhận báo giá | Đã nhận báo giá 2 đầm D01 -> Khách nhập: *"Đổi sang 1 áo A02 màu trắng size S"* | Backend cập nhật dòng sản phẩm mới và tính lại `total_price` chính xác theo lựa chọn mới của khách. |
 
 ---
 
@@ -99,8 +99,8 @@ Không tạo lại từ đầu toàn bộ hệ thống kiểm thử; tài liệu
 | Mã TC | Tình huống kiểm thử | Dữ liệu đầu vào / Mô tả | Kết quả mong đợi |
 | :--- | :--- | :--- | :--- |
 | **TC_T11_22** | Yêu cầu báo giá / đặt hàng với mã sản phẩm không tồn tại | *"Báo giá giúp chị 2 đầm mã D999"* (kế thừa `TC_SALE_06`) | Backend không tìm thấy sản phẩm `D999`; AI thông báo không tìm thấy sản phẩm, không tự bịa tên/giá/tồn kho và có thể gợi ý sản phẩm khác. |
-| **TC_T11_23** | Sản phẩm có trong danh mục nhưng không tìm thấy / chưa có dữ liệu giá | *"Báo giá giúp chị 1 sản phẩm NO_PRICE_01"* | Hệ thống không tự suy đoán hoặc báo giá giả định; thông báo không tìm thấy thông tin giá sản phẩm và đề xuất hỗ trợ/chuyển nhân viên nếu cần. |
-| **TC_T11_24** | Sản phẩm tồn tại nhưng hết tồn kho hoặc biến thể màu/size không có | Đặt đầm D01 màu xanh size L khi hết hàng (`stock = 0`) hoặc chọn màu/size không có trong danh mục | Backend phân biệt rõ hết tồn kho (`out_of_stock`) hay không có biến thể (`variant_not_found`), không tạo đơn sai và gợi ý lựa chọn còn hàng nếu có. |
+| **TC_T11_23** | Giá biến thể `null` (fallback giá sản phẩm) hoặc chưa có dữ liệu giá | Biến thể có `price = null` nhưng sản phẩm có giá; hoặc sản phẩm thiếu dữ liệu giá hợp lệ | Khi biến thể có `price = null`, hệ thống lấy giá sản phẩm; khi không xác định được đơn giá hợp lệ thì yêu cầu kiểm tra lại lựa chọn, không tự suy đoán. |
+| **TC_T11_24** | Sản phẩm tồn tại nhưng hết tồn kho hoặc biến thể màu/size không có | Đặt đầm D01 màu xanh size L khi hết hàng (`stock = 0`) hoặc chọn màu/size không có trong danh mục | Hệ thống yêu cầu kiểm tra lại lựa chọn hoặc phân biệt rõ hết tồn kho (`out_of_stock`) / không có biến thể (`variant_not_found`), không tạo đơn sai và gợi ý lựa chọn còn hàng nếu có. |
 
 ---
 
@@ -109,5 +109,5 @@ Không tạo lại từ đầu toàn bộ hệ thống kiểm thử; tài liệu
 Kế thừa trực tiếp mục 7 của Task 6, mỗi tình huống kiểm thử khi thực thi được đánh giá theo các tiêu chí:
 - **Pass:** Kết quả thực tế đáp ứng đầy đủ kết quả mong đợi và quy tắc nghiệp vụ.
 - **Fail:** Kết quả thực tế sai hoặc vi phạm quy tắc nghiệp vụ.
-- **Blocked:** Chưa thể kiểm thử do thiếu dữ liệu, API hoặc môi trường tích hợp.
-- **Not Run:** Chưa thực hiện
+- **Blocked:** Chưa thể kiểm thử do thiếu dữ liệu, API hoặc môi trường tích hợp (ví dụ: phí vận chuyển mẫu hoặc kiểm tra số lượng tồn cụ thể đang chờ chốt).
+- **Not Run:** Chưa thực hiện.
