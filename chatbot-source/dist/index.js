@@ -1,4 +1,4 @@
-import { i as e, n as t, r as n, t as r } from "./task8Adapter-Bkc0StOH.js";
+import { i as e, n as t, r as n, t as r } from "./task8Adapter-B-jd0gvB.js";
 import { createContext as i, createElement as a, forwardRef as o, useCallback as s, useContext as c, useEffect as l, useId as u, useLayoutEffect as d, useRef as f, useState as p } from "react";
 import { createPortal as m } from "react-dom";
 import { Fragment as h, jsx as g, jsxs as _ } from "react/jsx-runtime";
@@ -273,7 +273,7 @@ function j(e, t = [], n = []) {
 	return r.name && (i.displayName = w(r.name)), i;
 }
 // node_modules/lucide-react/dist/esm/icons/arrow-up-right.mjs
-var re = {
+var M = {
 	name: "arrow-up-right",
 	size: 24,
 	node: [["path", {
@@ -284,8 +284,8 @@ var re = {
 		key: "1vkiza"
 	}]]
 };
-re.node;
-var ie = j(re), ae = {
+M.node;
+var re = j(M), ie = {
 	name: "arrow-up",
 	size: 24,
 	node: [["path", {
@@ -296,8 +296,8 @@ var ie = j(re), ae = {
 		key: "x0mq9r"
 	}]]
 };
-ae.node;
-var oe = j(ae), se = {
+ie.node;
+var ae = j(ie), oe = {
 	name: "check",
 	size: 24,
 	node: [["path", {
@@ -305,8 +305,8 @@ var oe = j(ae), se = {
 		key: "1gmf2c"
 	}]]
 };
-se.node;
-var ce = j(se), M = {
+oe.node;
+var se = j(oe), ce = {
 	name: "chevron-down",
 	size: 24,
 	node: [["path", {
@@ -314,8 +314,8 @@ var ce = j(se), M = {
 		key: "qrunsl"
 	}]]
 };
-M.node;
-var le = j(M), N = {
+ce.node;
+var le = j(ce), ue = {
 	name: "circle-check",
 	size: 24,
 	node: [["circle", {
@@ -329,8 +329,8 @@ var le = j(M), N = {
 	}]],
 	aliases: ["check-circle-2"]
 };
-N.node;
-var ue = j(N), P = {
+ue.node;
+var de = j(ue), fe = {
 	name: "circle-exclamation-point",
 	size: 24,
 	node: [
@@ -357,8 +357,8 @@ var ue = j(N), P = {
 	],
 	aliases: ["alert-circle", "circle-alert"]
 };
-P.node;
-var de = j(P), fe = {
+fe.node;
+var pe = j(fe), N = {
 	name: "clock-3",
 	size: 24,
 	node: [["circle", {
@@ -371,8 +371,8 @@ var de = j(P), fe = {
 		key: "135r8i"
 	}]]
 };
-fe.node;
-var pe = j(fe), me = {
+N.node;
+var me = j(N), P = {
 	name: "external-link",
 	size: 24,
 	node: [
@@ -390,8 +390,8 @@ var pe = j(fe), me = {
 		}]
 	]
 };
-me.node;
-var F = j(me), I = {
+P.node;
+var F = j(P), I = {
 	name: "file-text",
 	size: 24,
 	node: [
@@ -516,6 +516,29 @@ var ve = j(V), H = {
 };
 H.node;
 var U = j(H), W = {
+	name: "receipt-text",
+	size: 24,
+	node: [
+		["path", {
+			d: "M13 16H8",
+			key: "wsln4y"
+		}],
+		["path", {
+			d: "M14 8H8",
+			key: "1l3xfs"
+		}],
+		["path", {
+			d: "M16 12H8",
+			key: "1fr5h0"
+		}],
+		["path", {
+			d: "M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z",
+			key: "ycz6yz"
+		}]
+	]
+};
+W.node;
+var ye = j(W), G = {
 	name: "ruler",
 	size: 24,
 	node: [
@@ -541,8 +564,8 @@ var U = j(H), W = {
 		}]
 	]
 };
-W.node;
-var G = j(W), K = {
+G.node;
+var K = j(G), q = {
 	name: "shirt",
 	size: 24,
 	node: [["path", {
@@ -550,8 +573,8 @@ var G = j(W), K = {
 		key: "1wgbhj"
 	}]]
 };
-K.node;
-var ye = j(K), q = {
+q.node;
+var be = j(q), xe = {
 	name: "triangle-exclamation-point",
 	size: 24,
 	node: [
@@ -570,8 +593,8 @@ var ye = j(K), q = {
 	],
 	aliases: ["alert-triangle", "triangle-alert"]
 };
-q.node;
-var be = j(q), J = {
+xe.node;
+var Se = j(xe), Ce = {
 	name: "x",
 	size: 24,
 	node: [["path", {
@@ -582,10 +605,10 @@ var be = j(q), J = {
 		key: "d8bk6v"
 	}]]
 };
-J.node;
-var xe = j(J);
+Ce.node;
+var we = j(Ce);
 // src/components/blocks/shared.tsx
-function Y(e) {
+function J(e) {
 	if (!e || /[\u0000-\u0020\u007f\\]/.test(e)) return null;
 	if (e.startsWith("/") && !e.startsWith("//")) return e;
 	try {
@@ -595,20 +618,20 @@ function Y(e) {
 		return null;
 	}
 }
-function X(e) {
+function Y(e) {
 	return typeof e == "number" && Number.isFinite(e) && e >= 0 ? `${new Intl.NumberFormat("vi-VN").format(e)}đ` : "Chưa có giá";
 }
-function Z({ children: e }) {
+function X({ children: e }) {
 	return /* @__PURE__ */ _("p", {
 		className: "block-error",
 		role: "alert",
-		children: [/* @__PURE__ */ g(de, {
+		children: [/* @__PURE__ */ g(pe, {
 			size: 17,
 			"aria-hidden": "true"
 		}), /* @__PURE__ */ g("span", { children: e })]
 	});
 }
-function Se({ title: e, open: t, onClose: n, children: r, testId: i }) {
+function Z({ title: e, open: t, onClose: n, children: r, testId: i }) {
 	let a = u(), o = f(null);
 	return l(() => {
 		let e = o.current;
@@ -638,7 +661,7 @@ function Se({ title: e, open: t, onClose: n, children: r, testId: i }) {
 				className: "icon-button",
 				"aria-label": `Đóng ${e.toLocaleLowerCase("vi")}`,
 				onClick: n,
-				children: /* @__PURE__ */ g(xe, {
+				children: /* @__PURE__ */ g(we, {
 					size: 20,
 					"aria-hidden": "true"
 				})
@@ -650,10 +673,10 @@ function Se({ title: e, open: t, onClose: n, children: r, testId: i }) {
 	});
 }
 // src/components/blocks/HandoffButton.tsx
-function Ce({ label: e, services: t }) {
+function Te({ label: e, services: t }) {
 	let n = c(b), [r, i] = p(!1), [a, o] = p(!1), [s, u] = p(!1), [d, m] = p(null), v = f(!1), y = f(null), x = f(`handoff-${crypto.randomUUID()}`);
 	l(() => () => y.current?.abort(), []);
-	let S = t?.contacts?.hotline?.trim(), C = S?.replace(/[ ()-]/g, ""), w = S && /^\+?[\d ()-]{7,24}$/.test(S) && /^\+?\d{7,15}$/.test(C ?? "") ? `tel:${C}` : null, T = Y(t?.contacts?.zaloUrl);
+	let S = t?.contacts?.hotline?.trim(), C = S?.replace(/[ ()-]/g, ""), w = S && /^\+?[\d ()-]{7,24}$/.test(S) && /^\+?\d{7,15}$/.test(C ?? "") ? `tel:${C}` : null, T = J(t?.contacts?.zaloUrl);
 	async function E() {
 		if (v.current || d || !t?.requestHandoff) return;
 		v.current = !0;
@@ -684,7 +707,7 @@ function Ce({ label: e, services: t }) {
 				size: 19,
 				"aria-hidden": "true"
 			}), e || "Liên hệ nhân viên"]
-		}), /* @__PURE__ */ _(Se, {
+		}), /* @__PURE__ */ _(Z, {
 			title: "Liên hệ nhân viên",
 			open: r,
 			onClose: () => i(!1),
@@ -746,7 +769,7 @@ function Ce({ label: e, services: t }) {
 					className: "block-secondary",
 					children: [n ? "Mô phỏng: " : "", d.status === "accepted" ? "yêu cầu hỗ trợ đã được tiếp nhận. Vui lòng chờ nhân viên phản hồi." : "yêu cầu đang chờ xử lý; chưa có xác nhận từ nhân viên."]
 				}) : t?.requestHandoff ? /* @__PURE__ */ _(h, { children: [
-					s && /* @__PURE__ */ g(Z, { children: "Chưa gửi được yêu cầu hỗ trợ. Bạn có thể thử lại." }),
+					s && /* @__PURE__ */ g(X, { children: "Chưa gửi được yêu cầu hỗ trợ. Bạn có thể thử lại." }),
 					/* @__PURE__ */ g("button", {
 						type: "button",
 						className: "block-button block-button-primary",
@@ -768,20 +791,20 @@ function Ce({ label: e, services: t }) {
 	});
 }
 // src/lib/measurements.ts
-var we = {
+var Ee = {
 	height: [130, 200],
 	weight: [30, 150],
 	chest: [60, 150],
 	waist: [45, 150],
 	hip: [60, 160]
-}, Te = {
+}, De = {
 	height: "Chiều cao",
 	weight: "Cân nặng",
 	chest: "Vòng ngực",
 	waist: "Vòng eo",
 	hip: "Vòng mông"
 };
-function Ee(e) {
+function Oe(e) {
 	let t = {};
 	e.product_code?.trim() ? /^[A-Za-z]{1,3}\d{2,4}$/.test(e.product_code.trim()) || (t.product_code = "Mã cần đúng định dạng hiện được hỗ trợ, ví dụ D01.") : t.product_code = "Vui lòng nhập mã sản phẩm cần tư vấn.";
 	for (let n of [
@@ -793,20 +816,20 @@ function Ee(e) {
 	]) {
 		let r = e[n];
 		if (r === void 0) {
-			(n === "height" || n === "weight") && (t[n] = `Vui lòng nhập ${Te[n].toLowerCase()}.`);
+			(n === "height" || n === "weight") && (t[n] = `Vui lòng nhập ${De[n].toLowerCase()}.`);
 			continue;
 		}
-		let [i, a] = we[n];
-		(!Number.isFinite(r) || r < i || r > a || !Number.isInteger(r)) && (t[n] = `${Te[n]} cần là số nguyên từ ${i} đến ${a} ${n === "weight" ? "kg" : "cm"}.`);
+		let [i, a] = Ee[n];
+		(!Number.isFinite(r) || r < i || r > a || !Number.isInteger(r)) && (t[n] = `${De[n]} cần là số nguyên từ ${i} đến ${a} ${n === "weight" ? "kg" : "cm"}.`);
 	}
 	return e.chest === void 0 && e.waist === void 0 && e.hip === void 0 && (t.body_measurement = "Vui lòng nhập ít nhất một số đo vòng ngực, vòng eo hoặc vòng mông."), t;
 }
-function De(e) {
+function ke(e) {
 	let t = [`Tư vấn size mẫu ${e.product_code?.trim().toUpperCase() ?? ""}`];
 	return e.height !== void 0 && t.push(`cao ${e.height} cm`), e.weight !== void 0 && t.push(`nặng ${e.weight} kg`), e.chest !== void 0 && t.push(`vòng ngực ${e.chest} cm`), e.waist !== void 0 && t.push(`vòng eo ${e.waist} cm`), e.hip !== void 0 && t.push(`vòng mông ${e.hip} cm`), `${t.join(", ")}.`;
 }
 // src/components/blocks/MeasurementForm.tsx
-var Oe = [
+var Ae = [
 	{
 		key: "height",
 		label: "Chiều cao",
@@ -842,7 +865,7 @@ var Oe = [
 		min: 60,
 		max: 160
 	}
-], ke = {
+], je = {
 	product_code: "mã sản phẩm",
 	height: "chiều cao",
 	weight: "cân nặng",
@@ -851,7 +874,7 @@ var Oe = [
 	hip: "vòng mông",
 	body_measurement: "ít nhất một số đo ngực, eo hoặc mông"
 };
-function Ae(e) {
+function Me(e) {
 	return {
 		product_code: e.product_code ?? "",
 		height: e.height?.toString() ?? "",
@@ -861,23 +884,23 @@ function Ae(e) {
 		hip: e.hip?.toString() ?? ""
 	};
 }
-function je({ data: e, disabled: t, onSend: n }) {
-	let r = u(), i = f(null), [a, o] = p(() => Ae(e.prefill)), [s, c] = p({}), [l, d] = p(!1);
+function Ne({ data: e, disabled: t, onSend: n }) {
+	let r = u(), i = f(null), [a, o] = p(() => Me(e.prefill)), [s, c] = p({}), [l, d] = p(!1);
 	function m(e) {
 		if (e.preventDefault(), t || l) return;
 		let r = { product_code: a.product_code.trim().toUpperCase() };
-		for (let { key: e } of Oe) a[e].trim() && (r[e] = Number(a[e].replace(",", ".")));
-		let o = Ee(r);
+		for (let { key: e } of Ae) a[e].trim() && (r[e] = Number(a[e].replace(",", ".")));
+		let o = Oe(r);
 		if (c(o), Object.keys(o).length) {
 			let e = Object.keys(o)[0] === "body_measurement" ? "chest" : Object.keys(o)[0];
 			i.current?.querySelector(`[name="${e}"]`)?.focus();
-		} else n(De(r)) && d(!0);
+		} else n(ke(r)) && d(!0);
 	}
 	return l ? /* @__PURE__ */ _("section", {
 		className: "chat-block block-submitted",
 		"data-component": "measurement_form",
 		"data-block-type": "measurement_form",
-		children: [/* @__PURE__ */ g(ce, {
+		children: [/* @__PURE__ */ g(se, {
 			size: 18,
 			"aria-hidden": "true"
 		}), /* @__PURE__ */ g("p", { children: "Đã gửi số đo trong hội thoại." })]
@@ -894,7 +917,7 @@ function je({ data: e, disabled: t, onSend: n }) {
 			/* @__PURE__ */ _("h4", {
 				className: "block-heading",
 				id: `${r}-title`,
-				children: [/* @__PURE__ */ g(G, {
+				children: [/* @__PURE__ */ g(K, {
 					size: 18,
 					"aria-hidden": "true"
 				}), "Bổ sung số đo"]
@@ -908,7 +931,7 @@ function je({ data: e, disabled: t, onSend: n }) {
 				className: "block-secondary",
 				children: [
 					"Còn thiếu: ",
-					e.missing_fields.map((e) => ke[e] ?? e).join(", "),
+					e.missing_fields.map((e) => je[e] ?? e).join(", "),
 					"."
 				]
 			}),
@@ -916,7 +939,7 @@ function je({ data: e, disabled: t, onSend: n }) {
 				className: "block-secondary",
 				children: [
 					"Vui lòng kiểm tra lại: ",
-					e.invalid_fields.map((e) => ke[e] ?? e).join(", "),
+					e.invalid_fields.map((e) => je[e] ?? e).join(", "),
 					"."
 				]
 			}),
@@ -954,7 +977,7 @@ function je({ data: e, disabled: t, onSend: n }) {
 							children: s.product_code
 						})
 					]
-				}), Oe.map(({ key: e, label: n, unit: i, min: c, max: l }) => /* @__PURE__ */ _("div", {
+				}), Ae.map(({ key: e, label: n, unit: i, min: c, max: l }) => /* @__PURE__ */ _("div", {
 					className: "measurement-field",
 					children: [
 						/* @__PURE__ */ _("label", {
@@ -1020,8 +1043,8 @@ function je({ data: e, disabled: t, onSend: n }) {
 	});
 }
 // src/components/blocks/OrderActionSession.tsx
-var Me = i(null);
-function Ne({ children: e }) {
+var Pe = i(null);
+function Fe({ children: e }) {
 	let t = f(/* @__PURE__ */ new Map()), n = f(/* @__PURE__ */ new Map()), r = f(!0), [i, a] = p(/* @__PURE__ */ new Map());
 	l(() => (r.current = !0, () => {
 		r.current = !1, n.current.forEach((e) => e.abort());
@@ -1058,7 +1081,7 @@ function Ne({ children: e }) {
 			}
 		})();
 	}, [o]);
-	return /* @__PURE__ */ g(Me.Provider, {
+	return /* @__PURE__ */ g(Pe.Provider, {
 		value: {
 			entries: i,
 			confirm: c
@@ -1066,8 +1089,8 @@ function Ne({ children: e }) {
 		children: e
 	});
 }
-function Pe(e) {
-	let t = c(Me);
+function Ie(e) {
+	let t = c(Pe);
 	return {
 		state: (e ? t?.entries.get(e)?.state : void 0) ?? "idle",
 		available: !!t,
@@ -1078,8 +1101,8 @@ function Pe(e) {
 function Q(e) {
 	return e !== null && Number.isSafeInteger(e) && e >= 0;
 }
-function Fe({ data: e, services: t }) {
-	let n = c(b), [r, i] = p(Date.now), a = Pe(e.order_id), o = a.state, s = e.expires_at ? Date.parse(e.expires_at) : NaN, u = Number.isFinite(s), d = u ? Math.max(0, Math.ceil((s - r) / 1e3)) : 0;
+function Le({ data: e, services: t }) {
+	let n = c(b), [r, i] = p(Date.now), a = Ie(e.order_id), o = a.state, s = e.expires_at ? Date.parse(e.expires_at) : NaN, u = Number.isFinite(s), d = u ? Math.max(0, Math.ceil((s - r) / 1e3)) : 0;
 	l(() => {
 		if (!Number.isFinite(s) || s <= Date.now() || o === "confirmed") return;
 		let e = window.setInterval(() => i(Date.now()), 1e3);
@@ -1121,11 +1144,11 @@ function Fe({ data: e, services: t }) {
 						e.size || "Chưa có"
 					] })] }),
 					/* @__PURE__ */ _("div", { children: [/* @__PURE__ */ g("dt", { children: "Số lượng" }), /* @__PURE__ */ g("dd", { children: Number.isSafeInteger(e.quantity) && e.quantity > 0 ? e.quantity : "Chưa có" })] }),
-					/* @__PURE__ */ _("div", { children: [/* @__PURE__ */ g("dt", { children: "Tiền hàng" }), /* @__PURE__ */ g("dd", { children: X(e.subtotal) })] }),
-					/* @__PURE__ */ _("div", { children: [/* @__PURE__ */ g("dt", { children: "Phí vận chuyển" }), /* @__PURE__ */ g("dd", { children: e.shipping_fee === null ? "Chưa có phí" : X(e.shipping_fee) })] }),
+					/* @__PURE__ */ _("div", { children: [/* @__PURE__ */ g("dt", { children: "Tiền hàng" }), /* @__PURE__ */ g("dd", { children: Y(e.subtotal) })] }),
+					/* @__PURE__ */ _("div", { children: [/* @__PURE__ */ g("dt", { children: "Phí vận chuyển" }), /* @__PURE__ */ g("dd", { children: e.shipping_fee === null ? "Chưa có phí" : Y(e.shipping_fee) })] }),
 					/* @__PURE__ */ _("div", {
 						className: "order-total",
-						children: [/* @__PURE__ */ g("dt", { children: "Tổng thanh toán" }), /* @__PURE__ */ g("dd", { children: X(e.total) })]
+						children: [/* @__PURE__ */ g("dt", { children: "Tổng thanh toán" }), /* @__PURE__ */ g("dd", { children: Y(e.total) })]
 					})
 				]
 			}),
@@ -1133,7 +1156,7 @@ function Fe({ data: e, services: t }) {
 				className: "order-timer",
 				"aria-live": "off",
 				children: [
-					/* @__PURE__ */ g(pe, {
+					/* @__PURE__ */ g(me, {
 						size: 17,
 						"aria-hidden": "true"
 					}),
@@ -1153,7 +1176,7 @@ function Fe({ data: e, services: t }) {
 			o === "confirmed" ? /* @__PURE__ */ _("p", {
 				className: "block-success",
 				role: "status",
-				children: [/* @__PURE__ */ g(ue, {
+				children: [/* @__PURE__ */ g(de, {
 					size: 18,
 					"aria-hidden": "true"
 				}), n ? "Đã xác nhận đơn mô phỏng." : "Đã nhận xác nhận đơn từ hệ thống."]
@@ -1163,7 +1186,7 @@ function Fe({ data: e, services: t }) {
 					role: u && d === 0 ? "status" : void 0,
 					children: m
 				}),
-				o === "failed" && /* @__PURE__ */ g(Z, { children: "Chưa xác nhận được đơn. Thông tin đơn được giữ nguyên để thử lại." }),
+				o === "failed" && /* @__PURE__ */ g(X, { children: "Chưa xác nhận được đơn. Thông tin đơn được giữ nguyên để thử lại." }),
 				/* @__PURE__ */ g("button", {
 					type: "button",
 					className: "block-button block-button-primary order-confirm-button",
@@ -1185,9 +1208,84 @@ function Fe({ data: e, services: t }) {
 		]
 	});
 }
+// src/components/blocks/QuotationCard.tsx
+function Re({ data: e, disabled: t, onSend: n }) {
+	return /* @__PURE__ */ _("section", {
+		className: "chat-block block-quotation",
+		"aria-label": "Báo giá chờ xác nhận",
+		"data-component": "quotation_card",
+		"data-block-type": "quotation_card",
+		children: [
+			/* @__PURE__ */ _("h4", {
+				className: "block-heading",
+				children: [/* @__PURE__ */ g(ye, {
+					size: 18,
+					"aria-hidden": "true"
+				}), "Báo giá chờ xác nhận"]
+			}),
+			e.is_sample_data && /* @__PURE__ */ g("p", {
+				className: "block-sample",
+				children: "Báo giá dùng dữ liệu mẫu, chưa phải giá bán chính thức."
+			}),
+			/* @__PURE__ */ _("p", {
+				className: "order-name",
+				children: [
+					e.product_name,
+					" (",
+					e.product_code,
+					")"
+				]
+			}),
+			/* @__PURE__ */ _("dl", {
+				className: "order-details",
+				children: [
+					/* @__PURE__ */ _("div", { children: [/* @__PURE__ */ g("dt", { children: "Mã biến thể" }), /* @__PURE__ */ g("dd", { children: e.sku })] }),
+					/* @__PURE__ */ _("div", { children: [/* @__PURE__ */ g("dt", { children: "Màu / Size" }), /* @__PURE__ */ _("dd", { children: [
+						e.color || "Không phân màu",
+						" / ",
+						e.size
+					] })] }),
+					/* @__PURE__ */ _("div", { children: [/* @__PURE__ */ g("dt", { children: "Số lượng" }), /* @__PURE__ */ g("dd", { children: e.quantity })] }),
+					/* @__PURE__ */ _("div", { children: [/* @__PURE__ */ g("dt", { children: "Đơn giá" }), /* @__PURE__ */ g("dd", { children: Y(e.unit_price) })] }),
+					/* @__PURE__ */ _("div", {
+						className: "order-total",
+						children: [/* @__PURE__ */ g("dt", { children: "Tổng tiền hàng" }), /* @__PURE__ */ g("dd", { children: Y(e.total_price) })]
+					})
+				]
+			}),
+			e.in_stock === null && /* @__PURE__ */ g("p", {
+				className: "block-secondary",
+				children: "Tồn kho mẫu chưa được xác nhận."
+			}),
+			e.in_stock === !1 && /* @__PURE__ */ g("p", {
+				className: "block-error",
+				children: "Biến thể này đang hết hàng."
+			}),
+			/* @__PURE__ */ _("p", {
+				className: "block-secondary",
+				children: [
+					"Mã báo giá: ",
+					e.quote_id,
+					" · Phiên bản ",
+					e.quote_version
+				]
+			}),
+			/* @__PURE__ */ _("button", {
+				type: "button",
+				className: "block-button block-button-primary quotation-confirm-button",
+				disabled: t || !e.requires_confirmation || e.in_stock === !1,
+				onClick: () => n(e.confirmation_message),
+				children: [/* @__PURE__ */ g(de, {
+					size: 17,
+					"aria-hidden": "true"
+				}), "XÁC NHẬN BÁO GIÁ NÀY"]
+			})
+		]
+	});
+}
 // src/components/blocks/PolicySource.tsx
-function Ie({ data: e }) {
-	let t = Y(e.source);
+function ze({ data: e }) {
+	let t = J(e.source);
 	return /* @__PURE__ */ _("section", {
 		className: "chat-block block-policy",
 		"aria-label": e.title,
@@ -1226,7 +1324,7 @@ function Ie({ data: e }) {
 	});
 }
 // src/components/blocks/ProductCardBlock.tsx
-function Le({ product: e, onViewProduct: t }) {
+function Be({ product: e, onViewProduct: t }) {
 	let [n, r] = p(null), i = !!(e.imageUrl && n !== e.imageUrl);
 	return /* @__PURE__ */ _("article", {
 		className: "block-product",
@@ -1257,7 +1355,7 @@ function Le({ product: e, onViewProduct: t }) {
 				}),
 				/* @__PURE__ */ g("p", {
 					className: "block-price",
-					children: X(e.price)
+					children: Y(e.price)
 				}),
 				e.description && /* @__PURE__ */ g("p", {
 					className: "block-secondary",
@@ -1279,7 +1377,7 @@ function Le({ product: e, onViewProduct: t }) {
 					type: "button",
 					className: "block-button block-button-secondary",
 					onClick: () => t(e),
-					children: ["Xem sản phẩm ", /* @__PURE__ */ g(ie, {
+					children: ["Xem sản phẩm ", /* @__PURE__ */ g(re, {
 						size: 16,
 						"aria-hidden": "true"
 					})]
@@ -1289,7 +1387,7 @@ function Le({ product: e, onViewProduct: t }) {
 	});
 }
 // src/components/blocks/SizeResult.tsx
-var Re = [
+var Ve = [
 	["size", "Size"],
 	["height", "Cao (cm)"],
 	["weight", "Nặng (kg)"],
@@ -1297,11 +1395,11 @@ var Re = [
 	["waist", "Eo (cm)"],
 	["hip", "Mông (cm)"]
 ];
-function ze(e) {
-	return !!(e && typeof e.title == "string" && Array.isArray(e.rows) && e.rows.length > 0 && e.rows.every((e) => e && typeof e.size == "string" && Re.every(([t]) => e[t] === void 0 || typeof e[t] == "string")));
+function He(e) {
+	return !!(e && typeof e.title == "string" && Array.isArray(e.rows) && e.rows.length > 0 && e.rows.every((e) => e && typeof e.size == "string" && Ve.every(([t]) => e[t] === void 0 || typeof e[t] == "string")));
 }
-function Be({ data: e, services: t }) {
-	let n = c(b), [r, i] = p(!1), [a, o] = p(e.chart && ze(e.chart) ? e.chart : null), [s, u] = p(!1), [d, m] = p(!1), v = f(!1), y = f(null);
+function Ue({ data: e, services: t }) {
+	let n = c(b), [r, i] = p(!1), [a, o] = p(e.chart && He(e.chart) ? e.chart : null), [s, u] = p(!1), [d, m] = p(!1), v = f(!1), y = f(null);
 	l(() => () => y.current?.abort(), []);
 	async function x() {
 		if (!t?.loadSizeChart || v.current) return;
@@ -1310,7 +1408,7 @@ function Be({ data: e, services: t }) {
 		y.current?.abort(), y.current = n, u(!0), m(!1);
 		try {
 			let r = await t.loadSizeChart(e.product_code, { signal: n.signal });
-			if (!ze(r)) throw Error("INVALID_CHART");
+			if (!He(r)) throw Error("INVALID_CHART");
 			n.signal.aborted || o(r);
 		} catch {
 			n.signal.aborted || m(!0);
@@ -1321,7 +1419,7 @@ function Be({ data: e, services: t }) {
 	function S() {
 		i(!0), a || x();
 	}
-	let C = Re.filter(([e]) => e === "size" || a?.rows.some((t) => t[e])), w = Y(a?.sourceUrl);
+	let C = Ve.filter(([e]) => e === "size" || a?.rows.some((t) => t[e])), w = J(a?.sourceUrl);
 	return /* @__PURE__ */ _("section", {
 		className: "chat-block block-size",
 		"aria-label": "Kết quả tư vấn size",
@@ -1331,7 +1429,7 @@ function Be({ data: e, services: t }) {
 			/* @__PURE__ */ _("h4", {
 				className: "block-heading",
 				children: [
-					/* @__PURE__ */ g(G, {
+					/* @__PURE__ */ g(K, {
 						size: 18,
 						"aria-hidden": "true"
 					}),
@@ -1357,7 +1455,7 @@ function Be({ data: e, services: t }) {
 				onClick: S,
 				children: "Mở bảng số đo chuẩn"
 			}),
-			/* @__PURE__ */ _(Se, {
+			/* @__PURE__ */ _(Z, {
 				title: "Bảng số đo chuẩn",
 				open: r,
 				onClose: () => i(!1),
@@ -1372,7 +1470,7 @@ function Be({ data: e, services: t }) {
 						className: "block-secondary",
 						children: "Đang tải bảng số đo…"
 					}),
-					d && /* @__PURE__ */ _(h, { children: [/* @__PURE__ */ g(Z, { children: "Chưa tải được bảng số đo. Bạn có thể thử lại." }), /* @__PURE__ */ g("button", {
+					d && /* @__PURE__ */ _(h, { children: [/* @__PURE__ */ g(X, { children: "Chưa tải được bảng số đo. Bạn có thể thử lại." }), /* @__PURE__ */ g("button", {
 						type: "button",
 						className: "block-button block-button-secondary",
 						onClick: () => void x(),
@@ -1436,7 +1534,7 @@ function Be({ data: e, services: t }) {
 	});
 }
 // src/components/blocks/QuickReplies.tsx
-function Ve({ options: e, disabled: t, onSend: n }) {
+function We({ options: e, disabled: t, onSend: n }) {
 	let r = Array.from(new Set(e.map((e) => e.trim()).filter(Boolean)));
 	return r.length ? /* @__PURE__ */ g("nav", {
 		className: "block-quick-replies",
@@ -1452,34 +1550,39 @@ function Ve({ options: e, disabled: t, onSend: n }) {
 	}) : null;
 }
 // src/components/blocks/index.tsx
-function He({ blocks: e, disabled: t, onSend: n, onViewProduct: r, services: i }) {
+function Ge({ blocks: e, disabled: t, onSend: n, onViewProduct: r, services: i }) {
 	return /* @__PURE__ */ g("div", {
 		className: "chat-dynamic-blocks",
 		children: e.map((e, a) => {
-			let o = `${a}-${e.type}-${e.type === "order_confirmation" ? e.data.order_id : ""}`;
+			let o = e.type === "order_confirmation" ? e.data.order_id : e.type === "quotation_card" ? e.data.quote_id : "", s = `${a}-${e.type}-${o}`;
 			switch (e.type) {
-				case "product_card": return /* @__PURE__ */ g(Le, {
+				case "product_card": return /* @__PURE__ */ g(Be, {
 					product: e.data,
 					onViewProduct: r
-				}, o);
-				case "measurement_form": return /* @__PURE__ */ g(je, {
+				}, s);
+				case "measurement_form": return /* @__PURE__ */ g(Ne, {
 					data: e.data,
 					disabled: t,
 					onSend: n
-				}, o);
-				case "size_result": return /* @__PURE__ */ g(Be, {
+				}, s);
+				case "size_result": return /* @__PURE__ */ g(Ue, {
 					data: e.data,
 					services: i
-				}, o);
-				case "order_confirmation": return /* @__PURE__ */ g(Fe, {
+				}, s);
+				case "quotation_card": return /* @__PURE__ */ g(Re, {
+					data: e.data,
+					disabled: t,
+					onSend: n
+				}, s);
+				case "order_confirmation": return /* @__PURE__ */ g(Le, {
 					data: e.data,
 					services: i
-				}, o);
-				case "policy_source": return /* @__PURE__ */ g(Ie, { data: e.data }, o);
-				case "handoff_button": return /* @__PURE__ */ g(Ce, {
+				}, s);
+				case "policy_source": return /* @__PURE__ */ g(ze, { data: e.data }, s);
+				case "handoff_button": return /* @__PURE__ */ g(Te, {
 					label: e.data.label,
 					services: i
-				}, o);
+				}, s);
 				case "quick_replies": return null;
 			}
 		})
@@ -1489,11 +1592,11 @@ function He({ blocks: e, disabled: t, onSend: n, onViewProduct: r, services: i }
 function $({ name: e, size: t = 20 }) {
 	let n = {
 		chat: B,
-		close: xe,
-		send: oe,
-		shirt: ye,
-		check: ce,
-		alert: be,
+		close: we,
+		send: ae,
+		shirt: be,
+		check: se,
+		alert: Se,
 		down: le
 	}[e];
 	return /* @__PURE__ */ g(n, {
@@ -1502,12 +1605,12 @@ function $({ name: e, size: t = 20 }) {
 		"aria-hidden": "true"
 	});
 }
-var Ue = (e) => e === null ? "Chưa có giá xác thực" : new Intl.NumberFormat("vi-VN", {
+var Ke = (e) => e === null ? "Chưa có giá xác thực" : new Intl.NumberFormat("vi-VN", {
 	style: "currency",
 	currency: "VND",
 	maximumFractionDigits: 0
 }).format(e);
-function We({ product: e }) {
+function qe({ product: e }) {
 	let [t, n] = p(!1);
 	return l(() => n(!1), [e.imageUrl]), e.imageUrl && !t ? /* @__PURE__ */ g("img", {
 		className: "product-image",
@@ -1527,12 +1630,12 @@ function We({ product: e }) {
 		}), /* @__PURE__ */ g("span", { children: "Chưa có ảnh" })]
 	});
 }
-function Ge({ product: e, onViewProduct: t }) {
+function Je({ product: e, onViewProduct: t }) {
 	let n = c(b);
 	return /* @__PURE__ */ _("article", {
 		className: "product-card",
 		"aria-label": e.name,
-		children: [/* @__PURE__ */ g(We, { product: e }), /* @__PURE__ */ _("div", {
+		children: [/* @__PURE__ */ g(qe, { product: e }), /* @__PURE__ */ _("div", {
 			className: "fh:min-w-0 fh:flex-1",
 			children: [
 				/* @__PURE__ */ g("h4", {
@@ -1541,7 +1644,7 @@ function Ge({ product: e, onViewProduct: t }) {
 				}),
 				/* @__PURE__ */ g("p", {
 					className: "product-price",
-					children: Ue(e.price)
+					children: Ke(e.price)
 				}),
 				e.description && /* @__PURE__ */ g("p", {
 					className: "product-description",
@@ -1569,7 +1672,7 @@ function Ge({ product: e, onViewProduct: t }) {
 		})]
 	});
 }
-function Ke({ message: e, sending: t, onViewProduct: n, onRetryProducts: r }) {
+function Ye({ message: e, sending: t, onViewProduct: n, onRetryProducts: r }) {
 	let i = c(b);
 	return e.productResult === "empty" ? /* @__PURE__ */ _("div", {
 		className: "result-notice",
@@ -1592,13 +1695,13 @@ function Ke({ message: e, sending: t, onViewProduct: n, onRetryProducts: r }) {
 		children: [/* @__PURE__ */ g("p", {
 			className: "sample-label",
 			children: i ? "Sản phẩm và giá minh họa" : "Sản phẩm được gợi ý"
-		}), e.products?.map((e) => /* @__PURE__ */ g(Ge, {
+		}), e.products?.map((e) => /* @__PURE__ */ g(Je, {
 			product: e,
 			onViewProduct: n
 		}, e.id))]
 	}) : null;
 }
-function qe({ message: e, actions: t, onSend: n, ...r }) {
+function Xe({ message: e, actions: t, onSend: n, ...r }) {
 	let i = c(b);
 	return /* @__PURE__ */ _("li", {
 		className: `chat-message ${e.role}`,
@@ -1639,13 +1742,13 @@ function qe({ message: e, actions: t, onSend: n, ...r }) {
 				className: "delivery-label",
 				children: "Đang gửi"
 			}),
-			e.role === "assistant" && /* @__PURE__ */ _(h, { children: [e.components?.length ? /* @__PURE__ */ g(He, {
+			e.role === "assistant" && /* @__PURE__ */ _(h, { children: [e.components?.length ? /* @__PURE__ */ g(Ge, {
 				blocks: e.components,
 				disabled: r.sending,
 				onSend: n,
 				onViewProduct: r.onViewProduct,
 				services: t
-			}) : /* @__PURE__ */ g(Ke, {
+			}) : /* @__PURE__ */ g(Ye, {
 				message: e,
 				...r
 			}), e.status === "fallback" && /* @__PURE__ */ _("p", {
@@ -1655,12 +1758,12 @@ function qe({ message: e, actions: t, onSend: n, ...r }) {
 		]
 	});
 }
-var Je = [
+var Ze = [
 	"Gợi ý váy đi làm.",
 	"Tìm sản phẩm trong ngân sách của tôi.",
 	"Gợi ý cách phối đồ."
 ];
-function Ye({ messages: e, sending: t, open: n, onChoose: r, onViewProduct: i, onRetryProducts: a, actions: o, onSend: s }) {
+function Qe({ messages: e, sending: t, open: n, onChoose: r, onViewProduct: i, onRetryProducts: a, actions: o, onSend: s }) {
 	let l = c(b), u = f(null), m = f(!0), [h, v] = p(!1), y = f(/* @__PURE__ */ new Map());
 	return d(() => {
 		let t = u.current;
@@ -1700,7 +1803,7 @@ function Ye({ messages: e, sending: t, open: n, onChoose: r, onViewProduct: i, o
 						/* @__PURE__ */ g("div", {
 							className: "quick-replies",
 							"aria-label": "Câu hỏi gợi ý",
-							children: Je.map((e) => /* @__PURE__ */ g("button", {
+							children: Ze.map((e) => /* @__PURE__ */ g("button", {
 								onClick: () => r(e),
 								children: e
 							}, e))
@@ -1720,7 +1823,7 @@ function Ye({ messages: e, sending: t, open: n, onChoose: r, onViewProduct: i, o
 					role: "log",
 					"aria-label": "Tin nhắn",
 					"aria-live": "off",
-					children: e.map((e) => /* @__PURE__ */ g(qe, {
+					children: e.map((e) => /* @__PURE__ */ g(Xe, {
 						message: e,
 						sending: t,
 						onViewProduct: i,
@@ -1748,7 +1851,7 @@ function Ye({ messages: e, sending: t, open: n, onChoose: r, onViewProduct: i, o
 		})]
 	});
 }
-function Xe({ error: e, sending: t, retryAvailable: n, onRetry: r }) {
+function $e({ error: e, sending: t, retryAvailable: n, onRetry: r }) {
 	return e ? /* @__PURE__ */ _("div", {
 		className: "chat-error",
 		role: "alert",
@@ -1763,7 +1866,7 @@ function Xe({ error: e, sending: t, retryAvailable: n, onRetry: r }) {
 		})] })]
 	}) : null;
 }
-function Ze({ value: t, sending: n, onChange: r, onSubmit: i, inputRef: a }) {
+function et({ value: t, sending: n, onChange: r, onSubmit: i, inputRef: a }) {
 	let o = u(), s = u(), c = u(), l = f(!1), p = Array.from(t).length, m = p > e;
 	return d(() => {
 		let e = a.current;
@@ -1825,7 +1928,7 @@ function Ze({ value: t, sending: n, onChange: r, onSubmit: i, inputRef: a }) {
 		]
 	});
 }
-function Qe({ adapter: e, actions: t, open: n, mobile: r, onOpenChange: i, onViewProduct: a, notice: o }) {
+function tt({ adapter: e, actions: t, open: n, mobile: r, onOpenChange: i, onViewProduct: a, notice: o }) {
 	let s = c(b), d = u(), m = u(), v = u(), x = y(e), S = f(null), C = f(null), w = f(null), T = f(null), [E, D] = p(0), O = f(/* @__PURE__ */ new Set()), k = [...x.messages].reverse().find((e) => e.role === "assistant" && e.phase !== "pending_backend" && e.phase !== "interrupted")?.components?.flatMap((e) => e.type === "quick_replies" ? e.data.options : []) ?? [];
 	l(() => {
 		let e = x.messages.filter((e) => e.role === "assistant" && e.phase !== "pending_backend" && e.phase !== "interrupted"), t = e.filter((e) => !O.current.has(e.id)).length;
@@ -1916,7 +2019,7 @@ function Qe({ adapter: e, actions: t, open: n, mobile: r, onOpenChange: i, onVie
 					className: "demo-strip",
 					children: o ?? "Bản mẫu Task 8.2 · dữ liệu giả lập"
 				}),
-				/* @__PURE__ */ g(Ye, {
+				/* @__PURE__ */ g(Qe, {
 					messages: x.messages,
 					sending: x.sending,
 					open: n,
@@ -1928,18 +2031,18 @@ function Qe({ adapter: e, actions: t, open: n, mobile: r, onOpenChange: i, onVie
 					actions: t,
 					onSend: x.sendText
 				}),
-				/* @__PURE__ */ g(Ve, {
+				/* @__PURE__ */ g(We, {
 					options: k,
 					disabled: x.sending,
 					onSend: x.sendText
 				}),
-				/* @__PURE__ */ g(Xe, {
+				/* @__PURE__ */ g($e, {
 					error: x.error,
 					sending: x.sending,
 					retryAvailable: x.retryAvailable,
 					onRetry: x.retry
 				}),
-				/* @__PURE__ */ g(Ze, {
+				/* @__PURE__ */ g(et, {
 					value: x.draft,
 					sending: x.sending,
 					onChange: x.setDraft,
@@ -1958,7 +2061,7 @@ function Qe({ adapter: e, actions: t, open: n, mobile: r, onOpenChange: i, onVie
 	] });
 }
 // src/ForHerChatbot.tsx
-function $e({ adapter: e, actions: t, onViewProduct: n, defaultOpen: r = !1, onOpenChange: i, notice: a, dataMode: o = "mock", launcherOffset: s, zIndex: c = 1e3 }) {
+function nt({ adapter: e, actions: t, onViewProduct: n, defaultOpen: r = !1, onOpenChange: i, notice: a, dataMode: o = "mock", launcherOffset: s, zIndex: c = 1e3 }) {
 	let [u, d] = p(r), [f, h] = p(!1), [_, v] = p(null);
 	l(() => {
 		let e = document.createElement("div");
@@ -1997,7 +2100,7 @@ function $e({ adapter: e, actions: t, onViewProduct: n, defaultOpen: r = !1, onO
 		style: x,
 		children: /* @__PURE__ */ g(b.Provider, {
 			value: o === "mock",
-			children: /* @__PURE__ */ g(Ne, { children: /* @__PURE__ */ g(Qe, {
+			children: /* @__PURE__ */ g(Fe, { children: /* @__PURE__ */ g(tt, {
 				adapter: e,
 				actions: t,
 				open: u,
@@ -2009,4 +2112,4 @@ function $e({ adapter: e, actions: t, onViewProduct: n, defaultOpen: r = !1, onO
 		})
 	}), _) : null;
 }
-export { $e as ForHerChatbot, n as MAX_HISTORY_TURNS, e as MAX_MESSAGE_CODE_POINTS, r as createTask8Adapter, t as normalizeTask8Response };
+export { nt as ForHerChatbot, n as MAX_HISTORY_TURNS, e as MAX_MESSAGE_CODE_POINTS, r as createTask8Adapter, t as normalizeTask8Response };

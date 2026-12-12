@@ -72,16 +72,18 @@ class Orchestrator:
             ent["product_code"] = ctx.product.code
 
         resp = None
-        if self.sales and message and not ctx.has_verified_data() and nlu.intent not in NO_LLM_INTENTS:
-            if self.quotation:
-                resp = self.quotation.respond(req.conversation_id, message, history)
-            if resp is None:
-                resp = self.sales.respond(message, history, nlu.intent, ent, nlu.invalid)
-            if resp is not None:
-                nlu.intent = resp.intent
-                ent = resp.entities
-                if self.llm.is_live and resp.intent == Intent.product_search and len(resp.ui_components) > 1:
-                    await self._rank_sales_results(resp, message)
+        if self.quotation and message and nlu.intent not in NO_LLM_INTENTS:
+            resp = self.quotation.respond(req.conversation_id, message, history)
+        if resp is None and self.sales and message and not ctx.has_verified_data() \
+                and nlu.intent not in NO_LLM_INTENTS:
+            resp = self.sales.respond(message, history, nlu.intent, ent, nlu.invalid)
+        if resp is None and self.quotation and nlu.intent == Intent.order:
+            resp = self.quotation.require_confirmation()
+        if resp is not None:
+            nlu.intent = resp.intent
+            ent = resp.entities
+            if self.llm.is_live and resp.intent == Intent.product_search and len(resp.ui_components) > 1:
+                await self._rank_sales_results(resp, message)
         if resp is None:
             plan = self._plan(nlu.intent, ent, nlu.invalid, ctx, message) if message else Plan(
                 final=self._resp(T.CLARIFY, Status.need_more_info, missing=["query"]))

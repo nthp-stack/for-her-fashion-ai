@@ -31,6 +31,7 @@ SIZE = re.compile(r"\b(?:size|sz|co)\s+([a-z0-9]+)\b")
 SWITCH = re.compile(r"\b(?:doi(?:\s+\w+){0,6}\s+sang|sang)\s+(.+)")
 QUANTITY_CHANGE = re.compile(r"\bdoi\s+tu\s+\d+\s+(?:len|thanh|xuong)\s+([+-]?\d+(?:[.,]\d+)?)")
 LABELS = {"product_code": "mã hoặc tên sản phẩm", "color": "màu", "size": "size", "quantity": "số lượng"}
+CHANGE_LABELS = {"product_code": "sản phẩm", "color": "màu", "size": "size", "quantity": "số lượng"}
 
 
 @dataclass
@@ -57,6 +58,9 @@ class QuotationOrder:
                 self.sessions.move_to_end(conversation_id)
             return self._respond(conversation_id, text, message, history, state)
 
+    def require_confirmation(self):
+        return self._confirmation_required(None)
+
     def _respond(self, conversation_id, text, message, history, state):
         start = START.search(text)
         confirmation = CONFIRM.fullmatch(text)
@@ -73,6 +77,8 @@ class QuotationOrder:
             return self._confirmation_required(state)
         follow_up = bool(updates or CHANGE.search(text))
         if not start and not follow_up:
+            if CONFIRM_INTENT.search(text) or AMBIGUOUS_CONFIRM.fullmatch(text):
+                return self._confirmation_required(state)
             return None
         if state is None or (state.draft and start):
             had_draft = state is not None
@@ -88,12 +94,16 @@ class QuotationOrder:
                                state.selection)
 
         # Invalidate before validating replacements, including incomplete or invalid ones.
+        had_quote = state.quote is not None
+        previous = dict(state.selection)
         state.quote = None
         if not updates and CHANGE.search(text):
             return self._reply("Chị cho em biết lựa chọn mới cần cập nhật ạ.", state.selection,
                                status=Status.need_more_info)
         self._update(state, updates)
-        return self._quote(state)
+        changed = ([key for key in CHANGE_LABELS
+                    if previous.get(key) != state.selection.get(key)] if had_quote else [])
+        return self._quote(state, changed)
 
     def _recover_selection(self, state, history):
         active = False
@@ -183,13 +193,14 @@ class QuotationOrder:
                                        color=normalize(exact.color) if exact.color else None)
         state.selection.update(updates)
 
-    def _quote(self, state):
+    def _quote(self, state, changed_fields=()):
         fields = state.selection
         code = fields.get("product_code")
         product, exact = self.catalog.resolve(code) if code else (None, None)
         if code and not product:
-            return self._reply("Em chưa tìm thấy sản phẩm trong dữ liệu mẫu. Chị kiểm tra lại mã hoặc tên mẫu.",
-                               fields, missing=["product_code"])
+            return self._annotate_update(
+                self._reply("Em chưa tìm thấy sản phẩm trong dữ liệu mẫu. Chị kiểm tra lại mã hoặc tên mẫu.",
+                            fields, missing=["product_code"]), changed_fields)
         color = fields.get("color") or (normalize(exact.color) if exact and exact.color else None)
         options = [exact] if exact else product.variants if product else []
         if product and color:
@@ -209,17 +220,27 @@ class QuotationOrder:
         if not quantity:
             missing.append("quantity")
         if missing:
-            return self._reply("Chị cho em biết " + ", ".join(LABELS[k] for k in missing) +
-                               " để lập báo giá. Số lượng phải là số nguyên dương.", fields, missing=missing)
+            return self._annotate_update(
+                self._reply("Chị cho em biết " + ", ".join(LABELS[k] for k in missing) +
+                            " để lập báo giá. Số lượng phải là số nguyên dương.", fields, missing=missing),
+                changed_fields)
         variants = [v for v in options if v.size == size]
         if len(variants) != 1:
-            return self._reply("Em chưa xác định được một biến thể khớp màu và size. "
-                               "Chị kiểm tra lại lựa chọn hoặc gửi mã biến thể.", fields, missing=["color", "size"])
+            return self._annotate_update(
+                self._reply("Em chưa xác định được một biến thể khớp màu và size. "
+                            "Chị kiểm tra lại lựa chọn hoặc gửi mã biến thể.", fields, missing=["color", "size"]),
+                changed_fields)
         variant = variants[0]
         price = variant.price
         if type(price) is not int or price < 0:
-            return self._reply("Biến thể này chưa có đơn giá hợp lệ trong dữ liệu mẫu.",
-                               fields, status=Status.need_more_info)
+            return self._annotate_update(
+                self._reply("Biến thể này chưa có đơn giá hợp lệ trong dữ liệu mẫu.",
+                            fields, status=Status.need_more_info), changed_fields)
+        if variant.stock is False:
+            return self._annotate_update(
+                self._reply("Biến thể này đang được ghi nhận hết hàng trong dữ liệu mẫu nên em chưa thể lập "
+                            "báo giá. Chị vui lòng chọn màu hoặc size khác ạ.",
+                            fields, status=Status.need_more_info, missing=["variant"]), changed_fields)
 
         quote_id = "BG-" + uuid4().hex[:16].upper()
         total = price * quantity
@@ -235,11 +256,21 @@ class QuotationOrder:
         option = ", ".join(value for value in (variant.color, variant.size) if value)
         price_text = f"{price:,}".replace(",", ".")
         total_text = f"{total:,}".replace(",", ".")
-        return self._reply(
-            f"Báo giá mẫu {quote_id}: {product.name} ({option}), {quantity} × {price_text} đ = {total_text} đ. "
-            f"Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá {quote_id}.",
-            fields, component=state.quote,
+        return self._annotate_update(
+            self._reply(
+                f"Báo giá mẫu {quote_id}: {product.name} ({option}), {quantity} × {price_text} đ = {total_text} đ. "
+                f"Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá {quote_id}.",
+                fields, component=state.quote,
+            ),
+            changed_fields,
         )
+
+    @staticmethod
+    def _annotate_update(response, changed_fields):
+        labels = [CHANGE_LABELS[key] for key in changed_fields]
+        if labels:
+            response.reply_text = f"Em đã cập nhật {', '.join(labels)} theo lựa chọn mới. " + response.reply_text
+        return response
 
     def _confirmation_required(self, state):
         quote = state.quote if state else None

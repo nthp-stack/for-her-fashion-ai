@@ -127,6 +127,30 @@ function f(t, c, l) {
 				}
 			}
 		};
+		case "quotation_card": {
+			let e = r(p.quote_id), t = p.quote_version, n = r(p.product_code), i = r(p.product_name), s = r(p.sku), c = r(p.size), l = p.quantity, u = a(p.unit_price), d = a(p.total_price), f = r(p.confirmation_message);
+			return !e || !/^BG-[A-F0-9]{16}$/i.test(e) || typeof t != "number" || !Number.isSafeInteger(t) || t < 1 || !n || !i || !s || !c || typeof l != "number" || !Number.isSafeInteger(l) || l < 1 || u === null || d === null || !Number.isSafeInteger(u * l) || u * l !== d || p.quote_status !== "PENDING_CONFIRMATION" || p.currency !== "VND" || typeof p.is_sample_data != "boolean" || p.requires_confirmation !== !0 || f !== `Xác nhận báo giá ${e}` ? null : {
+				type: "quotation_card",
+				data: {
+					quote_id: e,
+					quote_version: t,
+					quote_status: "PENDING_CONFIRMATION",
+					product_code: n,
+					product_name: i,
+					sku: s,
+					color: r(p.color),
+					size: c,
+					quantity: l,
+					unit_price: u,
+					total_price: d,
+					currency: "VND",
+					in_stock: o(p.in_stock),
+					is_sample_data: p.is_sample_data,
+					requires_confirmation: !0,
+					confirmation_message: f
+				}
+			};
+		}
 		case "order_confirmation": {
 			let e = r(p.product_code), t = p.quantity === void 0 ? 1 : a(p.quantity), n = p.status === void 0 ? "DRAFT" : p.status;
 			if (!e || t === null || t < 1 || ![

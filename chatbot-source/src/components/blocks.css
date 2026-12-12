@@ -54,6 +54,7 @@
 .fh-chatbot :where(a,input):focus-visible { outline:3px solid #951d1d; outline-offset:3px; }
 .fh-chatbot .block-policy blockquote { margin:10px 0 0; color:#59464f; font-size:14px; line-height:1.65; white-space:pre-wrap; }
 .fh-chatbot .order-name { margin-top:10px; font-size:16px; line-height:1.5; font-weight:600; }
+.fh-chatbot .quotation-confirm-button { width:100%; }
 .fh-chatbot .order-details { display:flex; flex-direction:column; gap:8px; margin:14px 0 0; padding:0; font-size:14px; }
 .fh-chatbot .order-details>div { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; min-width:0; }
 .fh-chatbot .order-details dt { flex:1; min-width:0; color:#67555d; }

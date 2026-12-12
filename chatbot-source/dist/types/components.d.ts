@@ -51,6 +51,24 @@ export interface DraftOrderData {
     /** Informational only; never used as an arbitrary fetch destination. */
     confirm_action: string | null;
 }
+export interface QuotationData {
+    quote_id: string;
+    quote_version: number;
+    quote_status: 'PENDING_CONFIRMATION';
+    product_code: string;
+    product_name: string;
+    sku: string;
+    color: string | null;
+    size: string;
+    quantity: number;
+    unit_price: number;
+    total_price: number;
+    currency: 'VND';
+    in_stock: boolean | null;
+    is_sample_data: boolean;
+    requires_confirmation: boolean;
+    confirmation_message: string;
+}
 export type ChatBlock = {
     type: 'product_card';
     data: ProductSuggestion;
@@ -60,6 +78,9 @@ export type ChatBlock = {
 } | {
     type: 'measurement_form';
     data: MeasurementFormData;
+} | {
+    type: 'quotation_card';
+    data: QuotationData;
 } | {
     type: 'order_confirmation';
     data: DraftOrderData;

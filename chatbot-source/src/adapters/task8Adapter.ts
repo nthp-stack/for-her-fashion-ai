@@ -1,6 +1,6 @@
 import type { ChatAdapter, ChatRequest, ChatResponse, ChatStatus, ProductSuggestion, UiError, UiErrorCode } from '../types/chat'
 import { MAX_HISTORY_TURNS, MAX_MESSAGE_CODE_POINTS } from '../types/chat'
-import type { ChatBlock, MeasurementValues, SizeChart } from '../types/components'
+import type { ChatBlock, MeasurementValues, QuotationData, SizeChart } from '../types/components'
 import type { Task8Request, Task8Transport } from '../types/task8'
 
 type JsonObject = Record<string, unknown>
@@ -118,6 +118,48 @@ function parseBlock(value: unknown, entities: unknown, missingFields: unknown): 
         invalid_fields: strings(data.invalid_fields),
         prefill: { ...parseMeasurements(entities), ...parseMeasurements(data.prefill) },
       } }
+    case 'quotation_card': {
+      const quoteId = text(data.quote_id)
+      const version = data.quote_version
+      const code = text(data.product_code)
+      const name = text(data.product_name)
+      const sku = text(data.sku)
+      const size = text(data.size)
+      const quantity = data.quantity
+      const unitPrice = amount(data.unit_price)
+      const totalPrice = amount(data.total_price)
+      const confirmation = text(data.confirmation_message)
+      if (!quoteId || !/^BG-[A-F0-9]{16}$/i.test(quoteId)
+          || typeof version !== 'number' || !Number.isSafeInteger(version) || version < 1
+          || !code || !name || !sku || !size
+          || typeof quantity !== 'number' || !Number.isSafeInteger(quantity) || quantity < 1
+          || unitPrice === null || totalPrice === null
+          || !Number.isSafeInteger(unitPrice * quantity)
+          || unitPrice * quantity !== totalPrice
+          || data.quote_status !== 'PENDING_CONFIRMATION'
+          || data.currency !== 'VND' || typeof data.is_sample_data !== 'boolean'
+          || data.requires_confirmation !== true
+          || confirmation !== `Xác nhận báo giá ${quoteId}`) return null
+      const parsed: QuotationData = {
+        quote_id: quoteId,
+        quote_version: version,
+        quote_status: 'PENDING_CONFIRMATION',
+        product_code: code,
+        product_name: name,
+        sku,
+        color: text(data.color),
+        size,
+        quantity,
+        unit_price: unitPrice,
+        total_price: totalPrice,
+        currency: 'VND',
+        in_stock: stock(data.in_stock),
+        is_sample_data: data.is_sample_data,
+        requires_confirmation: true,
+        confirmation_message: confirmation,
+      }
+      return { type: 'quotation_card', data: parsed }
+    }
     case 'order_confirmation': {
       const code = text(data.product_code)
       const quantity = data.quantity === undefined ? 1 : amount(data.quantity)
