@@ -72,11 +72,18 @@ class Orchestrator:
             ent["product_code"] = ctx.product.code
 
         resp = None
-        if self.sales and message and not ctx.has_verified_data() and nlu.intent not in NO_LLM_INTENTS:
+        if self.sales and message and nlu.intent not in NO_LLM_INTENTS:
+            # Verified context must not bypass a pending fixture quote or its edits.
             if self.quotation:
                 resp = self.quotation.respond(req.conversation_id, message, history)
-            if resp is None:
+            if resp is None and not ctx.has_verified_data():
                 resp = self.sales.respond(message, history, nlu.intent, ent, nlu.invalid)
+            if resp is None and self.quotation and nlu.intent == Intent.order:
+                # Never fall through to the legacy propose_draft_order tool in fixture mode.
+                resp = OrchestrateResponse(
+                    reply_text="Chị gửi yêu cầu báo giá và xác nhận báo giá mới nhất để tạo đơn nháp ạ.",
+                    intent=Intent.order, status=Status.need_more_info, entities=ent,
+                )
             if resp is not None:
                 nlu.intent = resp.intent
                 ent = resp.entities

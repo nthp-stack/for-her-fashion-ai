@@ -10,8 +10,8 @@ from tests.conftest import body, mock_settings
 @pytest.fixture
 def ask():
     with TestClient(create_app(mock_settings(sales_fixture_enabled=True))) as client:
-        def post(message, conversation="task11", history=None):
-            request = body(message, history=history or [])
+        def post(message, conversation="task11", history=None, context=None):
+            request = body(message, history=history or [], context=context or {})
             request["conversation_id"] = conversation
             response = client.post("/v1/ai/orchestrate", json=request)
             assert response.status_code == 200
@@ -29,15 +29,15 @@ def card(response):
 def test_collects_fields_then_quotes_real_fixture_variant(ask):
     assert ask("Báo giá giúp mình")["missing_fields"] == ["product_code", "quantity"]
     assert ask("AO0839")["missing_fields"] == ["color", "size", "quantity"]
-    quote = card(ask("Màu đen, size M, số lượng 3"))
-    assert quote["sku"] == "AO0839C131M"
+    quote = card(ask("Màu trắng, size M, số lượng 3"))
+    assert quote["sku"] == "AO0839C063M"
     assert quote["status"] == "PENDING_CONFIRMATION"
     assert (quote["quantity"], quote["unit_price"], quote["total_price"]) == (3, 350000, 1050000)
     assert "order_id" not in quote
 
 
 def test_only_latest_quote_confirms_and_retries_reuse_draft(ask):
-    old = card(ask("Báo giá mẫu AO0839 màu đen size M 2 cái"))
+    old = card(ask("Báo giá mẫu AO0839 màu trắng size M 2 cái"))
     latest = card(ask("Đổi sang màu trắng size L, số lượng 4"))
     assert latest["quote_id"] != old["quote_id"]
     assert (latest["color"], latest["size"], latest["total_price"]) == ("trắng", "L", 1400000)
@@ -51,19 +51,19 @@ def test_only_latest_quote_confirms_and_retries_reuse_draft(ask):
     assert draft["status"] == "DRAFT"
     assert draft["total"] == 1400000
     assert card(ask(latest["confirmation_message"]))["order_id"] == draft["order_id"]
-    history = [{"role": "user", "content": "Báo giá AO0839 màu đen size M 2 cái"}]
+    history = [{"role": "user", "content": "Báo giá AO0839 màu trắng size M 2 cái"}]
     assert ask("Báo giá mới", history=history)["missing_fields"] == ["product_code", "quantity"]
 
 
 @pytest.mark.parametrize("change", ["Số lượng 0", "Số lượng -2", "Số lượng 2.5", "Đổi sang màu tím"])
 def test_invalid_edit_also_invalidates_previous_quote(ask, change):
-    quote = card(ask("Báo giá AO0839 màu đen size M 2 cái"))
+    quote = card(ask("Báo giá AO0839 màu trắng size M 2 cái"))
     assert ask(change)["status"] == "need_more_info"
     assert not ask(quote["confirmation_message"])["ui_components"]
 
 
 def test_cancellation_closes_quote(ask):
-    quote = card(ask("Báo giá AO0839 màu đen size M 2 cái"))
+    quote = card(ask("Báo giá AO0839 màu trắng size M 2 cái"))
     assert not ask("Mình không đặt nữa, hủy giúp mình")["ui_components"]
     assert not ask(quote["confirmation_message"])["ui_components"]
 
@@ -77,9 +77,9 @@ def test_variant_code_and_missing_price(ask, monkeypatch):
         product, variant = resolve(self, code)
         return product, replace(variant, price=None) if variant else None
 
-    assert card(ask("Đặt hàng AO0839C131M 2 cái"))["total_price"] == 700000
+    assert card(ask("Đặt hàng AO0839C063M 2 cái"))["total_price"] == 700000
     monkeypatch.setattr(Catalog, "resolve", missing_price)
-    response = ask("Báo giá AO0839C131M 2 cái", conversation="missing-price")
+    response = ask("Báo giá AO0839C063M 2 cái", conversation="missing-price")
     assert "đơn giá" in response["reply_text"]
     assert not response["ui_components"]
 
@@ -92,7 +92,7 @@ def test_unknown_product_and_multiple_products_request_clarification(ask):
 
 
 def test_old_history_can_recover_selection_but_cannot_authorize_draft(ask):
-    history = [{"role": "user", "content": "Báo giá AO0839 màu đen size M 2 cái"}]
+    history = [{"role": "user", "content": "Báo giá AO0839 màu trắng size M 2 cái"}]
     assert not ask("Xác nhận báo giá BG-0123456789ABCDEF", history=history)["ui_components"]
     assert card(ask("Số lượng 3", history=history))["total_price"] == 1050000
 
@@ -128,3 +128,69 @@ def test_changing_products_requests_new_color_and_size(ask):
     assert not ask(old["confirmation_message"])["ui_components"]
     updated = card(ask("Đen L"))
     assert (updated["product_code"], updated["total_price"]) == ("QUA0109", 870000)
+
+
+VERIFIED = {"product": {"code": "AO0839", "name": "Áo AO0839", "price": 350000}}
+
+
+def test_verified_order_requires_quote_before_draft(ask):
+    quote = card(ask("Đặt hàng AO0839 màu trắng size M 2 cái", context=VERIFIED))
+    assert quote["quote_status"] == "PENDING_CONFIRMATION"
+    assert "order_id" not in quote
+    assert card(ask(quote["confirmation_message"], context=VERIFIED))["status"] == "DRAFT"
+
+
+def test_verified_order_without_quote_cannot_use_legacy_tool(ask):
+    response = ask("Chốt đơn này giúp mình", context=VERIFIED)
+    assert response["intent"] == "order"
+    assert response["status"] == "need_more_info"
+    assert not response["tool_calls"] and not response["ui_components"]
+
+
+def test_verified_edit_supersedes_quote_even_when_context_changes(ask):
+    old = card(ask("Báo giá AO0839 màu trắng size M 2 cái"))
+    latest = card(ask("Đổi số lượng thành 3 cái", context=VERIFIED))
+    assert latest["quote_version"] == old["quote_version"] + 1
+    stale = ask(old["confirmation_message"])
+    assert stale["status"] == "need_more_info"
+    assert card(stale)["quote_id"] == latest["quote_id"]
+    draft = card(ask(latest["confirmation_message"], context=VERIFIED))
+    assert (draft["status"], draft["quantity"], draft["total"]) == ("DRAFT", 3, 1050000)
+
+
+def test_out_of_stock_sku_cannot_be_quoted(ask):
+    response = ask("Đặt hàng AO0839C131M 2 cái", context=VERIFIED)
+    assert response["status"] == "need_more_info"
+    assert response["entities"]["quote_status"] == "OUT_OF_STOCK"
+    assert "hết hàng" in response["reply_text"]
+    assert not response["tool_calls"] and not response["ui_components"]
+
+
+def test_out_of_stock_edit_invalidates_quote_and_allows_reselection(ask):
+    old = card(ask("Báo giá AO0839 màu trắng size M 2 cái"))
+    response = ask("Đổi sang màu đen size M", context=VERIFIED)
+    assert response["missing_fields"] == ["variant"]
+    assert not response["ui_components"] and not response["tool_calls"]
+    stale = ask(old["confirmation_message"], context=VERIFIED)
+    assert stale["status"] == "need_more_info"
+    assert not stale["ui_components"] and not stale["tool_calls"]
+    new = card(ask("Màu trắng"))
+    assert new["quote_id"] != old["quote_id"]
+    assert (new["size"], new["quantity"]) == ("M", 2)
+
+
+def test_stock_rechecked_before_creating_draft(ask, monkeypatch):
+    from app.modules.sales_assistant.catalog import Catalog
+
+    quote = card(ask("Báo giá AO0839 màu trắng size M 2 cái"))
+    resolve = Catalog.resolve
+
+    def sold_out(self, code):
+        product, variant = resolve(self, code)
+        return product, replace(variant, stock=False) if variant else None
+
+    monkeypatch.setattr(Catalog, "resolve", sold_out)
+    response = ask(quote["confirmation_message"])
+    assert response["entities"]["quote_status"] == "OUT_OF_STOCK"
+    assert not response["ui_components"] and not response["tool_calls"]
+    assert not ask(quote["confirmation_message"])["ui_components"]

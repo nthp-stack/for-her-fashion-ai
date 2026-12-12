@@ -216,6 +216,8 @@ class QuotationOrder:
             return self._reply("Em chưa xác định được một biến thể khớp màu và size. "
                                "Chị kiểm tra lại lựa chọn hoặc gửi mã biến thể.", fields, missing=["color", "size"])
         variant = variants[0]
+        if variant.stock is False:
+            return self._out_of_stock(state)
         price = variant.price
         if type(price) is not int or price < 0:
             return self._reply("Biến thể này chưa có đơn giá hợp lệ trong dữ liệu mẫu.",
@@ -241,6 +243,11 @@ class QuotationOrder:
             fields, component=state.quote,
         )
 
+    def _out_of_stock(self, state):
+        state.quote = None
+        return self._reply("Biến thể này đã hết hàng theo dữ liệu mẫu. Chị chọn màu hoặc size khác giúp em ạ.",
+                           {**state.selection, "quote_status": "OUT_OF_STOCK"}, missing=["variant"])
+
     def _confirmation_required(self, state):
         quote = state.quote if state else None
         selection = state.selection if state else {}
@@ -257,6 +264,13 @@ class QuotationOrder:
             return self._confirmation_required(state)
         if state.draft is None:
             quote = state.quote
+            _, variant = self.catalog.resolve(quote["sku"])
+            if variant is None:
+                state.quote = None
+                return self._reply("Em chưa xác minh được biến thể. Chị yêu cầu báo giá mới giúp em ạ.",
+                                   state.selection, missing=["variant"])
+            if variant.stock is False:
+                return self._out_of_stock(state)
             state.draft = {
                 **{key: quote[key] for key in (
                     "quote_id", "quote_version", "product_code", "product_name", "sku", "color",
