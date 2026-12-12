@@ -1,14 +1,14 @@
 # Đối chiếu nguồn GitHub phục vụ UI/UX Task 11
 
-> Đây là bản ghi khảo sát ngày 11/12/2026 tại các commit cố định bên dưới. Bản lưu trên nhánh được chuẩn bị ngày 12/12/2026 theo yêu cầu của người dùng; không coi danh mục này là trạng thái mới nhất của mọi nhánh hoặc bằng chứng đã chạy pipeline.
+> **Tài liệu lịch sử ngày 11/12/2026.** Báo cáo này giữ nguyên căn cứ khảo sát và fixture cũ, không phải mapping hiển thị hiện hành. Theo hồ sơ xác nhận kỹ thuật AI Service ngày 12/12/2026, xem [05_ui_design.md](05_ui_design.md), [bản ghi xác nhận](DUC_CONFIRMATION_2026-12-12.md) và ba response trong `sources/swagger/`. Không dùng khoản phí mẫu hoặc tổng fixture cũ để hiển thị cho luồng AO0839 hiện tại. Các tên hình mô tả ở báo cáo lịch sử thuộc [bộ hình trước tại commit 78d598b](https://github.com/nthp-stack/for-her-fashion-ai/tree/78d598bbb30f692076d8e966c88b2e9b279e3903/docs/task11), không đại diện nội dung PNG/SVG cập nhật ngày 12/12/2026.
 
 - Người phụ trách thiết kế: Nguyễn Đặng Xuân Phát – UI/UX.
 - Ngày đối chiếu: 11/12/2026, múi giờ Việt Nam UTC+7. Không bổ sung giờ bàn giao.
 - Kho tham chiếu: [nthp-stack/for-her-fashion-ai](https://github.com/nthp-stack/for-her-fashion-ai).
 - Mục đích: lấy đúng dữ liệu và quy tắc đã có để hoàn thiện hình ảnh báo giá, chờ xác nhận, kiểm tra thông tin, đơn nháp và cập nhật lựa chọn; không triển khai Frontend hay Backend.
 - Phương pháp: đọc danh sách nhánh/commit và cây tệp từ bản tham chiếu bare tách riêng; đọc nội dung bằng `git show`/`git ls-tree`, không chạy mã trong kho. Bảng nhánh dưới đây là ảnh chụp nguồn tại lần đọc này, không phải theo dõi nền liên tục.
-- Chế độ đã được người dùng lựa chọn: **“Chỉ kiểm tra khi tôi yêu cầu”**. Không tạo automation, lịch tự chạy hoặc tự kiểm tra khi chưa có yêu cầu mới.
-- Giới hạn: chưa chạy pipeline; chưa gọi API báo giá/tạo đơn; chưa có phản hồi thống nhất thực tế từ Anh Đức. Nội dung tìm thấy trên GitHub không tự động được xem là contract đã chốt.
+- Phương thức khảo sát: kiểm tra theo từng yêu cầu cụ thể, không giám sát nền hoặc lập lịch tự động.
+- Giới hạn tại ngày khảo sát 11/12/2026: chưa chạy pipeline, chưa gọi API báo giá/tạo đơn, chưa có hồ sơ xác nhận kỹ thuật AI Service trong bộ đầu vào. Nội dung GitHub tại các commit đã đọc không tự động được xem là contract đã được xác nhận. Hồ sơ xác nhận ngày 12/12/2026 được mô tả riêng tại các tài liệu hiện hành đã liên kết ở đầu báo cáo.
 
 ## 1. Các nhánh đã lập danh mục
 
@@ -18,7 +18,7 @@ Nguồn: các cây tệp ở commit cố định trong bảng. Cột phạm vi c
 |---|---|---:|---|
 | backup-danqduc | [c6a1dcefdf1b7606a393864a39e408c570b61b4b](https://github.com/nthp-stack/for-her-fashion-ai/tree/c6a1dcefdf1b7606a393864a39e408c570b61b4b) | 34 | Schema Task 8 tại `app/schemas.py`; không tìm thấy `docs/task11/` trong cây đã liệt kê. |
 | danqduc | [c6a1dcefdf1b7606a393864a39e408c570b61b4b](https://github.com/nthp-stack/for-her-fashion-ai/tree/c6a1dcefdf1b7606a393864a39e408c570b61b4b) | 34 | Cùng commit với backup-danqduc tại lần đọc; không coi đây là phiên bản Task 11 mới hơn. |
-| giao-dien-mau-ai | [7b3c73ba73868218b4676e67f903bbe78c7cd3b1](https://github.com/nthp-stack/for-her-fashion-ai/tree/7b3c73ba73868218b4676e67f903bbe78c7cd3b1) | 179 | `chatbot-source/`, thiết kế Task 9 và demo Task 10; đây là nguồn kế thừa giao diện. Chưa có bộ Task 11 local trong commit này. |
+| giao-dien-mau-ai | [7b3c73ba73868218b4676e67f903bbe78c7cd3b1](https://github.com/nthp-stack/for-her-fashion-ai/tree/7b3c73ba73868218b4676e67f903bbe78c7cd3b1) | 179 | `chatbot-source/`, thiết kế Task 9 và demo Task 10; đây là nguồn kế thừa giao diện. Chưa có bộ thiết kế Task 11 trong commit này. |
 | hoangthuc | [3ff8ddbe89321caa75b8b955ae5ffa4830c95651](https://github.com/nthp-stack/for-her-fashion-ai/tree/3ff8ddbe89321caa75b8b955ae5ffa4830c95651) | 31 | `data/forher_dataset_v2.10.json`; không tìm thấy dataset v2.11.1 trong cây đã liệt kê. |
 | main | [2426839cd9fffcbed5184e9ddeb52f36c9366b47](https://github.com/nthp-stack/for-her-fashion-ai/tree/2426839cd9fffcbed5184e9ddeb52f36c9366b47) | 180 | Có `docs/task11/02_conversation_flow.md`; dữ liệu đang có trong cây là `data/forher_dataset_v2.10.json`. |
 | task10-tran-huu-loi | [fca63f3c1b4f10b4bb3e75c81c6ac8e178c7597d](https://github.com/nthp-stack/for-her-fashion-ai/tree/fca63f3c1b4f10b4bb3e75c81c6ac8e178c7597d) | 179 | Module tư vấn kích cỡ, catalog và dữ liệu v2.10 để tham chiếu kế thừa. |
@@ -26,7 +26,7 @@ Nguồn: các cây tệp ở commit cố định trong bảng. Cột phạm vi c
 | task9-sales-assistant | [5daefd89176d93e72ab3c2df14ff27e5177e510a](https://github.com/nthp-stack/for-her-fashion-ai/tree/5daefd89176d93e72ab3c2df14ff27e5177e510a) | 172 | Catalog v2.10, kịch bản/luồng hội thoại và thiết kế chatbot Task 9. |
 | tien | [ab5e0666322bc3cf13208111cf85bbe1cf94d2b0](https://github.com/nthp-stack/for-her-fashion-ai/tree/ab5e0666322bc3cf13208111cf85bbe1cf94d2b0) | 35 | Có `ai_sales_assistant_flow.md` và schema Task 8; không tìm thấy dataset Task 11 trong cây đã liệt kê. |
 
-Không merge các nhánh này với nhau. Không lấy thứ tự tên nhánh hoặc số commit làm bằng chứng nội dung đã được nhóm duyệt. Tại thời điểm đối chiếu ngày 11/12/2026, bản thiết kế được giữ ở local. Việc chuyển riêng `docs/task11/` vào nhánh giao-dien-mau-ai và push chỉ thực hiện khi người dùng yêu cầu; bản lưu ngày 12/12/2026 được chuẩn bị theo yêu cầu đó.
+Không merge các nhánh này với nhau. Không lấy thứ tự tên nhánh hoặc số commit làm bằng chứng nội dung đã được nhóm duyệt. Phạm vi phát hành thiết kế giới hạn tại `docs/task11/` trên nhánh `giao-dien-mau-ai`, không hợp nhất nhánh giao diện vào AI Service.
 
 ## 2. Nguồn dữ liệu mới dùng được và điều kiện sử dụng
 
@@ -38,7 +38,7 @@ Dataset có 15 sản phẩm, 169 biến thể sau ràng buộc duy nhất, 1 Che
 
 ## 3. Báo giá mẫu có thể đưa vào mockup
 
-Tất cả giá trị sau đã tồn tại trong `/data/checkoutQuotes/0` và `/data/checkoutQuotes/0/itemsSnapshot/0`. Chỉ định dạng dấu phân cách và đơn vị để dễ đọc; **không tự tính ra số tiền mới**. Đơn vị VND được định hướng trong các tiêu chí kịch bản và dữ liệu sản phẩm của bộ mẫu; riêng bản ghi CheckoutQuote chưa có trường `currency`, cần Anh Đức xác nhận payload hiển thị. [Nguồn snapshot báo giá](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/data/ForHer_AI_Quotation_Order_Assistant_v2.11.1.json), pointer `/data/checkoutQuotes/0`; [kịch bản tiền VND](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/data/ForHer_AI_Quotation_Order_Assistant_v2.11.1.json), pointer `/testScenarios/0/pass_criteria/2`.
+Tất cả giá trị sau đã tồn tại trong `/data/checkoutQuotes/0` và `/data/checkoutQuotes/0/itemsSnapshot/0`. Chỉ định dạng dấu phân cách và đơn vị để dễ đọc; **không tự tính ra số tiền mới**. Đơn vị VND được định hướng trong các tiêu chí kịch bản và dữ liệu sản phẩm của bộ mẫu; riêng bản ghi CheckoutQuote chưa có trường `currency`, payload hiển thị chưa được xác nhận tại thời điểm khảo sát 11/12/2026. [Nguồn snapshot báo giá](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/data/ForHer_AI_Quotation_Order_Assistant_v2.11.1.json), pointer `/data/checkoutQuotes/0`; [kịch bản tiền VND](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/data/ForHer_AI_Quotation_Order_Assistant_v2.11.1.json), pointer `/testScenarios/0/pass_criteria/2`.
 
 | Thành phần trên hình | Giá trị nguyên trong nguồn | Hiển thị đề xuất | JSON Pointer |
 |---|---|---|---|
@@ -106,14 +106,14 @@ Luồng nghiệp vụ còn ghi `COLLECTING_INFO`, `QUOTING`, `PENDING_CONFIRMATI
 
 Dataset chỉ có **một dòng trong một báo giá và một đơn nháp**. Bố cục nhiều sản phẩm có thể dùng khung chờ có nhãn, nhưng chưa có báo giá nhiều dòng để điền giá trị đã truy vết. Các trường hợp thiếu giá/không tìm thấy/lỗi mạng/tạo nháp lỗi có thể mô tả theo nghiệp vụ; chưa có log runtime chứng minh đã xảy ra hoặc đã xử lý đúng. [Nguồn số bản ghi](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/data/ForHer_AI_Quotation_Order_Assistant_v2.11.1.json), pointer `/data/checkoutQuotes`, `/data/orderItems`; [quy tắc thiếu dữ liệu/lỗi](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/docs/task11/02_conversation_flow.md), §3.4 và §4.
 
-## 6. Phân biệt fixture, thiết kế contract và code hiện có
+## 6. Phân biệt fixture, thiết kế contract và source tại ngày khảo sát
 
 | Loại nguồn | Điều đã đọc được | Không được suy diễn |
 |---|---|---|
 | JSON fixture | Có CheckoutContext → CheckoutQuote → Order → OrderItem với số tiền rõ, tất cả thuộc mẫu tổng hợp | Không phải một response API đang chạy; không phải giá/phí/tồn kho live |
 | Tài liệu luồng | Quy tắc thu thập lựa chọn, báo giá, chờ xác nhận, sửa/hủy, không dùng báo giá cũ | Không phải bằng chứng logic đã triển khai |
-| Tài liệu thiết kế hệ thống | Có ví dụ đề xuất `quotation_card`, `quote_version`, `requires_confirmation`, `is_sample_data` | Không coi các trường ví dụ là contract đã được Đức/Lợi xác nhận |
-| Schema Python tại commit đã đọc | `UIComponent.type` hiện liệt kê 7 loại cũ, có `order_confirmation` nhưng chưa có `quotation_card`; `DraftOrder` có order_id/status/product_code/color/size/quantity/subtotal/shipping_fee/total/hold_minutes | Không gọi `quotation_card` là type schema thực thi đã hỗ trợ; không ép CheckoutQuote camelCase và DraftOrder snake_case thành một cấu trúc |
+| Tài liệu thiết kế hệ thống | Có ví dụ đề xuất `quotation_card`, `quote_version`, `requires_confirmation`, `is_sample_data` | Không coi các trường ví dụ là contract đã được nhóm AI Service xác nhận |
+| Schema Python tại commit đã đọc | `UIComponent.type` tại commit khảo sát liệt kê 7 loại cũ, có `order_confirmation` nhưng chưa có `quotation_card`; `DraftOrder` có order_id/status/product_code/color/size/quantity/subtotal/shipping_fee/total/hold_minutes | Không gọi `quotation_card` là type schema thực thi đã hỗ trợ; không ép CheckoutQuote camelCase và DraftOrder snake_case thành một cấu trúc |
 | Cây tệp `app/modules/quotation_order/` | Không có tệp ở đường dẫn module được đề xuất trong cây commit đã đọc | Không kết luận toàn bộ nhánh lỗi; chỉ ghi điểm tích hợp chưa được kiểm chứng và cần chủ phần việc xác nhận |
 
 Nguồn: [schema code](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/app/schemas.py), các lớp `UIComponent`, `DraftOrder`; [thiết kế hệ thống](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/docs/task11/06_system_design_and_acceptance_criteria.md), §2–§4; [cây module ở commit](https://github.com/nthp-stack/for-her-fashion-ai/tree/16d2f7198b8c9184a8a0620a4686bfff5398508d/app/modules).
@@ -125,9 +125,9 @@ Nguồn: [schema code](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d
 3. Ví dụ SP001/200.000 VNĐ trong luồng hội thoại được tác giả ghi rõ chỉ minh họa, không phải giá bán thực tế. Không trộn vào catalog AO0474. [Nguồn luồng §3.5](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/docs/task11/02_conversation_flow.md).
 4. Tài liệu hệ thống §1.1 ghi phí vận chuyển/khuyến mãi/tồn kho thực tế và đồng bộ đơn thật ngoài phạm vi thử nghiệm. Fixture có phí 30.000 VND không thay đổi giới hạn này: đó vẫn là phí mẫu, không phải tích hợp vận chuyển. [Nguồn giới hạn](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/docs/task11/06_system_design_and_acceptance_criteria.md), §1.1–§1.2; [fixture warning](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/data/ForHer_AI_Quotation_Order_Assistant_v2.11.1.json), pointer `/dataQuality/task11Fixture`.
 
-## 7. Nội dung cần Anh Đức xác nhận
+## 7. Các điểm cần xác nhận tại thời điểm khảo sát 11/12/2026
 
-Các điểm sau là câu hỏi chờ phản hồi, không ghi “đã thống nhất”:
+Bảng dưới ghi nhận phụ thuộc lịch sử trước khi tiếp nhận hồ sơ xác nhận ngày 12/12/2026. Trạng thái hiện hành được cập nhật tại [PHOI_HOP_DU_LIEU_ANH_DUC.md](PHOI_HOP_DU_LIEU_ANH_DUC.md); không diễn giải toàn bộ các điểm dưới đây là vấn đề còn mở:
 
 | Thành phần UI | Trường hiện có để tham chiếu | Cần xác nhận |
 |---|---|---|
@@ -140,10 +140,6 @@ Các điểm sau là câu hỏi chờ phản hồi, không ghi “đã thống n
 
 Căn cứ trường dữ liệu: [JSON fixture](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/data/ForHer_AI_Quotation_Order_Assistant_v2.11.1.json), pointer `/data/checkoutQuotes/0`, `/data/orders/0`, `/data/orderItems/0`; [schema code](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/app/schemas.py); [đề xuất payload §3.3](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/docs/task11/06_system_design_and_acceptance_criteria.md).
 
-Nội dung để Phát tự gửi:
-
-> Đức ơi, tui đã đối chiếu các nhánh và thấy dataset v2.11.1 ở nhánh task11-quotation-order, commit 16d2f719. Tui dùng đúng snapshot AO0474 trắng FREESIZE, số lượng 2, đơn giá 345.000, tạm tính 690.000, phí mẫu 30.000 và tổng mẫu 720.000 để làm hình, có ghi rõ dữ liệu giả lập. Ông xác nhận giúp tui payload UI cuối dùng trường nào cho danh sách hàng, tổng đã gồm phí, mã/phiên bản báo giá, chờ xác nhận và đơn nháp nha. Tài liệu đang có quotation_card/quote_version nhưng schema cũ chưa có quotation_card, nên tui chưa ghi contract đã chốt. Nếu có, ông gửi tui thêm response sau khi đổi màu hoặc số lượng, cùng mẫu lỗi/thử lại, để tui cập nhật hình mà không tự tính số mới. Thông tin khách hàng tui sẽ ẩn trong bản review.
-
 ## 8. Kết quả đối chiếu và cách cập nhật tiếp
 
 | Nội dung | Kết quả của lần đọc này | Loại minh chứng |
@@ -154,9 +150,9 @@ Nội dung để Phát tự gửi:
 | Số tiền sau khi đổi lựa chọn | Chưa đủ dữ liệu: chưa có quote snapshot cập nhật | TS23 chỉ là kịch bản, không phải response mới |
 | Contract/runtime Task 11 | Chưa đủ căn cứ xác nhận; có khoảng cách giữa thiết kế và schema đọc được | Mục 6; chưa chạy pipeline |
 | Giá/phí/tồn kho hiện tại của shop | Chưa kiểm chứng; fixture tự ghi là dữ liệu tổng hợp | Cảnh báo dataQuality |
-| Phản hồi của Anh Đức | Chưa có trong phạm vi lần đọc | Nội dung đề nghị review đã soạn, chưa tự gửi |
+| Hồ sơ xác nhận kỹ thuật AI Service | Chưa có trong bộ đầu vào ngày 11/12/2026 | Trạng thái lịch sử; hồ sơ ngày 12/12/2026 được tổng hợp riêng |
 
-### 8.1. Các bản thiết kế bổ sung theo fixture
+### 8.1. Các bản thiết kế bổ sung theo fixture tại thời điểm 11/12/2026
 
 Bộ 17 mockup ban đầu được bảo toàn. Có thêm 6 bản nguồn SVG để thể hiện snapshot có số liệu, tách riêng khỏi các hình dùng nhãn chờ dữ liệu:
 
@@ -166,15 +162,15 @@ Bộ 17 mockup ban đầu được bảo toàn. Có thêm 6 bản nguồn SVG đ
 | Kiểm tra thông tin fixture | `ui_mockup/10-check-information-fixture-desktop.svg`, `ui_mockup/10-check-information-fixture-mobile.svg` | Xem lại lựa chọn và tổng mẫu, thông tin khách hàng đã ẩn; không thực hiện giao dịch |
 | Đơn nháp fixture | `ui_mockup/11-draft-order-fixture-desktop.svg`, `ui_mockup/11-draft-order-fixture-mobile.svg` | Mã POC mẫu, trạng thái DRAFT, các dòng đơn đúng nguồn; không phải bằng chứng tạo đơn mới |
 
-Trạng thái xuất PNG và kết quả quan sát hình được ghi trong `05_ui_design.md` khi thực sự hoàn tất. Mục này chỉ ghi nhận bản nguồn bổ sung; không tự kết luận các PNG đã được xuất hoặc kiểm tra.
+Mục này ghi nhận bản nguồn bổ sung ở thời điểm khảo sát 11/12/2026. Nội dung hình tại các tên tệp này đã được cập nhật theo response mới ngày 12/12/2026; trạng thái kiểm tra hiện hành nằm trong [05_ui_design.md](05_ui_design.md). Không dùng mô tả fixture lịch sử làm mapping cho hình hiện hành.
 
-### 8.2. Quy trình cho mỗi lần người dùng yêu cầu kiểm tra
+### 8.2. Quy trình khảo sát theo yêu cầu
 
 1. Đọc toàn bộ nhánh remote bằng `git ls-remote --heads` ở chế độ chỉ đọc; ghi ngày kiểm tra và SHA.
-2. So SHA với bảng lần trước; nhận diện nhánh mới, nhánh đổi commit hoặc không còn xuất hiện. Không checkout/merge các nhánh vào source của người dùng.
+2. So SHA với bảng lần trước; nhận diện nhánh mới, nhánh đổi commit hoặc không còn xuất hiện. Không checkout/merge các nhánh vào source hiện hữu.
 3. Chỉ đọc nguồn sơ cấp liên quan: mockup chatbot cũ, dữ liệu sản phẩm/biến thể/báo giá/đơn nháp, luồng hội thoại, schema và tài liệu contract. Giữ URL commit cố định cùng JSON Pointer hoặc vị trí nguồn. Không chạy code của kho chỉ để đọc dữ liệu.
 4. Đối chiếu tên trường, giá trị snapshot, trạng thái và cảnh báo; phân biệt dữ liệu fixture, contract đề xuất, code thực thi và phản hồi đã chạy thật. Khi có xung đột, ghi rõ cả hai nguồn; không tự chọn giả định để làm hình trông đầy đủ.
-5. Nếu cần chỉnh theo yêu cầu, chỉ cập nhật hình và tài liệu thuộc `docs/task11/` ở local, bảo toàn các bản đang có. Không phát triển Frontend/Backend, không đưa toàn bộ nhánh giao diện vào AI Service.
-6. Báo cáo nguồn vừa đổi, phần thiết kế đã cập nhật, kết quả tự kiểm tra thực tế và câu hỏi còn chờ Anh Đức/nhóm xác nhận. Không tự liên hệ thành viên, không commit/push khi chưa được người dùng yêu cầu.
+5. Nếu cần chỉnh theo yêu cầu, chỉ cập nhật hình và tài liệu thuộc `docs/task11/` trong bản làm việc, bảo toàn các bản đang có. Không phát triển Frontend/Backend, không đưa toàn bộ nhánh giao diện vào AI Service.
+6. Báo cáo nguồn vừa đổi, phần thiết kế đã cập nhật, kết quả tự kiểm tra thực tế và câu hỏi còn chờ Anh Đức/nhóm xác nhận. Phát hành tài liệu theo yêu cầu được phê duyệt, giữ phạm vi nhánh giao diện và các đường dẫn đã chỉ định.
 
-Giữ nguồn cũ theo commit để biết mỗi hình dùng phiên bản nào. Chưa tạo lịch tự chạy hoặc giám sát nền liên tục trong lần thực hiện này; chỉ thực hiện quy trình trên khi có yêu cầu mới của người dùng.
+Giữ nguồn cũ theo commit để biết mỗi hình dùng phiên bản nào. Không lập lịch tự động hoặc giám sát nền; mỗi đợt khảo sát cần có yêu cầu và phạm vi cụ thể.

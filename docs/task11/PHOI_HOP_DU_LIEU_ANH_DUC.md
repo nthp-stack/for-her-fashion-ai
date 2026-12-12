@@ -1,136 +1,65 @@
-# Phối hợp dữ liệu hiển thị Task 11 — Phát / Anh Đức
+# Đối chiếu và xác nhận dữ liệu hiển thị Task 11
 
-**Người chuẩn bị:** Nguyễn Đặng Xuân Phát — UI/UX.\
-**Người đề nghị đối chiếu:** Đặng Ngọc Anh Đức; các nội dung nghiệp vụ hoặc pipeline cần phối hợp thêm với người phụ trách tương ứng.\
-**Ngày chuẩn bị:** 11/12/2026, giờ Việt Nam UTC+7.\
-**Trạng thái:** sẵn sàng gửi đối chiếu; chưa ghi nhận phản hồi hoặc thống nhất dữ liệu với Anh Đức.
+**Người phụ trách UI/UX:** Nguyễn Đặng Xuân Phát.
 
-**Lưu ý bản trên nhánh (12/12/2026):** tài liệu này mô tả nhóm tuyển chọn 11 cặp hình trong gói phối hợp rút gọn. Toàn bộ thư mục `docs/task11/ui_mockup/` trên nhánh chứa 23 cặp PNG/SVG; danh sách đầy đủ tại [05_ui_design.md](05_ui_design.md). Các hướng dẫn giải nén và số lượng gói bên dưới áp dụng cho gói rút gọn, không phải toàn bộ thư mục trên nhánh.
+**Nguồn xác nhận kỹ thuật:** hồ sơ do Đặng Ngọc Anh Đức cung cấp trong bộ đầu vào, ngày **12/12/2026** (UTC+7).
 
-## 1. Mục đích và phạm vi gói
+**Trạng thái:** đã đối chiếu dữ liệu và quy tắc của bản AI Service thử nghiệm, cập nhật mockup và chuẩn bị phát hành trên nhánh `giao-dien-mau-ai`. Chưa có kết quả nghiệm thu bộ hình cập nhật.
 
-Gói rút gọn dùng để thống nhất thông tin được hiển thị trong báo giá, xác nhận thông tin và đơn hàng nháp của chatbot. Kế thừa giao diện mẫu từ các Task trước. Chỉ bàn giao thiết kế tĩnh và mô tả dữ liệu, không phải source Frontend, response API đã chạy hay bằng chứng tạo đơn thành công.
+## 1. Căn cứ và phạm vi
 
-Gói có **11 PNG để review, 11 SVG chỉnh sửa được và tài liệu này**. Không cần cài thư viện hoặc khởi chạy dự án. Không kèm dataset JSON, dữ liệu khách hàng, bản sao repository, source ứng dụng, công cụ xuất hình hoặc tài liệu nghiên cứu trùng lặp. Các số liệu cần đối chiếu được ghi ngay trong mục 3 cùng đường dẫn nguồn cố định.
+Theo hồ sơ xác nhận kỹ thuật của phía AI Service, bản thử xử lý **một sản phẩm mỗi báo giá** và kịch bản AO0839 trắng/M đã được kiểm tra trên Swagger. Phạm vi UI/UX là phân tích ba response và cập nhật thiết kế tĩnh, chưa kiểm thử HTTP độc lập. Ghi nhận chi tiết tại [DUC_CONFIRMATION_2026-12-12.md](DUC_CONFIRMATION_2026-12-12.md).
 
-Giải nén, mở các PNG nhóm **09–11 trước**, sau đó xem nhóm **04–08** về tương tác và thông báo. SVG cùng tên là bản chỉnh sửa được. Giữ nguyên thư mục `ui_mockup/` để liên kết hoạt động.
+| Response | Dữ liệu chính |
+|---|---|
+| [01 — Báo giá 2 áo](sources/swagger/01-bao-gia-2-ao.json) | AO0839C063M, trắng/M, 2 × 350.000đ; total_price=700000; quote BG-995137CF2A9043A7, version 1 |
+| [02 — Báo giá 3 áo](sources/swagger/02-bao-gia-cap-nhat-3-ao.json) | Cùng SKU, 3 áo; total_price=1050000; quote BG-B3219FB78B9A4DB1, version 2 |
+| [03 — Nháp 3 áo](sources/swagger/03-don-nhap-3-ao.json) | DRAFT-017144A43E634A15; DRAFT, tham chiếu quote/version 2; subtotal=total=1.050.000đ |
 
-## 2. Danh sách hình gửi đối chiếu
+Các mẫu có mode=mock, llm_called=false, is_sample_data=true. Không coi là giao dịch thật hoặc bằng chứng gọi AI thật. ZIP không có request/endpoint/method/conversation_id/lỗi hoặc response xác nhận mã cũ. Phép thử mã báo giá cũ yêu cầu xác nhận lại được ghi nhận theo hồ sơ kỹ thuật của AI Service; chưa có kết quả tái hiện HTTP độc lập trong phạm vi UI/UX.
 
-### 2.1. Các màn hình chính — fixture v2.11.1
+## 2. Kết quả thống nhất dữ liệu D01–D08
 
-| Hình | PNG để xem | SVG chỉnh sửa | Nội dung cần đối chiếu |
+| Mã | Nội dung được phía AI Service xác nhận | Điều chỉnh UI / khi thiếu | Trạng thái và phần còn mở |
 |---|---|---|---|
-| Báo giá desktop | [09 desktop](ui_mockup/09-quote-fixture-desktop.png) | [SVG](ui_mockup/09-quote-fixture-desktop.svg) | Thông tin biến thể, các khoản tiền và chờ xác nhận |
-| Báo giá mobile | [09 mobile](ui_mockup/09-quote-fixture-mobile.png) | [SVG](ui_mockup/09-quote-fixture-mobile.svg) | Khả năng đọc tên dài, số tiền và hành động xác nhận |
-| Kiểm tra thông tin desktop | [10 desktop](ui_mockup/10-check-information-fixture-desktop.png) | [SVG](ui_mockup/10-check-information-fixture-desktop.svg) | Lựa chọn đã cung cấp, tổng dự kiến, thông tin khách đã ẩn |
-| Kiểm tra thông tin mobile | [10 mobile](ui_mockup/10-check-information-fixture-mobile.png) | [SVG](ui_mockup/10-check-information-fixture-mobile.svg) | Quay lại chỉnh sửa và tạo nháp mô phỏng |
-| Đơn nháp desktop | [11 desktop](ui_mockup/11-draft-order-fixture-desktop.png) | [SVG](ui_mockup/11-draft-order-fixture-desktop.svg) | Mã nháp mẫu, trạng thái, dòng hàng và tổng |
-| Đơn nháp mobile | [11 mobile](ui_mockup/11-draft-order-fixture-mobile.png) | [SVG](ui_mockup/11-draft-order-fixture-mobile.svg) | Phân biệt nháp/chưa xác nhận với đơn giao dịch thật |
+| D01 — Sản phẩm | quotation_card.data: product_name, sku, color, size, quantity; một sản phẩm/báo giá | Một dòng sản phẩm/biến thể; không giỏ nhiều dòng; giữ phần đã nhập khi thiếu | **Đã xác nhận phạm vi hiện tại**. Chưa mẫu đổi sản phẩm/màu/size |
+| D02 — Giá | unit_price; total_price vừa thành tiền dòng vừa tiền hàng dự kiến; currency hiện VND | Định dạng VND, lấy tiền từ response; không tự tính bù trường thiếu | **Đã xác nhận**; AO0839 700.000đ → 1.050.000đ |
+| D03 — Tổng/phí | Quote total_price; nháp subtotal/total cùng tiền hàng; chưa ship/discount | Nhãn **Tiền hàng dự kiến**; ẩn phí hoặc Chưa xác định; 0 chỉ khi API trả 0; bỏ 720.000đ/30.000đ cũ | **Đã xác nhận hiện tại**. Phí/discount tương lai chưa có contract |
+| D04 — Xác nhận | quote_id nhận diện mới; quote_version tăng; chỉ thẻ mới PENDING_CONFIRMATION và requires_confirmation=true; gửi nguyên confirmation_message vào message cùng conversation_id | Khóa thẻ cũ khi đổi lựa chọn; không lấy request_id thay quote_id, không tự ghép chuỗi | **Đã xác nhận quy tắc**. Request/endpoint/method và quản lý conversation_id chưa có trong ZIP |
+| D05 — Cập nhật | Đổi sản phẩm/màu/size/qty phải xác nhận lại, dù giá không đổi; mã cũ yêu cầu xác nhận lại, mã mới tạo DRAFT theo kết quả kiểm tra trong hồ sơ AI Service | Nhãn trước/mới, trạng thái chờ, không tiền cũ cho lựa chọn mới; 2→3 đúng JSON | **Đã có cặp trước–sau số lượng**. Chưa JSON mã cũ hoặc đổi màu/size/sản phẩm |
+| D06 — Nháp/khách | order_confirmation.status=DRAFT; order_id, sản phẩm/qty/tiền, quote_id; không trường khách; is_sample_data=true | **Đơn nháp thử nghiệm**, nhãn mẫu; **ẩn cả khối khách**; không thêm nút tạo nháp riêng hoặc form thu thập | **Đã xác nhận cho mẫu hiện tại**. Không coi là đặt hàng/thanh toán hoàn tất |
+| D07 — Thiếu/lỗi | HTTP200 need_more_info: reply_text+missing_fields, giữ input; missing_fields rỗng vẫn reply_text; có card thì hiện bản hiện hành. retryable=true có thể Thử lại; 401 kiểm tra xác thực; 422 sửa request | Tách thiếu/lỗi; không thêm đăng nhập; không lộ lỗi nhạy cảm; không gửi lặp request sai | **Đã xác nhận hướng xử lý AI Service**. JSON lỗi, NestJS, chống trùng/timeout còn cần bước tích hợp |
+| D08 — Ảnh/mẫu | Response chưa có ảnh; is_sample_data gắn nhãn mẫu | Chưa có ảnh; không lấy ảnh khác, không cam kết tồn kho thật | **Đã xác nhận**. Chưa có asset hoặc dữ liệu vận hành thật |
 
-### 2.2. Luồng và trạng thái bổ sung — khung thiết kế v2.10
+Mapping và quy tắc hiển thị của bản thử hiện tại đã có hồ sơ xác nhận, đủ căn cứ hoàn thiện mockup; request, lỗi NestJS và runtime là phụ thuộc bước tích hợp, không chặn hoàn thiện thiết kế.
 
-| Hình | PNG để xem | SVG chỉnh sửa | Nội dung cần đối chiếu |
-|---|---|---|---|
-| Thay đổi lựa chọn | [04 mobile](ui_mockup/04-change-selection-mobile.png) | [SVG](ui_mockup/04-change-selection-mobile.svg) | Đổi sản phẩm/màu/size, tăng/giảm số lượng; bỏ hiệu lực xác nhận cũ |
-| Đang cập nhật báo giá | [05 mobile](ui_mockup/05-updating-quote-mobile.png) | [SVG](ui_mockup/05-updating-quote-mobile.svg) | Chờ dữ liệu mới, không xác nhận báo giá cũ |
-| Báo giá cập nhật | [06 mobile](ui_mockup/06-updated-quote-mobile.png) | [SVG](ui_mockup/06-updated-quote-mobile.svg) | Vị trí dữ liệu mới và yêu cầu xác nhận lại; số tiền còn chờ nguồn |
-| Thiếu hoặc sai dữ liệu | [07 mobile](ui_mockup/07-data-states-mobile.png) | [SVG](ui_mockup/07-data-states-mobile.svg) | Thiếu lựa chọn/đơn giá, số lượng không hợp lệ, không có biến thể |
-| Đang xử lý và lỗi | [08 mobile](ui_mockup/08-process-states-mobile.png) | [SVG](ui_mockup/08-process-states-mobile.svg) | Lấy báo giá, tạo nháp, thất bại và thử lại |
+## 3. Bộ hình phục vụ đối chiếu kỹ thuật
 
-**Lưu ý phiên bản:** nhóm 04–08 kế thừa dữ liệu/kịch bản thiết kế v2.10, có khung chờ và lựa chọn minh họa; nhóm 09–11 dùng snapshot Task 11 v2.11.1. Không ghép hai nhóm thành chuỗi trước–sau của cùng một báo giá hoặc cùng phiên khách hàng. Nhóm 06 không phải response báo giá cập nhật đã chạy thật. Chưa có snapshot báo giá mới để điền các số tiền sau thay đổi lựa chọn.
-
-Ảnh là bản trải rộng hội thoại để đọc toàn nội dung. Chúng không chứng minh nút, cuộn, bàn phím hoặc API đã hoạt động. Bản desktop rộng 1440px, mobile rộng 375px; bảng/trường được xếp dọc trên mobile. Gói rút gọn không kèm bản tablet hoặc các bản 01–03 trùng mục đích với nhóm hình chính.
-
-## 3. Dữ liệu mẫu đã dùng trên hình 09–11
-
-Nguồn đã đối chiếu trước khi đóng gói: nhánh `task11-quotation-order`, commit **`16d2f7198b8c9184a8a0620a4686bfff5398508d`**, file [ForHer_AI_Quotation_Order_Assistant_v2.11.1.json](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/data/ForHer_AI_Quotation_Order_Assistant_v2.11.1.json). Tên file có `v2.11.1`, trường `/version` bên trong là `2.11`. Gói được tạo từ bản thiết kế và lần đối chiếu đã lưu, không thực hiện lượt kiểm tra GitHub mới khi đóng gói.
-
-Đặt `Q = /data/checkoutQuotes/0`, `I = /data/checkoutQuotes/0/itemsSnapshot/0`, `O = /data/orders/0`, `OI = /data/orderItems/0` trong bảng sau. Đây là đường dẫn trong fixture, **không phải tên trường response cuối đã được Anh Đức xác nhận**.
-
-| Thông tin trên hình | Giá trị trong mẫu | Đường dẫn nguồn |
+| Mục đích | Desktop PNG / SVG | Mobile PNG / SVG |
 |---|---|---|
-| Tên sản phẩm | Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589 | `I/productName` |
-| Biến thể | AO0474C063FS; variantId 1 | `I/sku`, `I/variantId` |
-| Màu / size | trắng / FREESIZE | `I/colorName`, `I/sizeCode` |
-| Số lượng | 2 | `I/quantity` |
-| Đơn giá | 345.000đ | `I/unitPrice = 345000` |
-| Thành tiền dòng | 690.000đ | `I/lineTotal = 690000` |
-| Tạm tính | 690.000đ | `Q/subtotal = 690000` |
-| Giảm giá mẫu | 0đ, không áp dụng trong fixture | `Q/discountAmount = 0`, `Q/promotionSnapshot/applied = false` |
-| Phí vận chuyển mẫu | 30.000đ | `Q/shippingFee = 30000` |
-| Tổng tiền dự kiến | 720.000đ | `Q/totalAmount = 720000`, `O/total = 720000` |
-| Mã nháp mẫu | POC-20261210-001 | `O/code` |
-| Trạng thái nháp | DRAFT, UNPAID, NOT_SHIPPED | `O/status`, `O/paymentStatus`, `O/deliveryStatus` |
-| Dòng hàng trong nháp | Cùng biến thể, số lượng và tiền của snapshot | `OI`; liên kết `OI/orderId` với `O/id` |
-| Thông tin khách hàng | Đã ẩn giá trị khi review | Nhóm trường `ship*` của `O`; không kèm giá trị vào gói |
-| Hạn ghi trong mẫu | 11/12/2026 23:59:59 UTC+7 | `Q/expiresAt`; chỉ là thông tin snapshot |
+| Q1 — 2 áo/700.000đ, chờ xác nhận | [PNG](ui_mockup/09-quote-fixture-desktop.png) / [SVG](ui_mockup/09-quote-fixture-desktop.svg) | [PNG](ui_mockup/09-quote-fixture-mobile.png) / [SVG](ui_mockup/09-quote-fixture-mobile.svg) |
+| Đổi 2→3, khóa bản cũ | [PNG](ui_mockup/04-change-selection-desktop.png) / [SVG](ui_mockup/04-change-selection-desktop.svg) | [PNG](ui_mockup/04-change-selection-mobile.png) / [SVG](ui_mockup/04-change-selection-mobile.svg) |
+| Đang cập nhật | [PNG](ui_mockup/05-updating-quote-desktop.png) / [SVG](ui_mockup/05-updating-quote-desktop.svg) | [PNG](ui_mockup/05-updating-quote-mobile.png) / [SVG](ui_mockup/05-updating-quote-mobile.svg) |
+| Q2 — 3 áo/1.050.000đ | [PNG](ui_mockup/06-updated-quote-desktop.png) / [SVG](ui_mockup/06-updated-quote-desktop.svg) | [PNG](ui_mockup/06-updated-quote-mobile.png) / [SVG](ui_mockup/06-updated-quote-mobile.svg) |
+| Kiểm tra Q2 trước xác nhận | [PNG](ui_mockup/10-check-information-fixture-desktop.png) / [SVG](ui_mockup/10-check-information-fixture-desktop.svg) | [PNG](ui_mockup/10-check-information-fixture-mobile.png) / [SVG](ui_mockup/10-check-information-fixture-mobile.svg) |
+| D — Đơn nháp 3 áo | [PNG](ui_mockup/11-draft-order-fixture-desktop.png) / [SVG](ui_mockup/11-draft-order-fixture-desktop.svg) | [PNG](ui_mockup/11-draft-order-fixture-mobile.png) / [SVG](ui_mockup/11-draft-order-fixture-mobile.svg) |
+| Thiếu/sai dữ liệu, nội dung UI đề xuất | [PNG](ui_mockup/07-data-states-desktop.png) / [SVG](ui_mockup/07-data-states-desktop.svg) | [PNG](ui_mockup/07-data-states-mobile.png) / [SVG](ui_mockup/07-data-states-mobile.svg) |
+| Lỗi/retry, nội dung UI đề xuất | [PNG](ui_mockup/08-process-states-desktop.png) / [SVG](ui_mockup/08-process-states-desktop.svg) | [PNG](ui_mockup/08-process-states-mobile.png) / [SVG](ui_mockup/08-process-states-mobile.svg) |
 
-### Quy tắc không được hiểu nhầm
+Danh sách đủ 23 cặp tại [05_ui_design.md](05_ui_design.md). Tên file 09–11 được giữ, nội dung thay bằng response mới. Mở PNG trực tiếp hoặc SVG bằng trình duyệt/công cụ vector; nút trên hình không chạy API. Phiên bản trước được bảo toàn trong hồ sơ lưu trữ, không dùng làm báo giá hiện hành.
 
-- `/dataQuality/task11Fixture/isSynthetic = true`: đây là dữ liệu mẫu tổng hợp, không phải báo giá, phí vận chuyển hoặc tồn kho hiện tại của cửa hàng.
-- Giá trị giảm giá 0 có sẵn trong nguồn. Không dùng 0 để thay cho giá/phí chưa xác định.
-- Không tự tính hoặc điền tổng báo giá mới khi khách đổi lựa chọn; cần snapshot/response mới từ nhóm.
-- Không tạo đồng hồ giữ hàng 15 phút, không khẳng định snapshot còn hiệu lực hoặc có thể xác nhận để giao dịch.
-- Thiếu ảnh được thể hiện “Chưa có ảnh”. Chưa có ảnh biến thể đã xác minh; không gán ảnh sản phẩm khác hoặc khẳng định ảnh đúng màu.
-- VND là cách hiển thị theo tài liệu/kịch bản hiện có; fixture quote chưa có trường `currency`, cần xác nhận ở payload.
-- Đơn nháp được ghi rõ “chưa xác nhận”; không dùng thông báo đặt hàng/thanh toán thành công. Các nút trong hình chỉ mô tả tương tác dự kiến.
+## 4. Phạm vi đối chiếu thiết kế
 
-## 4. Bảng cần Anh Đức thống nhất
+Trình tự đối chiếu: nhóm 09 → 04–06 → 10 → 11. Kiểm tra biến thể, số lượng, tiền hàng dự kiến, định danh và phiên bản báo giá, mã đơn nháp, trạng thái khóa báo giá cũ và yêu cầu xác nhận lại.
 
-Các tên trường hiện có chỉ phục vụ đối chiếu. Phần mới hoặc cách ánh xạ UI là **đề xuất cần xác nhận**, không tự chốt contract.
+Nhóm 10 tóm tắt báo giá hiện hành trước xác nhận, không bổ sung biểu mẫu khách hàng hoặc hành động tạo đơn nháp riêng. Nhóm trạng thái lỗi và thiếu thông tin là nội dung UI đề xuất theo quy tắc đã xác nhận; chưa có JSON lỗi để đối chiếu từng thông báo. Request, conversation_id, hợp đồng lỗi NestJS và cơ chế chống trùng sau timeout thuộc bước tích hợp.
 
-| Mã | Thành phần UI / dữ liệu cần | Trường hoặc căn cứ đang có | Khi thiếu dữ liệu | Cần Anh Đức xác nhận |
-|---|---|---|---|---|
-| D01 | Danh sách dòng hàng: tên, biến thể, màu, size, số lượng | `itemsSnapshot[]`: productName/sku/variantId/colorName/sizeCode/quantity | Hỏi đúng phần còn thiếu; không tự chọn biến thể | Payload chính thức, một hay nhiều dòng; camelCase hay snake_case; loại `ui_component` |
-| D02 | Đơn giá và thành tiền từng dòng | `unitPrice`, `lineTotal`; fixture cho phép giá biến thể null dùng giá sản phẩm theo schemaNotes | “Chưa có đơn giá/thành tiền”; chưa xác nhận báo giá | UI nhận snapshot giá hoàn chỉnh hay phải đọc catalog; không tự xây quy tắc giá |
-| D03 | Tạm tính, điều chỉnh, phí, tổng, tiền tệ | `subtotal`, `discountAmount`, `shippingFee`, `totalAmount`; ví dụ tài liệu có `total_price` | “Chưa xác định” hoặc “Chờ báo giá”; không thay bằng 0 | `total_price` là tiền hàng hay tổng gồm phí? Null/thiếu có ý nghĩa gì? Có `currency` không? |
-| D04 | Báo giá hiện tại, đang cập nhật, chờ xác nhận | Luồng Task 11; quote fixture có id/expiresAt, chưa có status/revision/confirmation | Không cho xác nhận snapshot cũ; thông báo đang cập nhật | ID/phiên bản/trạng thái báo giá, xác nhận gắn với snapshot nào, xử lý hết hạn |
-| D05 | Thay đổi lựa chọn và xác nhận lại | Luồng yêu cầu vô hiệu báo giá cũ; TS23 chưa có quote thứ hai | Đánh dấu cũ không còn dùng; giữ lựa chọn mới, chờ dữ liệu | Xin cặp request/response trước–sau thay màu/size/số lượng; cách đặt lại xác nhận |
-| D06 | Kiểm tra thông tin và đơn nháp | Fixture Order + OrderItem; schema DraftOrder hiện có cấu trúc khác | Không giả báo tạo nháp thành công; giữ thông tin để thử lại | Mã nháp, danh sách dòng hàng, trạng thái, liên kết quote; trường khách nào được hiển thị/che |
-| D07 | Thiếu dữ liệu, không có kết quả, lỗi/thử lại | Kịch bản có thiếu sản phẩm/màu/size/giá, số lượng sai, lỗi lấy báo giá/tạo nháp | Thông báo rõ bước tiếp theo, không lộ lỗi kỹ thuật; không mất lựa chọn | Mã lỗi, nội dung an toàn cho UI, retryable, cách tránh request/đơn nháp trùng |
-| D08 | Ảnh và phạm vi bản thử | Metadata ảnh chưa xác minh theo màu; fixture tổng hợp | Ô “Chưa có ảnh”; nhãn dữ liệu mẫu | Nguồn ảnh được phép dùng; trường đánh dấu fixture; giới hạn hiển thị của bản thử |
+Chưa có kết quả review hoặc nghiệm thu bộ hình cập nhật.
 
-### Các điểm khác nhau giữa nguồn cần chốt
+## 5. Điểm tiếp nhận ở bước tích hợp
 
-1. [Thiết kế hệ thống Task 11](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/docs/task11/06_system_design_and_acceptance_criteria.md) có **đề xuất** `quotation_card`, `quote_version`, `requires_confirmation`; [schema tại cùng commit](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/app/schemas.py) chưa liệt kê `quotation_card` trong 7 loại UI cũ. Chưa gọi đây là contract đang hoạt động.
-2. `CheckoutContext.version` hoặc `Order.version` không phải `quote_version`. Fixture quote chưa có phiên bản/xác nhận để dùng thay thế.
-3. Ví dụ tài liệu ghi tên AO0474 khác tên trong dataset; hình 09–11 dùng tên từ snapshot. Ví dụ `total_price = 690000` cũng cần phân biệt với tổng fixture 720000 đã gồm phí mẫu 30000.
-4. Schema `DraftOrder` cũ có dạng một sản phẩm, còn fixture có Order/OrderItem. Cần mẫu response chính thức cho UI; không tự ép hai cấu trúc thành một.
-
-Căn cứ luồng: [02_conversation_flow.md tại commit cố định](https://github.com/nthp-stack/for-her-fashion-ai/blob/16d2f7198b8c9184a8a0620a4686bfff5398508d/docs/task11/02_conversation_flow.md). Các chênh lệch nêu trên là điểm cần đối chiếu, không phải kết luận lỗi runtime vì chưa chạy pipeline.
-
-## 5. Mẫu để Đức phản hồi
-
-Có thể phản hồi trực tiếp theo mã D01–D08, kèm ví dụ JSON đã loại thông tin nhạy cảm. Không cần gửi dữ liệu khách hàng thật.
-
-| Mã | Trường/giá trị hoặc hướng xử lý được xác nhận | Nội dung UI cần sửa | Link/response mẫu làm căn cứ | Người xác nhận và ngày |
-|---|---|---|---|---|
-| D01 | Chờ phản hồi | Chưa xác định | Chưa có | Chưa ghi nhận |
-| D02 | Chờ phản hồi | Chưa xác định | Chưa có | Chưa ghi nhận |
-| D03 | Chờ phản hồi | Chưa xác định | Chưa có | Chưa ghi nhận |
-| D04 | Chờ phản hồi | Chưa xác định | Chưa có | Chưa ghi nhận |
-| D05 | Chờ phản hồi | Chưa xác định | Chưa có | Chưa ghi nhận |
-| D06 | Chờ phản hồi | Chưa xác định | Chưa có | Chưa ghi nhận |
-| D07 | Chờ phản hồi | Chưa xác định | Chưa có | Chưa ghi nhận |
-| D08 | Chờ phản hồi | Chưa xác định | Chưa có | Chưa ghi nhận |
-
-Chỉ cập nhật “đã thống nhất” cho phần có phản hồi và căn cứ thực tế. Phát tiếp nhận nội dung thuộc UI để sửa hình/tài liệu; điểm thuộc nghiệp vụ/dữ liệu/pipeline do bên phụ trách xác nhận trước. Sau khi sửa, đối chiếu lại đúng hình/trường bị ảnh hưởng; không tự ghi nhóm đã nghiệm thu.
-
-## 6. Nội dung để Phát tự gửi
-
-> Đức ơi, tui gửi gói mockup Task 11 để mình thống nhất dữ liệu hiển thị nha. Ông xem hình 09–11 trước: báo giá, kiểm tra thông tin và đơn nháp. Nhóm 04–08 là các khung thay đổi lựa chọn, đang cập nhật, thiếu dữ liệu và lỗi; nhóm này khác phiên dữ liệu, chưa phải báo giá mới của hình 09.
->
-> Tui dùng snapshot mẫu của nhóm, có ghi nhãn fixture và ẩn thông tin khách. Trong file PHOI_HOP_DU_LIEU_ANH_DUC.md, mục 4 có các câu hỏi D01–D08; ông xác nhận giúp tui trường dữ liệu chính thức, tổng đã gồm phí hay chưa, cách nhận biết báo giá mới/xác nhận lại và response đơn nháp/lỗi nha. Nếu có cặp response trước–sau đổi lựa chọn thì gửi tui cập nhật tiếp, hiện tui chưa tự tính tổng mới.
->
-> Ông phản hồi theo mã D01–D08 hoặc đánh dấu trực tiếp trên hình đều được. Đây là bộ thiết kế để đối chiếu, chưa tích hợp AI/Website nha.
-
-Nội dung trên là bản soạn sẵn, chưa được gửi tự động cho thành viên nào.
-
-## 7. Giới hạn và kết quả chuẩn bị
-
-- Hình được chọn từ bộ Task 11 local; không sửa nội dung/giá trị trong ảnh khi rút gọn gói. Có PNG để xem và SVG tương ứng để chỉnh sửa sau phản hồi.
-- Không kèm các bản 01–03 cũ, bản tablet, bản desktop 04–08 trùng mục đích đối chiếu trạng thái, báo cáo liệt kê nhánh dài hoặc tài liệu bàn giao đầy đủ trùng nội dung. Các bản gốc vẫn được bảo toàn ngoài gói rút gọn.
-- Việc kiểm tra đường dẫn, đọc PNG/SVG và tính toàn vẹn ZIP chỉ xác nhận gói mở được và giữ nguyên tệp. Không thay cho kiểm thử ứng dụng, phản hồi API hoặc xác nhận nghiệp vụ.
-- Chưa có phản hồi thực tế của Anh Đức, chưa có response báo giá sau chỉnh lựa chọn và chưa kiểm chứng pipeline Task 11 chạy thật.
-- Gói dành cho Phát tự gửi review. Chưa tự gửi thành viên, chưa triển khai Website và không tuyên bố hoàn thành phần AI/Backend. Việc lưu trên nhánh giao-dien-mau-ai thực hiện riêng theo yêu cầu của người dùng.
+- Endpoint/method/request schema, quản lý conversation_id và xác thực; không suy từ tên ZIP Swagger.
+- JSON need_more_info, thiếu giá với missing_fields rỗng, 401/422/retryable; contract lỗi NestJS.
+- Cách kiểm tra kết quả/chống trùng sau timeout xác nhận; không khẳng định retry tạo nháp luôn an toàn.
+- Mẫu đổi màu/size/sản phẩm/hủy, ngoài phạm vi; nhiều sản phẩm chưa thuộc bản thử hiện tại.
+- Review trực tiếp bộ hình cập nhật và kiểm thử thao tác khi có Frontend. Phần hiện tại chỉ thiết kế/tài liệu, không tích hợp Website.

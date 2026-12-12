@@ -1,0 +1,48 @@
+{
+  "reply_text": "Đã ghi nhận đơn nháp thử nghiệm DRAFT-017144A43E634A15 theo báo giá BG-B3219FB78B9A4DB1.",
+  "ui_components": [
+    {
+      "type": "order_confirmation",
+      "data": {
+        "quote_id": "BG-B3219FB78B9A4DB1",
+        "quote_version": 2,
+        "product_code": "AO0839",
+        "product_name": "Áo cổ V đắp chéo AO0839",
+        "sku": "AO0839C063M",
+        "color": "trắng",
+        "size": "M",
+        "quantity": 3,
+        "unit_price": 350000,
+        "currency": "VND",
+        "is_sample_data": true,
+        "order_id": "DRAFT-017144A43E634A15",
+        "status": "DRAFT",
+        "subtotal": 1050000,
+        "total": 1050000
+      }
+    }
+  ],
+  "handoff": false,
+  "intent": "order",
+  "tools_used": [
+    "catalog_fixture"
+  ],
+  "request_id": "task11-xem-1797039791405-4",
+  "status": "success",
+  "entities": {
+    "product_code": "AO0839",
+    "size": "M",
+    "color": "trang",
+    "quantity": 3
+  },
+  "missing_fields": [],
+  "tool_calls": [],
+  "meta": {
+    "mode": "mock",
+    "prompt_version": "p8.1",
+    "llm_called": false,
+    "tokens": 0,
+    "history_trimmed": 0,
+    "sanitized": []
+  }
+}
