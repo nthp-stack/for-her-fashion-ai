@@ -4,7 +4,14 @@ Biên bản review luồng báo giá: [quotation-flow-review.md](./quotation-flo
 
 Chức năng dùng `POST /v1/ai/orchestrate` với fixture `ForHer_AI_Quotation_Order_Assistant_v2.11.1.json`. Luồng tư vấn Task 9–10 tiếp tục đọc v2.10. Bản chạy thử xử lý một dòng sản phẩm mỗi báo giá. Đơn giá lấy từ biến thể hoặc kế thừa giá sản phẩm khi giá biến thể là `null`. Khi chưa xác định được biến thể hoặc đơn giá hợp lệ, hệ thống yêu cầu kiểm tra lại lựa chọn.
 
-`total_price` là tiền hàng dự kiến bằng đơn giá nhân số lượng, tính theo VND. Trạng thái tồn kho trong phản hồi lấy từ dữ liệu mẫu. Các quy tắc về nhiều dòng hàng, phí vận chuyển mẫu và chặn theo số lượng tồn kho đang chờ nhóm chốt. Snapshot trong fixture dùng để đối chiếu dữ liệu. Mỗi báo giá chạy thử được tạo riêng từ lựa chọn của khách.
+`total_price` là tiền hàng dự kiến bằng đơn giá nhân số lượng, tính theo VND. Các quy tắc về nhiều dòng hàng, phí vận chuyển mẫu và kiểm tra số lượng tồn cụ thể đang chờ nhóm chốt.
+
+## Quy tắc xác nhận và tồn kho sau review
+
+- Khi bật fixture, yêu cầu báo giá, thay đổi lựa chọn và xác nhận được xử lý trong cùng hội thoại, kể cả khi `context.product` chứa dữ liệu đã xác thực. Dữ liệu này không thay thế xác nhận của khách. Luồng đặt hàng thử nghiệm không gọi `propose_draft_order` của Task 8.
+- Mọi thay đổi lựa chọn làm mất hiệu lực mã cũ ngay cả khi lựa chọn mới hết hàng. Chỉ gửi `confirmation_message` của báo giá mới nhất sau khi khách đồng ý.
+- Dịch vụ kiểm tra biến thể trong catalog mẫu lúc báo giá và kiểm tra lại SKU ngay trước khi tạo đơn nháp. Khi `in_stock = false`, API trả `status = need_more_info`, `entities.quote_status = OUT_OF_STOCK`, `missing_fields = ["variant"]` và không trả thẻ báo giá hay đơn nháp. UI hiển thị `reply_text` và cho khách chọn lại màu hoặc size, giữ nguyên các thông tin còn phù hợp.
+- Catalog được nạp vào bộ nhớ khi khởi động. Đây là kiểm tra trạng thái trong dữ liệu mẫu, chưa đồng bộ kho thực tế. Nếu trạng thái chưa xác định (`null`), dịch vụ vẫn cho phép báo giá thử nghiệm. Trạng thái còn hàng không bảo đảm đủ số lượng khách yêu cầu.
 
 ## Chạy thử
 
@@ -28,13 +35,24 @@ function Send-QuoteTurn($message) {
   Invoke-RestMethod -Uri 'http://127.0.0.1:8000/v1/ai/orchestrate' -Method Post `
     -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body))
 }
-$old = (Send-QuoteTurn 'Báo giá AO0839 màu đen size M 2 cái').ui_components[0].data
+$old = (Send-QuoteTurn 'Báo giá AO0839 màu trắng size M 2 cái').ui_components[0].data
 $latest = (Send-QuoteTurn 'Số lượng 4').ui_components[0].data
 Send-QuoteTurn $old.confirmation_message
 Send-QuoteTurn $latest.confirmation_message
 ```
 
 Báo giá đầu tiên là 700.000 đồng và báo giá cập nhật là 1.400.000 đồng. Xác nhận mã cũ trả yêu cầu kiểm tra lại báo giá mới. Xác nhận mã mới trả đơn nháp theo lựa chọn mới.
+
+Để thử chuyển sang biến thể hết hàng, chạy tiếp trong cùng cửa sổ PowerShell.
+
+```powershell
+$valid = (Send-QuoteTurn 'Báo giá AO0839 màu trắng size M 2 cái').ui_components[0].data
+Send-QuoteTurn 'Đổi sang màu đen size M'
+Send-QuoteTurn $valid.confirmation_message
+Send-QuoteTurn 'Màu trắng'
+```
+
+Màu đen size M trả `OUT_OF_STOCK`. Xác nhận lại mã cũ không tạo đơn. Khi chọn lại màu trắng, hệ thống cấp mã mới cho 2 áo size M.
 
 ## Dữ liệu cho phía sử dụng API
 
