@@ -1,6 +1,6 @@
 # Review luồng báo giá Task 11
 
-Ngày review: 12/12/2026  
+Ngày review: 12/12/2026
 Phạm vi: báo giá một sản phẩm, cập nhật báo giá khi thay đổi lựa chọn và tạo đơn nháp sau khi xác nhận báo giá mới nhất. Đây là review trên bản Task 11 trước phần sửa bổ sung; không bao gồm các thay đổi triển khai từ lần review.
 
 ## Luồng đã kiểm tra
