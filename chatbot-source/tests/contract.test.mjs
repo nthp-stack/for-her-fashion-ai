@@ -39,26 +39,6 @@ test('Keeps explicit stock false, unknown stock null and unknown prices null', (
   assert.equal(result.components[1].data.price, null)
 })
 
-test('Parses a validated quotation card and rejects inconsistent totals', () => {
-  const quote = {
-    quote_id: 'BG-0123456789ABCDEF', quote_version: 2, quote_status: 'PENDING_CONFIRMATION',
-    product_code: 'AO0839', product_name: 'Áo kiểu AO0839', sku: 'AO0839C063M',
-    color: 'Trắng', size: 'M', quantity: 2, unit_price: 350000, total_price: 700000,
-    currency: 'VND', in_stock: true, is_sample_data: true, requires_confirmation: true,
-    confirmation_message: 'Xác nhận báo giá BG-0123456789ABCDEF',
-  }
-  const valid = normalizeTask8Response(response({
-    ui_components: [{ type: 'quotation_card', data: quote }],
-  }), requestId)
-  assert.equal(valid.components[0].type, 'quotation_card')
-  assert.equal(valid.components[0].data.total_price, 700000)
-  const invalid = normalizeTask8Response(response({
-    ui_components: [{ type: 'quotation_card', data: { ...quote, total_price: 1 } }],
-  }), requestId)
-  assert.deepEqual(invalid.components, [])
-  assert.equal(invalid.replyText, 'Phản hồi công khai.')
-})
-
 test('Unsafe links and image URLs are not navigation or image sources', () => {
   const result = normalizeTask8Response(response({ ui_components: [
     { type: 'product_card', data: { code: 'D01', url: 'javascript:alert(1)', image_url: 'data:text/html,<script>alert(1)</script>' } },
