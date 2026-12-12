@@ -1,0 +1,51 @@
+{
+  "reply_text": "Báo giá mẫu BG-995137CF2A9043A7: Áo cổ V đắp chéo AO0839 (trắng, M), 2 × 350.000 đ = 700.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-995137CF2A9043A7.",
+  "ui_components": [
+    {
+      "type": "quotation_card",
+      "data": {
+        "quote_id": "BG-995137CF2A9043A7",
+        "status": "PENDING_CONFIRMATION",
+        "product_code": "AO0839",
+        "quote_status": "PENDING_CONFIRMATION",
+        "quote_version": 1,
+        "product_name": "Áo cổ V đắp chéo AO0839",
+        "sku": "AO0839C063M",
+        "color": "trắng",
+        "size": "M",
+        "quantity": 2,
+        "unit_price": 350000,
+        "total_price": 700000,
+        "currency": "VND",
+        "in_stock": true,
+        "is_sample_data": true,
+        "requires_confirmation": true,
+        "confirmation_message": "Xác nhận báo giá BG-995137CF2A9043A7",
+        "data_source": "sample_catalog"
+      }
+    }
+  ],
+  "handoff": false,
+  "intent": "order",
+  "tools_used": [
+    "catalog_fixture"
+  ],
+  "request_id": "task11-xem-1797039791405-1",
+  "status": "success",
+  "entities": {
+    "product_code": "AO0839",
+    "size": "M",
+    "color": "trang",
+    "quantity": 2
+  },
+  "missing_fields": [],
+  "tool_calls": [],
+  "meta": {
+    "mode": "mock",
+    "prompt_version": "p8.1",
+    "llm_called": false,
+    "tokens": 0,
+    "history_trimmed": 0,
+    "sanitized": []
+  }
+}
