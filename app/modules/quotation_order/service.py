@@ -16,12 +16,25 @@ START = re.compile(r"\b(?:(?:bao gia|dat hang|dat mua|muon mua|muon dat|len don|
 CONFIRM = re.compile(r"xac nhan(?: bao gia)? (bg-[a-f0-9]{16})[.!]?")
 CONFIRM_INTENT = re.compile(r"\b(?:xac nhan|dong y|chot)\b")
 AMBIGUOUS_CONFIRM = re.compile(r"(?:ok(?:e)?|duoc|vang|u|uh|da)[.!]?")
-CANCEL = re.compile(r"\b(?:huy|khong (?:dat|mua|dong y|xac nhan|chot)|tu choi|dung bao gia)\b")
-CHANGE = re.compile(r"\b(?:doi sang|doi (?:mau|size|so luong|san pham)|cap nhat|thay doi|them)\b")
+CANCEL = re.compile(
+    r"\b(?:(?<!khong )(?<!dung )(?<!chua )huy|tu choi|dung bao gia|(?:khong|chua)(?: muon| can)? "
+    r"(?:dat|mua|lay|dong y|xac nhan|chot)|thoi (?:bo qua|khoi dat))\b"
+)
+DEFER = re.compile(
+    r"\b(?:suy nghi|can nhac|xem lai|xem them|de sau|khoan (?:da|dat|chot)|"
+    r"cho (?:minh|toi|chi|em) (?:mot )?(?:chut|lat)|(?:khong|dung|chua) huy)\b"
+)
+CHANGE = re.compile(r"\b(?:doi sang|doi (?:mau|size|so luong|san pham|thanh)|cap nhat|thay doi|them|bot|tang|giam)\b")
 PAYMENT = re.compile(r"\b(?:link thanh toan|thanh toan ngay|chuyen khoan)\b")
-QUANTITY = re.compile(
-    r"\bso luong\s*(?:la\s*|[:=]\s*)?([^\s;!?]+)|"
-    r"(?<![\w.,+-])((?:am\s+)?[+-]?\d+(?:[.,]\d+)?)\s*(?:cai|chiec|bo|san pham|sp|ao|quan|dam)\b"
+NUMBER = r"(?:am\s+)?[+-]?\d+(?:[.,]\d+)?"
+UNIT = r"(?:cai|chiec|bo|san pham|sp|ao|quan|dam)"
+QUANTITY = re.compile(rf"(?<![\w.,+-])({NUMBER})\s*{UNIT}\b")
+QUANTITY_CHANGE = re.compile(
+    rf"\b(?:tu \d+(?: {UNIT})? (?:len|thanh|xuong|sang)|"
+    r"so luong(?: (?:la|thanh|len|xuong|con|sang))?(?: con)?\s*[:=]?|"
+    r"doi (?:thanh|len|xuong|sang)|tang len|giam (?:xuong(?: con)?|con)|lay|"
+    r"(?P<delta>them|bot|tang|giam))\s*"
+    rf"(?P<number>{NUMBER})(?=\s|$|{UNIT}\b|[!?;]|[.,](?!\d))"
 )
 SHORT_SIZE = r"(?:freesize|3xl|2xl|xxxl|xxl|xl|xs|fs|s|m|l)"
 COLOR = re.compile(
@@ -29,7 +42,6 @@ COLOR = re.compile(
 )
 SIZE = re.compile(r"\b(?:size|sz|co)\s+([a-z0-9]+)\b")
 SWITCH = re.compile(r"\b(?:doi(?:\s+\w+){0,6}\s+sang|sang)\s+(.+)")
-QUANTITY_CHANGE = re.compile(r"\bdoi\s+tu\s+\d+\s+(?:len|thanh|xuong)\s+([+-]?\d+(?:[.,]\d+)?)")
 LABELS = {"product_code": "mã hoặc tên sản phẩm", "color": "màu", "size": "size", "quantity": "số lượng"}
 
 
@@ -60,14 +72,19 @@ class QuotationOrder:
     def _respond(self, conversation_id, text, message, history, state):
         start = START.search(text)
         confirmation = CONFIRM.fullmatch(text)
-        cancel = CANCEL.search(text)
-        updates = self._extract(text, message)
-        if cancel and (state or start):
+        if CANCEL.search(text) and (state or start):
             self.sessions.pop(conversation_id, None)
             return self._reply("Đã dừng yêu cầu báo giá. Chị có thể bắt đầu báo giá mới khi cần.",
                                {"quote_status": "CANCELLED"})
+        if DEFER.search(text) and (state or start):
+            if state and state.quote and not state.draft:
+                return self._reply("Dạ, chị cứ cân nhắc thêm. Em giữ báo giá trong phiên này và chờ chị xác nhận.",
+                                   state.selection, component=state.quote, status=Status.need_more_info)
+            return self._reply("Dạ, chị cứ cân nhắc thêm. Khi cần báo giá, chị nhắn em nhé.",
+                               {}, status=Status.need_more_info)
         if confirmation:
             return self._confirm(state, confirmation[1])
+        updates = self._extract(text, message)
         if state and (CONFIRM_INTENT.search(text) or AMBIGUOUS_CONFIRM.fullmatch(text)) \
                 and not updates and not CHANGE.search(text):
             return self._confirmation_required(state)
@@ -102,12 +119,11 @@ class QuotationOrder:
                 continue
             raw = turn["content"]
             text = normalize(raw)
-            if CANCEL.search(text):
+            if CANCEL.search(text) or CONFIRM.fullmatch(text):
                 active = False
                 state.selection.clear()
-            elif CONFIRM.fullmatch(text):
-                active = False
-                state.selection.clear()
+            elif DEFER.search(text):
+                continue
             elif START.search(text) and not CONFIRM_INTENT.search(text):
                 active = True
                 self._update(state, self._extract(text, raw))
@@ -147,17 +163,39 @@ class QuotationOrder:
             fields["color"] = match[1].strip()
         elif known_color:
             fields["color"] = known_color
-        quantities = list(QUANTITY.finditer(text))
-        change = QUANTITY_CHANGE.search(text)
-        if quantities or change:
-            raw = (change[1] if change else next(
-                group for group in quantities[-1].groups() if group is not None
-            )).rstrip(".")
-            fields["quantity"] = int(raw) if re.fullmatch(r"\+?\d{1,9}", raw) and int(raw) > 0 else None
-        elif "so luong" in text:
-            fields["quantity"] = None
+        fields.update(self._quantity(text))
         fields.update(self._bare_selection(text))
         return fields
+
+    @staticmethod
+    def _quantity(text):
+        # A target ("tăng lên 4") replaces the count. A delta ("thêm 4") needs a base.
+        changes = list(QUANTITY_CHANGE.finditer(text))
+        amounts = list(QUANTITY.finditer(text))
+        if len(changes) > 1 or re.search(rf"\d(?:\s*{UNIT})?\s+(?:hoac|hay)\s+{NUMBER}", text):
+            return {"quantity": None}
+        delta = None
+        if changes:
+            change = changes[0]
+            # In "từ 2 cái lên 4 cái", the first amount is the source, not another target.
+            if any(not change.start() <= m.start(1) < change.end() for m in amounts):
+                return {"quantity": None}
+            raw, delta = change["number"], change["delta"]
+        elif len(amounts) > 1:
+            return {"quantity": None}
+        elif amounts:
+            raw = amounts[0][1]
+        elif re.fullmatch(NUMBER, text.rstrip(".!")):
+            raw = text.rstrip(".!")
+        elif "so luong" in text:
+            return {"quantity": None}
+        else:
+            return {}
+        if not re.fullmatch(r"\+?\d{1,9}", raw) or int(raw) == 0:
+            return {"quantity": None}
+        if delta:
+            return {"quantity_delta": -int(raw) if delta in ("bot", "giam") else int(raw)}
+        return {"quantity": int(raw)}
 
     def _bare_selection(self, text):
         value = text.rstrip(".!")
@@ -165,13 +203,16 @@ class QuotationOrder:
             return {"color": value}
         if re.fullmatch(r"(?:xs|s|m|l|xl|xxl|2xl|3xl|freesize|fs)", value):
             return {"size": "FREESIZE" if value == "fs" else value.upper()}
-        if re.fullmatch(r"\+?\d{1,9}", value):
-            return {"quantity": int(value) or None}
         return {}
 
     def _update(self, state, updates):
         previous = state.selection.get("product_code")
         code = updates.get("product_code", previous)
+        if "quantity_delta" in updates:
+            delta = updates.pop("quantity_delta")
+            base = state.selection.get("quantity")
+            total = base + delta if base and code == previous else 0
+            updates["quantity"] = total if 0 < total <= 999_999_999 else None
         if code != previous:
             # A new product or SKU requires rechecking color and size for that selection.
             for key in ("color", "size"):

@@ -131,6 +131,84 @@ def test_changing_products_requests_new_color_and_size(ask):
 
 
 VERIFIED = {"product": {"code": "AO0839", "name": "Áo AO0839", "price": 350000}}
+INITIAL = "Báo giá AO0839 màu trắng size M 2 cái"
+
+
+@pytest.mark.parametrize("message,expected", [
+    ("Đổi số lượng thành 4", 4), ("Doi so luong thanh 4", 4),
+    ("Số lượng 4", 4), ("Đổi số lượng thành 4 cái", 4),
+    ("Cho mình lấy 4 cái", 4), ("Tăng lên 5", 5), ("Giảm xuống còn 1", 1),
+    ("Đổi từ 2 lên 4", 4), ("Thêm 2 cái nữa", 4), ("Bớt 1 cái", 1),
+    ("Tăng thêm 3", 5), ("Giảm 1", 1),
+    ("Đổi từ 2 cái lên 4 cái", 4),
+])
+def test_quantity_edits_require_new_confirmation(ask, message, expected):
+    old = card(ask(INITIAL))
+    new = card(ask(message, context=VERIFIED))
+    assert (new["quantity"], new["total_price"]) == (expected, 350000 * expected)
+    assert new["quote_version"] == 2 and new["quote_id"] != old["quote_id"]
+    assert card(ask(old["confirmation_message"]))["quote_id"] == new["quote_id"]
+    assert card(ask(new["confirmation_message"]))["quantity"] == expected
+
+
+@pytest.mark.parametrize("message", [
+    "Đổi thành 0", "Đổi thành -2", "Đổi số lượng thành 2.5", "Đổi thành 2,5 cái",
+    "Bớt 2 cái", "Giảm 3", "Thêm 0", "Thêm 999999999", "Thêm 2 cái và bớt 1 cái",
+    "Đổi số lượng thành 3 hoặc 4 cái", "Đổi thành 3 hay 4",
+])
+def test_invalid_quantity_requires_clarification(ask, message):
+    old = card(ask(INITIAL))
+    result = ask(message)
+    assert result["status"] == "need_more_info" and "quantity" in result["missing_fields"]
+    assert not result["ui_components"] and not ask(old["confirmation_message"])["ui_components"]
+
+
+@pytest.mark.parametrize("message", [
+    "Tôi chưa muốn đặt hàng", "Thôi không lấy nữa", "Thoi chi khong lay nua",
+    "Giá này hơi cao, chị chưa đặt đâu", "Không mua nữa, để tôi suy nghĩ thêm",
+    "Không xác nhận báo giá", "Hủy yêu cầu đặt hàng này giúp em",
+])
+def test_refusal_prevents_stale_confirmation(ask, message):
+    old = card(ask(INITIAL))
+    result = ask(message, context=VERIFIED)
+    assert result["entities"]["quote_status"] == "CANCELLED"
+    assert not result["ui_components"] and not result["tool_calls"]
+    stale = ask(old["confirmation_message"])
+    assert stale["status"] == "need_more_info" and not stale["ui_components"]
+
+
+@pytest.mark.parametrize("message", [
+    "Để tôi suy nghĩ thêm", "Để mình xem lại", "De minh xem them",
+    "Cho em cân nhắc", "Đừng hủy báo giá",
+])
+def test_defer_keeps_same_quote_without_confirming(ask, message):
+    quote = card(ask(INITIAL))
+    response = ask(message)
+    assert response["status"] == "need_more_info"
+    assert card(response) == quote
+    assert card(ask(quote["confirmation_message"]))["status"] == "DRAFT"
+
+
+def test_recover_quantity_and_respect_refusal_in_history(ask):
+    history = [{"role": "user", "content": text} for text in
+               (INITIAL, "Thêm 2 cái", "Để tôi suy nghĩ thêm")]
+    assert card(ask("Bớt 1", history=history))["quantity"] == 3
+    history.append({"role": "user", "content": "Tôi chưa muốn đặt hàng"})
+    assert "quantity" in ask("Báo giá mới", conversation="reset", history=history)["missing_fields"]
+
+
+def test_delta_without_base_asks_for_total(ask):
+    result = ask("Báo giá AO0839 màu trắng size M")
+    assert result["missing_fields"] == ["quantity"]
+    assert ask("Thêm 2 cái")["missing_fields"] == ["quantity"]
+
+
+def test_vietnamese_response_bytes_are_utf8():
+    with TestClient(create_app(mock_settings(sales_fixture_enabled=True))) as client:
+        response = client.post("/v1/ai/orchestrate", json=body(INITIAL))
+        assert response.status_code == 200
+        assert "Báo giá mẫu" in response.content.decode("utf-8")
+        assert "trắng" in response.json()["reply_text"]
 
 
 def test_verified_order_requires_quote_before_draft(ask):
