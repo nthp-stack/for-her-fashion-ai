@@ -28,22 +28,26 @@ $env:LLM_MODE = 'mock'
 Trong PowerShell khác, giữ cùng `conversation_id` khi gửi các lượt. Đổi mã yêu cầu ở mỗi lượt. Chạy đoạn sau trên cùng một tiến trình AI Service.
 
 ```powershell
+$conversationId = [guid]::NewGuid().ToString()
 function Send-QuoteTurn($message) {
   $body = @{
     request_id = [guid]::NewGuid().ToString()
-    conversation_id = 'task11-local-demo'
+    conversation_id = $conversationId
     message = $message
   } | ConvertTo-Json
-  Invoke-RestMethod -Uri 'http://127.0.0.1:8000/v1/ai/orchestrate' -Method Post `
+  $response = Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:8000/v1/ai/orchestrate' -Method Post `
     -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body))
+  [Text.Encoding]::UTF8.GetString($response.RawContentStream.ToArray()) | ConvertFrom-Json
 }
 $old = (Send-QuoteTurn 'Báo giá AO0839 màu trắng size M 2 cái').ui_components[0].data
-$latest = (Send-QuoteTurn 'Số lượng 4').ui_components[0].data
+$latest = (Send-QuoteTurn 'Đổi số lượng thành 4').ui_components[0].data
 Send-QuoteTurn $old.confirmation_message
 Send-QuoteTurn $latest.confirmation_message
 ```
 
 Báo giá đầu tiên là 700.000 đồng và báo giá cập nhật là 1.400.000 đồng. Xác nhận mã cũ trả yêu cầu kiểm tra lại báo giá mới. Xác nhận mã mới trả đơn nháp theo lựa chọn mới.
+
+**Tiếng Việt trên Windows.** API trả JSON dạng byte UTF-8. Windows PowerShell 5.1 có thể đọc sai dấu khi dùng `Invoke-RestMethod` với phản hồi `application/json` thiếu thông tin charset. Hàm trên gửi yêu cầu bằng UTF-8 và giải mã trực tiếp byte phản hồi trước khi đọc JSON. Dùng được trên PowerShell 5.1 và 7. Nếu lưu lệnh thành tệp `.ps1` để chạy bằng 5.1, chọn UTF-8 có BOM. Nếu chữ vẫn sai, đối chiếu `$latest.color` với `'trắng'` bằng `-eq` để phân biệt lỗi dữ liệu với lỗi hiển thị.
 
 Để thử chuyển sang biến thể hết hàng, chạy tiếp trong cùng cửa sổ PowerShell.
 
@@ -64,10 +68,39 @@ Màu đen size M trả `OUT_OF_STOCK`. Xác nhận lại mã cũ không tạo đ
 
 Trạng thái lưu trong bộ nhớ của một tiến trình AI Service và giới hạn 1.024 hội thoại. Khi khởi động lại hoặc phiên bị loại khỏi bộ nhớ, cần phát hành báo giá mới trước khi xác nhận. Lịch sử hội thoại có thể giúp điền lại lựa chọn. Quy tắc hết hạn theo thời gian đang chờ nhóm chốt. Báo giá mẫu và đơn nháp phục vụ kiểm thử với fixture.
 
+## Đổi số lượng, từ chối và trì hoãn
+
+Thử từng dòng từ một báo giá riêng cho 2 áo AO0839 trắng size M, đơn giá 350.000 đồng. Giữ nguyên mã hội thoại trong mỗi tình huống.
+
+| Tin nhắn | Kết quả cần kiểm tra |
+|---|---|
+| Đổi số lượng thành 4 / Doi so luong thanh 4 / Tăng lên 4 | 4 áo, 1.400.000 đồng |
+| Thêm 2 cái nữa / Bớt 1 cái | Lần lượt 4 áo hoặc 1 áo nếu bắt đầu từ 2 áo |
+| Đổi thành 0 / Bớt 3 cái / Đổi thành 2,5 | Hỏi lại số lượng, mã cũ mất hiệu lực |
+| Tôi chưa muốn đặt hàng / Thôi không lấy nữa | Trả `entities.quote_status = CANCELLED`. Gửi lại mã cũ không tạo đơn nháp |
+| Để tôi suy nghĩ thêm / Để mình xem lại | Giữ nguyên mã và phiên bản đang chờ. Chỉ tạo nháp khi khách xác nhận đúng mã sau đó |
+
+Yêu cầu cộng hoặc trừ cần có số lượng gốc của cùng sản phẩm. Nếu chưa có số gốc, hãy nhập tổng số lượng mong muốn. Khi khôi phục từ lịch sử, dịch vụ tính lại lựa chọn từ lượt của khách. Lịch sử không cấp quyền xác nhận đơn.
+
+## Hướng nghiên cứu tiếng Việt cho giai đoạn tiếp theo
+
+Hàm `normalize()` đã chuyển chữ thường, bỏ dấu, đổi đ thành d và thu gọn khoảng trắng. Bản hiện tại xử lý được “doi so luong thanh 4”. Các ví dụ dưới đây dành cho đợt đánh giá tiếp theo, chưa được hỗ trợ đầy đủ.
+
+| Câu thử | Diễn giải cần kiểm chứng | Rủi ro cần kiểm soát |
+|---|---|---|
+| doi sl thanh 4 | Đổi số lượng thành 4 | Chỉ mở rộng “sl” trong ngữ cảnh số lượng |
+| thui k lay nua / ko dat nua | Từ chối | Không bỏ sót từ phủ định hoặc nhầm “k” trong giá 350k |
+| de mik suy nghi them | Trì hoãn | Không cộng số lượng vì có chữ “thêm” |
+| doi so luong thnah 4 | Đổi số lượng thành 4 | Chỉ sửa từ nối, giữ nguyên số |
+
+Đánh giá trước trên tập câu có nhãn về ý định, số lượng sau cập nhật và hiệu lực mã cũ. So sánh lần lượt bộ luật hiện tại, từ điển viết tắt theo ngữ cảnh và đối sánh gần đúng trên từ thông thường. Tách riêng tập câu chưa dùng để chỉnh luật. Đo tỷ lệ đúng ý định, đúng số lượng, số lần hủy nhầm và tạo nháp nhầm. Bất kỳ ca tạo nháp sai nào cũng phải được xử lý trước khi áp dụng.
+
+Giữ nguyên mã sản phẩm, SKU, mã báo giá, giá, số lượng và size. Khi có nhiều cách hiểu, hỏi lại khách. Nếu thử LLM, chỉ dùng để đề xuất ý định. Việc tính tiền và xác nhận mã mới nhất vẫn do dịch vụ kiểm tra.
+
 ## Kiểm thử
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q tests/test_task11_quotation_order.py
+.\.venv\Scripts\python.exe -m pytest -q tests/test_task11_quotation_order.py tests/test_task_11.py
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
