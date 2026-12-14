@@ -16,6 +16,8 @@ from dataclasses import dataclass
 from app import guard
 from app.config import Settings
 from app.llm import LLMClient, LLMContextTooLong, LLMUnavailable
+from app.modules.quotation_order.service import QUOTATION_FIXTURE, QuotationOrder
+from app.modules.sales_assistant.catalog import Catalog
 from app.modules.sales_assistant import prompt as sales_prompt
 from app.modules.sales_assistant.service import OCCASION_NOTE, SalesAssistant, search_reply
 from app.nlu import analyze
@@ -50,6 +52,7 @@ class Orchestrator:
         self.llm = llm
         self.masker = masker if masker is not None else RegexPIIMasker()
         self.sales = sales
+        self.quotation = QuotationOrder(Catalog(QUOTATION_FIXTURE)) if sales is not None else None
 
     # ------------------------------------------------------------ public ---
     async def handle(self, req: OrchestrateRequest) -> OrchestrateResponse:
@@ -69,8 +72,18 @@ class Orchestrator:
             ent["product_code"] = ctx.product.code
 
         resp = None
-        if self.sales and message and not ctx.has_verified_data() and nlu.intent not in NO_LLM_INTENTS:
-            resp = self.sales.respond(message, history, nlu.intent, ent, nlu.invalid)
+        if self.sales and message and nlu.intent not in NO_LLM_INTENTS:
+            # Verified context must not bypass a pending fixture quote or its edits.
+            if self.quotation:
+                resp = self.quotation.respond(req.conversation_id, message, history)
+            if resp is None and not ctx.has_verified_data():
+                resp = self.sales.respond(message, history, nlu.intent, ent, nlu.invalid)
+            if resp is None and self.quotation and nlu.intent == Intent.order:
+                # Never fall through to the legacy propose_draft_order tool in fixture mode.
+                resp = OrchestrateResponse(
+                    reply_text="Chị gửi yêu cầu báo giá và xác nhận báo giá mới nhất để tạo đơn nháp ạ.",
+                    intent=Intent.order, status=Status.need_more_info, entities=ent,
+                )
             if resp is not None:
                 nlu.intent = resp.intent
                 ent = resp.entities

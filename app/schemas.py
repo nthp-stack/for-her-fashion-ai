@@ -150,7 +150,7 @@ class ToolCall(BaseModel):
 
 class UIComponent(BaseModel):
     type: Literal["product_card", "size_result", "measurement_form", "order_confirmation",
-                  "policy_source", "handoff_button", "quick_replies"]
+                  "policy_source", "handoff_button", "quick_replies", "quotation_card"]
     data: dict[str, Any] = Field(default_factory=dict)
 
 
