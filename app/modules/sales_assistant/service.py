@@ -25,6 +25,9 @@ OCCASION_PRODUCT_TERMS = {"ao", "chan", "dam", "quan", "vay"}
 PROMOTION = re.compile(
     r"\b(?:khuyen\s*ma[iy]|uu dai|giam gia|coupon|voucher|ma giam|ma uu dai)\b"
 )
+EXCHANGE_POLICY_REQUEST = re.compile(
+    r"\b(?:doi hang|doi tra|tra hang|hoan tien|doi size|doi san pham)\b"
+)
 SEARCH_ACTION = re.compile(r"\b(?:tim|goi y|cho (?:minh|chi|em) xem|tu van)\b")
 SIZE_ADVICE_REQUEST = re.compile(r"\b(?:tu van|chon|mac) (?:size|sz|kich co)\b")
 REFERENCE = re.compile(r"\b(?:mau (?:nay|do)|chiec (?:nay|do)|con|the|bao nhieu|gia sao|mau gi|size gi)\b")
@@ -92,8 +95,19 @@ class SalesAssistant:
             return _reply("Dạ, bản thử nghiệm hỗ trợ tra cứu và tư vấn sản phẩm. "
                           "Chị có thể liên hệ cửa hàng để đặt hàng hoặc thanh toán ạ.", intent)
         if intent == Intent.policy_faq:
-            return _reply("Dạ, em chưa có nguồn chính sách đã xác nhận cho yêu cầu này. "
-                          "Chị có thể liên hệ cửa hàng để kiểm tra ạ.", intent)
+            policy = self.catalog.exchange_policy
+            if policy and EXCHANGE_POLICY_REQUEST.search(text):
+                return _reply(
+                    "Dạ, theo thông tin chính sách trong dữ liệu sản phẩm của For Her: "
+                    f"{policy} "
+                    "Chị có thể liên hệ cửa hàng để xác nhận điều kiện áp dụng ạ.",
+                    intent,
+                )
+            return _reply(
+                "Dạ, hiện tại em chưa có nguồn chính sách đã xác nhận về nội dung này trong dữ liệu mẫu. "
+                "Chị có thể liên hệ cửa hàng để kiểm tra ạ.",
+                intent,
+            )
         if COMPARE.search(text):
             return self._compare(codes)
         follow_up = REFERENCE.search(text) or text.startswith(("mau ", "size ", "sz "))
@@ -215,6 +229,62 @@ class SalesAssistant:
             details.append(f"Chất liệu theo mô tả mẫu: {product.material.rstrip('.')}.")
         elif "chat lieu" in text:
             details.append("Dữ liệu mẫu chưa có thông tin chất liệu đã xác minh.")
+                    # Chỉ đọc thông số có ghi trong dòng bảng size tham khảo.
+        description = product.description or ""
+        spec_match = re.search(
+            r"(?im)^\s*[-–•]?\s*bảng size tham khảo\s*:\s*(.+)$",
+            description,
+        )
+
+        if spec_match:
+            spec_text = normalize(spec_match.group(1))
+
+            spec_fields = {
+                "Vòng 1": (
+                    r"\bvong\s*1\s*[:\-]?\s*(\d+(?:[.,]\d+)?)\s*cm",
+                    r"\bvong\s*1\b|\bvong nguc\b",
+                ),
+                "Vòng 2": (
+                    r"\bvong\s*2\s*[:\-]?\s*(\d+(?:[.,]\d+)?)\s*cm",
+                    r"\bvong\s*2\b|\bvong eo\b",
+                ),
+                "Vòng 3": (
+                    r"\bvong\s*3\s*[:\-]?\s*(\d+(?:[.,]\d+)?)\s*cm",
+                    r"\bvong\s*3\b|\bvong mong\b",
+                ),
+                "Chiều dài": (
+                    r"\bdai\s*[:\-]?\s*(\d+(?:[.,]\d+)?)\s*cm",
+                    r"\bdai\b|\bchieu dai\b",
+                ),
+                "Tay áo": (
+                    r"\btay\s*[:\-]?\s*(\d+(?:[.,]\d+)?)\s*cm",
+                    r"\btay ao\b|\btay\b",
+                ),
+                "Bắp tay": (
+                    r"\bbap tay\s*[:\-]?\s*(\d+(?:[.,]\d+)?)\s*cm",
+                    r"\bbap tay\b",
+                ),
+            }
+
+            show_all = bool(re.search(r"\b(thong so|kich thuoc)\b", text))
+            found_specs = []
+
+            for label, (value_pattern, question_pattern) in spec_fields.items():
+                if not show_all and not re.search(question_pattern, text):
+                    continue
+
+                value_match = re.search(value_pattern, spec_text)
+                if value_match:
+                    found_specs.append(
+                        f"{label}: {value_match.group(1)} cm"
+                    )
+
+            if found_specs:
+                details.append(
+                    "Thông số tham khảo theo mô tả sản phẩm: "
+                    + ", ".join(found_specs)
+                    + "."
+                )
         if colors:
             details.append(f"Màu được ghi nhận: {colors}.")
         if sizes:
@@ -251,8 +321,7 @@ class SalesAssistant:
         names = [product.name for product, _ in resolved]
         if names[0] != names[1]:
             details.append(f"Tên mẫu: {codes[0]} là {names[0]}; {codes[1]} là {names[1]}")
-        if prices[0] != prices[1]:
-            details.append(f"Giá: {codes[0]} {_price(prices[0])}; {codes[1]} {_price(prices[1])}")
+            details.append(f"Giá: {codes[0]} {_price(prices[0])}; " f"{codes[1]} {_price(prices[1])}")
         selected_variants = [([variant] if variant else list(product.variants))
                              for product, variant in resolved]
         colors = [", ".join(dict.fromkeys(v.color for v in variants if v.color)) or "chưa có dữ liệu"

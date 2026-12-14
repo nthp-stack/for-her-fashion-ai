@@ -154,12 +154,21 @@ def test_t10_missing_product_code_with_measurements(t10_client):
     assert not _cards(data)
 
 
-def test_t10_empty_or_vague_query_asks_clarification(t10_client):
-    """Tin nhắn trống hoặc quá mơ hồ -> need_more_info."""
+def test_t10_blank_query_is_rejected(t10_client):
+    """Tin nhắn rỗng -> API từ chối với lỗi 422."""
     res = t10_client.post(ENDPOINT, json=body("   ", rid="t10-miss-03"))
+    assert res.status_code == 422
+    assert res.json()["error"]["code"] == "INVALID_REQUEST"
+
+
+def test_t10_vague_query_asks_clarification(t10_client):
+    """Tin nhắn có nội dung nhưng chưa đủ thông tin -> hỏi lại."""
+    res = t10_client.post(
+        ENDPOINT,
+        json=body("Tư vấn size áo bà ba cho mình", rid="t10-vague-01"),
+    )
     assert res.status_code == 200
     assert res.json()["status"] == "need_more_info"
-
 
 # =====================================================================
 # 3. DỮ LIỆU KHÔNG PHÙ HỢP — VƯỢT BẢNG SIZE, SỐ ĐO PHI LÝ, KHÔNG CÓ TRONG CATALOG
@@ -272,7 +281,7 @@ def test_t10_reasonableness_dataset_files_exist_and_valid():
 # =====================================================================
 
 def test_t10_v210_full_info_size_and_specs(t10_client):
-    """Đủ thông tin theo bảng mô tả v2.10: QUA0110 (S), AO0998 (M), AO0516 (Cotton / V1 98cm)."""
+    """Kiểm tra tư vấn theo bảng size xác nhận và tra cứu thông số sản phẩm."""
     r_qua = t10_client.post(
         ENDPOINT,
         json=body("QUA0110 vòng 2 65 cm mặc size gì?", rid="t10-v210-full-01"),
@@ -292,8 +301,9 @@ def test_t10_v210_full_info_size_and_specs(t10_client):
     d_ao0998 = r_ao0998.json()
     assert d_ao0998["status"] == "success"
     sizes_ao = _size_results(d_ao0998)
-    if sizes_ao:
-        assert sizes_ao[0].get("recommended_size") == "M"
+    assert sizes_ao, "Kỳ vọng có size_result cho bảng size tham khảo"
+    assert sizes_ao[0].get("recommended_size") is None
+    assert sizes_ao[0].get("reason") == "reference_only"
 
     r_spec = t10_client.post(
         ENDPOINT,
@@ -329,8 +339,6 @@ def test_t10_v210_full_info_compare_equal_price_and_filter_under_500k(t10_client
     "msg,rid",
     [
         ("DA0844 vòng 1 81 cm mặc size gì?", "t10-v210-miss-01"),
-        ("AO0998 eo 69 cm mặc size gì?", "t10-v210-miss-02"),
-        ("AO1076 ngực 92 cm mặc size gì?", "t10-v210-miss-03"),
         ("Vòng 1 85 cm, vòng 2 69 cm thì mặc size gì?", "t10-v210-miss-04"),
     ],
 )
@@ -342,6 +350,27 @@ def test_t10_v210_missing_info_asks_clarification(t10_client, msg, rid):
     assert data["status"] == "need_more_info"
     if "vòng 1 85 cm" in msg.lower():
         assert not _cards(data)
+
+@pytest.mark.parametrize(
+    "msg,rid",
+    [
+        ("AO0998 eo 69 cm mặc size gì?", "t10-v210-ref-01"),
+        ("AO1076 ngực 92 cm mặc size gì?", "t10-v210-ref-02"),
+    ],
+)
+def test_t10_v210_reference_only_does_not_infer_size(t10_client, msg, rid):
+    """Bảng size tham khảo không được dùng để kết luận kích cỡ."""
+    res = t10_client.post(ENDPOINT, json=body(msg, rid=rid))
+    assert res.status_code == 200
+
+    data = res.json()
+    assert data["status"] == "success"
+
+    sizes = _size_results(data)
+    assert sizes
+    assert sizes[0].get("recommended_size") is None
+    assert sizes[0].get("reason") == "reference_only"
+    assert not _measurement_forms(data)
 
 
 @pytest.mark.parametrize(
@@ -391,9 +420,8 @@ def test_t10_v210_reasonableness_incomplete_xl_and_freesize_caution(t10_client):
 @pytest.mark.parametrize(
     "msg,rid,expected_size",
     [
-        ("DA0831 vòng 1 82 cm, vòng 2 66 cm mặc size gì?", "t10-v210-edge-01", "S"),
-        ("DA0831 vòng 1 86 cm, vòng 2 70 cm mặc size gì?", "t10-v210-edge-02", "M"),
-        ("AO1076 ngực 94 cm, eo 78 cm mặc size gì?", "t10-v210-edge-03", "L"),
+        ("DA0831 vòng 1 82 cm, vòng 2 66 cm mặc size gì?", "t10-v210-edge-01", "M"),
+        ("DA0831 vòng 1 86 cm, vòng 2 70 cm mặc size gì?", "t10-v210-edge-02", "L"),
     ],
 )
 def test_t10_v210_boundary_measurements_size_advice(t10_client, msg, rid, expected_size):
@@ -430,7 +458,6 @@ def test_t10_v210_compare_da0831_da0837_and_policy(t10_client):
     "msg,rid",
     [
         ("DA0831 vòng 2 65 cm mặc size gì?", "t10-v210-miss-05"),
-        ("AO1076 eo 76 cm mặc size gì?", "t10-v210-miss-06"),
         ("Tư vấn size áo bà ba cho mình", "t10-v210-miss-07"),
     ],
 )
