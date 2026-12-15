@@ -1,0 +1,4 @@
+NAME                      IMAGE                   COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+for-her-fashion-ai-ai-1   for-her-fashion-ai-ai   "python -m uvicorn a…"   ai        21 minutes ago   Up 14 minutes (healthy)   127.0.0.1:8000->8000/tcp
+CONTAINER                 REPOSITORY              TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+for-her-fashion-ai-ai-1   for-her-fashion-ai-ai   latest              linux/amd64         4e981ba1a27d        205MB               21 minutes ago
