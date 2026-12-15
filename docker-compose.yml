@@ -2,7 +2,10 @@ services:
   ai:
     build: .
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${AI_HOST_PORT:-8000}:8000"
     env_file:
       - path: .env
         required: false
+    environment:
+      LLM_MODE: "${LLM_MODE:-mock}"
+      SALES_FIXTURE_ENABLED: "${SALES_FIXTURE_ENABLED:-false}"

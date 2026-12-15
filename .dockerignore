@@ -1,5 +1,14 @@
-.git
-.env*
-.venv
-**/__pycache__
-.pytest_cache
+# Only the runtime source, dependencies and two sample catalogs enter the build.
+**
+!requirements.txt
+!app/
+app/**
+!app/**/*.py
+!data/
+data/**
+!data/forher_dataset_v2.10.json
+!data/ForHer_AI_Quotation_Order_Assistant_v2.11.1.json
+
+**/.env*
+**/.venv*
+**/__pycache__/
