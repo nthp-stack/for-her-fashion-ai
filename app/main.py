@@ -23,6 +23,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import Settings
 from app.llm import LLMClient
+from app.modules.sales_assistant.service import SalesAssistant
 from app.pii import PIIMasker, RegexPIIMasker
 from app.pipeline import Orchestrator
 from app.prompts import PROMPT_VERSION
@@ -115,10 +116,11 @@ def create_app(settings: Settings | None = None, masker: PIIMasker | None = None
     @asynccontextmanager
     async def lifespan(service: FastAPI):
         service.state.settings = settings if settings is not None else Settings()
+        sales = SalesAssistant.from_fixture() if service.state.settings.sales_fixture_enabled else None
         async with httpx.AsyncClient(timeout=None) as client:
             service.state.client = client
             service.state.orchestrator = Orchestrator(
-                service.state.settings, LLMClient(service.state.settings, client), pii_masker)
+                service.state.settings, LLMClient(service.state.settings, client), pii_masker, sales)
             yield
 
     service = FastAPI(title="For Her Fashion AI Service", version="0.8.1", lifespan=lifespan)

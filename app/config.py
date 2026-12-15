@@ -47,6 +47,9 @@ class Settings(BaseSettings):
     cb_open_seconds: float = Field(default=30, gt=0)
     disconnect_poll_seconds: float = Field(default=0.1, gt=0, le=2)
 
+    # Task 9: dữ liệu mẫu chỉ bật chủ động trong môi trường PoC.
+    sales_fixture_enabled: bool = False
+
     @property
     def has_fallback(self) -> bool:
         return bool(self.llm_fallback_base_url and self.llm_fallback_model.strip())

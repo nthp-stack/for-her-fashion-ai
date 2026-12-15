@@ -1,0 +1,170 @@
+[
+  {
+    "file": "mockups/png/375-initial.png",
+    "pixelWidth": 375,
+    "pixelHeight": 812,
+    "viewportWidth": 375,
+    "viewportHeight": 812,
+    "sha256": "2eb4c2b28c9fece0dfbf06bd5dc084bfcc35b79f95c9052acd9eee3f352b61fa"
+  },
+  {
+    "file": "mockups/png/375-products.png",
+    "pixelWidth": 375,
+    "pixelHeight": 812,
+    "viewportWidth": 375,
+    "viewportHeight": 812,
+    "sha256": "cd4fa9bb334657e4080ddb382efcab975689dd8d50c488b386d9d687cd941d8c"
+  },
+  {
+    "file": "mockups/png/375-loading.png",
+    "pixelWidth": 375,
+    "pixelHeight": 812,
+    "viewportWidth": 375,
+    "viewportHeight": 812,
+    "sha256": "3d3d9cb9536143bafb2ad9e3ba001c530b30b0e08acefa157999856845d32b5d"
+  },
+  {
+    "file": "mockups/png/375-empty.png",
+    "pixelWidth": 375,
+    "pixelHeight": 812,
+    "viewportWidth": 375,
+    "viewportHeight": 812,
+    "sha256": "a575abd0ffe129d63c08f742460a950cd3810272d12ebb4aa2d7bf77434fc1b2"
+  },
+  {
+    "file": "mockups/png/375-error.png",
+    "pixelWidth": 375,
+    "pixelHeight": 812,
+    "viewportWidth": 375,
+    "viewportHeight": 812,
+    "sha256": "bc64dbdd58e396591c53b754aa49540ada8e7189b40149f37396120cdf7d786b"
+  },
+  {
+    "file": "mockups/png/375-clarify.png",
+    "pixelWidth": 375,
+    "pixelHeight": 812,
+    "viewportWidth": 375,
+    "viewportHeight": 812,
+    "sha256": "9967caabeeffe8aa7703377cb7d8a84b2a12e9097812a8e79a165e8bdac8ea74"
+  },
+  {
+    "file": "mockups/png/375-missing.png",
+    "pixelWidth": 375,
+    "pixelHeight": 812,
+    "viewportWidth": 375,
+    "viewportHeight": 812,
+    "sha256": "79d73759af7672a406abba8fb8a6abd43eb67b573fe298c34f8cf56c370f66d7"
+  },
+  {
+    "file": "mockups/png/768-initial.png",
+    "pixelWidth": 768,
+    "pixelHeight": 1032,
+    "viewportWidth": 768,
+    "viewportHeight": 1024,
+    "sha256": "ec9bc42629c9c294887a264ca76bbcb007ba60284c8ef294af2d5b674340be87"
+  },
+  {
+    "file": "mockups/png/768-products.png",
+    "pixelWidth": 768,
+    "pixelHeight": 1032,
+    "viewportWidth": 768,
+    "viewportHeight": 1024,
+    "sha256": "d4ba8b2691061b39dbaf302703d49d5fa769457d87037ce0a53d1f80ed747b43"
+  },
+  {
+    "file": "mockups/png/768-loading.png",
+    "pixelWidth": 768,
+    "pixelHeight": 1032,
+    "viewportWidth": 768,
+    "viewportHeight": 1024,
+    "sha256": "7b59f72c85c884e9ae99cdbbf5f5631d5607b80c1c7c354cd2e6d137d590a8cf"
+  },
+  {
+    "file": "mockups/png/768-empty.png",
+    "pixelWidth": 768,
+    "pixelHeight": 1032,
+    "viewportWidth": 768,
+    "viewportHeight": 1024,
+    "sha256": "7dd4a02c101107d27e12a9addf84ef04992f2ea00e76d9bd9e3c7dfca30975ab"
+  },
+  {
+    "file": "mockups/png/768-error.png",
+    "pixelWidth": 768,
+    "pixelHeight": 1032,
+    "viewportWidth": 768,
+    "viewportHeight": 1024,
+    "sha256": "1d40184f354b7da64c7c8d91b255b76c1995f0ec375a89408a0ebfad6c8d22ca"
+  },
+  {
+    "file": "mockups/png/768-clarify.png",
+    "pixelWidth": 768,
+    "pixelHeight": 1032,
+    "viewportWidth": 768,
+    "viewportHeight": 1024,
+    "sha256": "79e1034a56a2b3999401f9e04ec30dc16740e87fabfcfd5780a325e7d1d96c27"
+  },
+  {
+    "file": "mockups/png/768-missing.png",
+    "pixelWidth": 768,
+    "pixelHeight": 1032,
+    "viewportWidth": 768,
+    "viewportHeight": 1024,
+    "sha256": "fb32f6a966225b567b6fb01d441af2ca708cde0de280f95fe38c59fd2c35ce1d"
+  },
+  {
+    "file": "mockups/png/1440-initial.png",
+    "pixelWidth": 1440,
+    "pixelHeight": 1002,
+    "viewportWidth": 1440,
+    "viewportHeight": 1000,
+    "sha256": "529f8c0aee74fc594dbe9ad388bc116380efdd1d2edf7e64ad0b34c762bfb01f"
+  },
+  {
+    "file": "mockups/png/1440-products.png",
+    "pixelWidth": 1440,
+    "pixelHeight": 1027,
+    "viewportWidth": 1440,
+    "viewportHeight": 1000,
+    "sha256": "de7cb0c2f1374dd54422cd2ab5a985336869c018abf75361403a641986ca3eca"
+  },
+  {
+    "file": "mockups/png/1440-loading.png",
+    "pixelWidth": 1440,
+    "pixelHeight": 1002,
+    "viewportWidth": 1440,
+    "viewportHeight": 1000,
+    "sha256": "194202f92ce2c20b4fba98b1a5fc67a9754095d404f0d8f6af2aa7c6da56d4b2"
+  },
+  {
+    "file": "mockups/png/1440-empty.png",
+    "pixelWidth": 1440,
+    "pixelHeight": 1027,
+    "viewportWidth": 1440,
+    "viewportHeight": 1000,
+    "sha256": "abfe5a4fd36312dce84c27243f93f1ac6b7d2cb0d2991731da34a7272f455d57"
+  },
+  {
+    "file": "mockups/png/1440-error.png",
+    "pixelWidth": 1440,
+    "pixelHeight": 1027,
+    "viewportWidth": 1440,
+    "viewportHeight": 1000,
+    "sha256": "389ecc98184c1b2bb24e050f4503e0c245733071b195b6ee76337059573220f1"
+  },
+  {
+    "file": "mockups/png/1440-clarify.png",
+    "pixelWidth": 1440,
+    "pixelHeight": 1027,
+    "viewportWidth": 1440,
+    "viewportHeight": 1000,
+    "sha256": "12658ec355ddc1352208aa7005ab2d0fb357e21be5ba89f6e11a8d0eae36ba3f"
+  },
+  {
+    "file": "mockups/png/1440-missing.png",
+    "pixelWidth": 1440,
+    "pixelHeight": 1027,
+    "viewportWidth": 1440,
+    "viewportHeight": 1000,
+    "sha256": "24126fc588f522d2e8747238a76bfa987e96949b53cea038823f30445ee714af"
+  }
+]
