@@ -218,15 +218,67 @@ class SizeConsultant:
                           "Chị có thể nhờ nhân viên đối chiếu ạ.", entities=entities, cards=[
                               UIComponent(type="size_result", data={**base, "recommended_size": None,
                                                                     "reason": "no_matching_row"})])
-        source = " (bảng dùng chung của danh mục)" if product.chart_source == "category" else ""
-        text = (f"Dạ, bảng số đo tham khảo của {product.code}{source}: {summary}. "
-                "Đây là thông số tham khảo, dữ liệu chưa có quy tắc xác nhận để em kết luận size vừa cơ thể. ")
+         # Ước lượng riêng từ bảng tham khảo.
+        limits = limits_by_size(rows)
+        required = set().union(*(values.keys() for values in limits.values()))
+        estimated_size = None
+        alternative_sizes = []
+
+        # Chỉ ước lượng khi có đủ số đo cần thiết và không có số đo lỗi.
+        if required and not check.invalid and required.issubset(check.measures):
+            candidates = [
+                size for size, size_limits in limits.items()
+                if size_limits
+                and all(
+                    check.measures[key] <= maximum
+                    for key, maximum in size_limits.items()
+                )
+            ]
+
+            if candidates:
+                estimated_size = candidates[0]
+                alternative_sizes = candidates[1:]
+
+        source = (
+            " (bảng dùng chung của danh mục)"
+            if product.chart_source == "category" else ""
+        )
+
+        text = (
+            f"Dạ, bảng số đo tham khảo của {product.code}{source}: {summary}. "
+        )
+
         if check.invalid:
             text += _invalid_text(check.invalid).capitalize() + " "
-        text += "Chị có thể nhờ nhân viên đối chiếu độ vừa thực tế ạ."
-        return _reply(text, entities=entities, cards=[UIComponent(type="size_result", data={
-            **base, "recommended_size": None, "reason": "reference_only", "show_size_chart": True,
-            "size_chart": rows})])
+
+        if estimated_size:
+            text += (
+                f"Dựa trên số đo chị cung cấp, em ước lượng chị có thể tham khảo "
+                f"size {estimated_size}"
+            )
+            if alternative_sizes:
+                text += f", hoặc size {', '.join(alternative_sizes)} nếu muốn rộng hơn"
+            text += ". "
+        else:
+            text += "Hiện em chưa đủ dữ liệu phù hợp để ước lượng size. "
+
+        text += (
+            "Đây chỉ là ước lượng theo bảng tham khảo, chưa phải size được xác nhận "
+            "vừa cơ thể. Chị có thể nhờ nhân viên đối chiếu độ vừa thực tế ạ."
+        )
+
+        return _reply(text, entities=entities, cards=[
+            UIComponent(type="size_result", data={
+                **base,
+                "recommended_size": None,
+                "estimated_size": estimated_size,
+                "alternative_sizes": alternative_sizes,
+                "estimation_status": "unconfirmed" if estimated_size else None,
+                "reason": "reference_only",
+                "show_size_chart": True,
+                "size_chart": rows
+            })
+        ])
 
     @staticmethod
     def _measure_text(measures: dict) -> str:
