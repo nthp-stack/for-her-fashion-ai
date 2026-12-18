@@ -1,5 +1,7 @@
 # TASK 12 – Rà soát và ánh xạ dữ liệu AI Service với Backend
 
+**Phụ trách triển khai:** Ngô Hoàng Thức
+**Hỗ trợ:** Dương Minh Tài
 **Nguồn rà soát:** `ForHer_AI_Quotation_Order_Assistant_v2.11.1.json`  
 **Phạm vi:** Đối chiếu cấu trúc dữ liệu mẫu đang dùng trong AI Service với nhóm dữ liệu dự kiến nhận từ Backend. Đây là tài liệu mapping phục vụ trao đổi và tích hợp.
 
