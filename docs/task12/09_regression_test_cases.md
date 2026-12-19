@@ -26,3 +26,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **TC_1210_07** | Đối chiếu Local vs. Docker | So sánh kết quả test, status code, output API, encoding | Không lệch nghiệp vụ; ghi rõ giới hạn image & encoding | **Pass (có ghi nhận)** — lập `ENV-1210-01`, `PKG-1210-01/02/03` |
 | **TC_1210_08** | Lỗi sau đóng gói | Rà `Dockerfile` (`python:3.12-slim`, `USER 10001`), `docker-compose.yml`, `data/`, UTF-8 | Ghi nhận rõ lỗi và chuyển người xử lý | **Pass** — bàn giao danh sách lỗi cho Trần Hữu Lợi |
+
+
+
+
