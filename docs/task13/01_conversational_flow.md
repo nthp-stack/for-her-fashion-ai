@@ -41,7 +41,7 @@ Xử lý ngôn ngữ tự nhiên đầu vào.
 
 Nhiệm vụ:
 - Nhận diện ý định của khách hàng.
-- Trích xuất mã sản phẩm, loại sản phẩm, màu sắc, size, số lượng và số đo.
+- Trích xuất mã sản phẩm, loại sản phẩm, màu sắc, size_code, số lượng và số đo.
 - Hỗ trợ xử lý cách viết không dấu, viết tắt và một số lỗi chính tả.
 - Kết hợp thông tin từ lịch sử hội thoại khi phù hợp.
 
@@ -86,17 +86,17 @@ Nhiệm vụ:
 Hai thành phần có vai trò khác nhau:
 
 Conversation Context:
-- Lưu thông tin tạm thời trong phiên trò chuyện.
+- Lưu thông tin tạm thời theo conversation_id trong phiên trò chuyện.
 - Theo dõi intent hiện tại.
 - Ghi nhận sản phẩm đang được tư vấn.
-- Ghi nhận thông tin màu sắc, size, số lượng.
+- Ghi nhận thông tin màu sắc, size_code, số lượng.
 - Theo dõi thông tin còn thiếu và trạng thái báo giá, đơn hàng nháp.
 
 CRM Lite:
 - Lưu thông tin cơ bản của khách hàng.
 - Lưu nhu cầu và sở thích đã được xác nhận.
 - Lưu lịch sử tương tác.
-- Liên kết khách hàng với các phiên hội thoại.
+- Liên kết khách hàng với các phiên hội thoại thông qua customer_id và conversation_id.
 - Hỗ trợ truy xuất thông tin trong những lần tương tác tiếp theo.
 
 CRM Lite trong Task 13 chỉ phục vụ thử nghiệm và hỗ trợ nghiệp vụ AI, chưa thay thế hệ thống CRM chính thức.
@@ -108,11 +108,11 @@ Luồng xử lý dự kiến:
 1. Khách hàng gửi tin nhắn.
 2. AI Service tiếp nhận yêu cầu.
 3. NLU phân tích intent và trích xuất entity.
-4. Conversation Context bổ sung thông tin từ phiên hiện tại nếu phù hợp.
+4. Conversation Context sử dụng conversation_id để truy xuất và bổ sung thông tin từ các lượt hội thoại trước đó nếu phù hợp.
 5. Orchestrator xác định module nghiệp vụ cần xử lý.
 6. Module tương ứng thực hiện nghiệp vụ.
 7. Kiểm tra kết quả và các thông tin còn thiếu.
-8. Cập nhật Conversation Context và CRM Lite khi có thông tin phù hợp.
+8. Cập nhật Conversation Context và CRM Lite khi có thông tin phù hợp, đồng thời phân biệt dữ liệu tạm thời của phiên hội thoại với dữ liệu khách hàng được lưu trữ lâu dài.
 9. Trả kết quả về cho khách hàng.
 10. Tiếp tục tiếp nhận yêu cầu tiếp theo trong cùng phiên hội thoại.
 
@@ -201,7 +201,11 @@ AI: Dạ chị cho em xin số đo vòng ngực và vòng eo để em kiểm tra
 
 Khách hàng: Ngực 85, eo 69.
 
+Hệ thống: Kiểm tra bảng size đã xác nhận của mẫu AO0839 và đối chiếu số đo khách hàng với quy tắc tư vấn tương ứng.
+
 AI: Dạ, theo bảng size đã xác nhận của mẫu AO0839, size phù hợp với chị là size M ạ.
+
+Lưu ý: Size M trong ví dụ chỉ là kết quả minh họa khi bảng size và quy tắc tư vấn thực tế xác nhận phù hợp. Nếu dữ liệu không đủ điều kiện kết luận, hệ thống cần hỏi thêm hoặc chuyển nhân viên hỗ trợ.
 
 Quy tắc:
 - Không tự suy đoán size khi thiếu dữ liệu.
@@ -305,22 +309,21 @@ Hệ thống phải sử dụng màu đen trong báo giá mới, không tiếp t
 
 ### 6.1. Thông tin cần theo dõi
 
-Conversation Context cần hỗ trợ lưu các thông tin:
+Conversation Context cần hỗ trợ lưu và quản lý các thông tin sau:
 
-- **session_id**: Mã phiên hội thoại.
-- **customer_id**: Mã khách hàng nếu đã xác định.
-- **current_intent**: Nhu cầu hiện tại.
-- **product_code**: Mã sản phẩm đang được tư vấn.
-- **color**: Màu sắc.
-- **size**: Size.
-- **quantity**: Số lượng.
-- **measurements**: Thông tin số đo.
-- **missing_fields**: Các thông tin còn thiếu.
-- **quote_id**: Mã báo giá hiện tại.
-- **draft_order_id**: Mã đơn hàng nháp nếu có.
-- **conversation_history**: Lịch sử hội thoại phù hợp.
-
-Lưu ý về tên field: `quote_id` là tên đề xuất thống nhất trong tài liệu Task 13.3. Trước khi triển khai, cần đối chiếu với code hiện tại và thống nhất một tên field duy nhất để tránh lệch dữ liệu khi mapping giữa các module. Ưu tiên tái sử dụng tên field đã có trong code nếu phù hợp.
+- conversation_id: Mã phiên hội thoại, dùng để liên kết các lượt trao đổi trong cùng một cuộc hội thoại.
+- customer_id: Mã khách hàng nếu đã xác định.
+- current_intent: Nhu cầu hiện tại của khách hàng.
+- product_code: Mã sản phẩm đang được tư vấn. Khi mapping với dữ liệu Backend cần xác định tương ứng với mã sản phẩm hoặc mã biến thể.
+- color: Màu sắc khách hàng lựa chọn.
+- size_code: Mã size khách hàng lựa chọn hoặc đã được tư vấn.
+- quantity: Số lượng sản phẩm.
+- measurements: Thông tin số đo khách hàng cung cấp.
+- missing_fields: Các thông tin còn thiếu để tiếp tục xử lý nghiệp vụ.
+- quote_id: Mã báo giá hiện tại.
+- draft_order_id: Mã đơn hàng nháp được tạo trong phạm vi AI Service thử nghiệm.
+- history: Lịch sử tin nhắn được sử dụng để duy trì ngữ cảnh hội thoại.
+- context: Các thông tin nghiệp vụ đang được lưu tạm trong phiên hội thoại.
 
 ### 6.2. Nguyên tắc sử dụng ngữ cảnh
 
@@ -332,20 +335,24 @@ Lưu ý về tên field: `quote_id` là tên đề xuất thống nhất trong t
 6. Không sử dụng dữ liệu của khách hàng khác cho phiên hội thoại hiện tại.
 7. Khi không xác định được thông tin trong ngữ cảnh, cần hỏi lại khách hàng.
 
-### 6.3. Phân biệt Session Context và Customer Profile
+### 6.3. Phân biệt Conversation Context và Customer Profile
 
-| Nội dung | Session Context | Customer Profile |
+| Nội dung | Conversation Context | Customer Profile |
 |---|---|---|
-| Phạm vi | Một phiên hội thoại | Một khách hàng |
+| Phạm vi | Theo conversation_id | Theo customer_id |
 | Intent hiện tại | Có | Không bắt buộc |
 | Sản phẩm đang tư vấn | Có | Có thể lưu lịch sử |
 | Thông tin size vừa cung cấp | Có | Chỉ lưu khi phù hợp |
 | Sở thích đã xác nhận | Có thể sử dụng | Có |
-| Lịch sử tương tác | Trong phiên | Nhiều phiên |
+| Lịch sử tương tác | Trong phiên hội thoại | Nhiều phiên hội thoại |
 | Trạng thái báo giá | Có | Có thể lưu lịch sử |
 | Trạng thái đơn nháp | Có | Có thể lưu lịch sử |
 
 Không tự động xem mọi thông tin khách nói là sở thích lâu dài. Chỉ lưu vào hồ sơ khách hàng khi thông tin có ý nghĩa và đủ cơ sở sử dụng.
+
+Conversation Context được sử dụng để duy trì thông tin trong phiên hội thoại hiện tại. Customer Profile thuộc CRM Lite, dùng để lưu thông tin khách hàng và các dữ liệu tương tác có thể sử dụng trong những lần trò chuyện tiếp theo.
+
+Khi chưa xác định được customer_id hoặc chưa có liên kết khách hàng hợp lệ, hệ thống chỉ sử dụng thông tin trong Conversation Context, không tự tạo hoặc gán thông tin vào hồ sơ của khách hàng khác.
 
 ## 7. Quy tắc phản hồi của AI
 
