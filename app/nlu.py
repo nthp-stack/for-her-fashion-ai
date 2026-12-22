@@ -74,7 +74,8 @@ def extract_entities(raw: str) -> tuple[dict, list[str]]:
     if m:
         d = m.group(1)
         ent["height"] = 100 + int(d) * (10 if len(d) == 1 else 1)
-    elif (m := re.search(r"cao\s*(\d{3})(?:\s*cm)?", t) or re.search(r"(?<!\d)(1[3-9]\d)\s*cm", t)):
+    elif (m := re.search(r"cao\s*(\d{2,3})(?:\s*cm)?", t)
+          or re.search(r"(?<!\d)(1[3-9]\d)\s*cm", t)):
         ent["height"] = int(m.group(1))
 
     if (m := re.search(r"(\d{2,3}(?:[.,]\d)?)\s*(?:kg|ky|kilo|can)(?![a-z])", t) or re.search(r"nang\s*(\d{2,3}(?:[.,]\d)?)", t)):

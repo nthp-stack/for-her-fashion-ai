@@ -1,7 +1,33 @@
+
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# Python virtual environments
 .venv/
+.venv-1/
+venv/
+
+# Python cache
 __pycache__/
-.pytest_cache/
 *.py[cod]
+.pytest_cache/
+
+# IDE
+.vscode/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python virtual environments
+.venv/
+.venv-1/
+.venv_backup/
+venv/

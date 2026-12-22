@@ -1,0 +1,50 @@
+{
+  "executedAt": "2026-11-26T16:54:48.788Z",
+  "scope": "Static placement design only; no frontend integration or team approval.",
+  "capture": "SVG embedded unchanged in margin-zero HTML wrapper for PNG export.",
+  "browserVersion": "156.0.4314.42",
+  "results": [
+    {
+      "file": "desktop-placement.png",
+      "width": 1440,
+      "height": 1000,
+      "textOutsideArtboard": []
+    },
+    {
+      "file": "mobile-placement.png",
+      "width": 822,
+      "height": 1000,
+      "textOutsideArtboard": []
+    },
+    {
+      "file": "index.html",
+      "viewportWidth": 375,
+      "horizontalOverflow": false,
+      "images": [
+        {
+          "src": "desktop-placement.png",
+          "loaded": true
+        },
+        {
+          "src": "mobile-placement.png",
+          "loaded": true
+        }
+      ]
+    },
+    {
+      "file": "index.html",
+      "viewportWidth": 1440,
+      "horizontalOverflow": false,
+      "images": [
+        {
+          "src": "desktop-placement.png",
+          "loaded": true
+        },
+        {
+          "src": "mobile-placement.png",
+          "loaded": true
+        }
+      ]
+    }
+  ]
+}

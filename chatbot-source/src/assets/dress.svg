@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Minh họa đầm liền tay ngắn</title>
+  <desc id="desc">Đầm màu xanh xám trên nền giấy ấm, hình vẽ gốc cho bản demo.</desc>
+  <rect width="480" height="600" fill="#ECE9E1"/>
+  <path d="M65 551H415" stroke="#D5CFC4"/>
+  <ellipse cx="240" cy="506" rx="127" ry="13" fill="#DCD7CD"/>
+  <path d="M198 104C211 118 269 118 282 104L325 125L365 202L322 227L296 181L284 270L344 485C278 506 202 506 136 485L196 270L184 181L158 227L115 202L155 125L198 104Z" fill="#98AAA0"/>
+  <path d="M198 104C206 139 274 139 282 104" fill="#ECE9E1"/>
+  <path d="M198 104C211 118 269 118 282 104M196 270C220 278 260 278 284 270M184 181L189 148M296 181L291 148" stroke="#647F72" stroke-width="3"/>
+  <path d="M204 283L183 475M240 285V486M276 283L297 475" stroke="#7E988A" stroke-width="3"/>
+  <path d="M147 476C205 492 273 492 333 476" stroke="#BDCDC1" stroke-width="4"/>
+  <path d="M165 133L141 199M315 133L339 199" stroke="#BDCDC1" stroke-width="4"/>
+  <path d="M213 101L240 84L267 101" stroke="#6E5B64" stroke-width="3" stroke-linecap="round"/>
+  <path d="M240 84V69C240 59 253 58 253 68" stroke="#6E5B64" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="240" cy="253" r="3" fill="#647F72"/>
+  <path d="M46 38H74M46 38V66M434 38H406M434 38V66" stroke="#C6BEB3" stroke-width="2"/>
+</svg>

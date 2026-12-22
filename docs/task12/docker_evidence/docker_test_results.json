@@ -1,0 +1,2809 @@
+{
+  "base": "a4d6c23",
+  "image": "4e981ba1a27d",
+  "local": [
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-1",
+        "conversation_id": "t12-7d0459872f9a",
+        "message": "AO0474 giá bao nhiêu?",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Dạ, Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589 (AO0474). Giá mẫu: 345.000đ. Chất liệu theo mô tả mẫu: LỤA. Màu được ghi nhận: trắng, Đen, hồng, Kem, xanh đen, cam nude, xanh min, Cam đất, hồng đất, cam đất đậm, xám, đỏ, xanh mạ, xanh rêu, xanh đậu đậm, tím, hồng dâu, xanh lá, trắng tinh, xanh rêu đậm, xanh lá nhạt, hồng nhạt, vàng, xanh da trời, nâu cafe sữa, nâu cam, xanh coban, xanh navy, hồng phấn. Size có biến thể: FREESIZE. Có biến thể còn hàng trong dữ liệu mẫu.",
+        "ui_components": [
+          {
+            "type": "product_card",
+            "data": {
+              "code": "AO0474",
+              "name": "Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589",
+              "price": 345000,
+              "currency": "VND",
+              "colors": [
+                "trắng",
+                "Đen",
+                "hồng",
+                "Kem",
+                "xanh đen",
+                "cam nude",
+                "xanh min",
+                "Cam đất",
+                "hồng đất",
+                "cam đất đậm",
+                "xám",
+                "đỏ",
+                "xanh mạ",
+                "xanh rêu",
+                "xanh đậu đậm",
+                "tím",
+                "hồng dâu",
+                "xanh lá",
+                "trắng tinh",
+                "xanh rêu đậm",
+                "xanh lá nhạt",
+                "hồng nhạt",
+                "vàng",
+                "xanh da trời",
+                "nâu cafe sữa",
+                "nâu cam",
+                "xanh coban",
+                "xanh navy",
+                "hồng phấn"
+              ],
+              "sizes": [
+                "FREESIZE"
+              ],
+              "in_stock": true,
+              "data_source": "sample_catalog",
+              "stock_is_sample": true,
+              "material": "LỤA"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "product_info",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-1",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0474"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-2",
+        "conversation_id": "t12-7d0459872f9b",
+        "message": "So sánh giá AO0474 và AO0839, mẫu nào rẻ hơn?",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Dạ, theo dữ liệu mẫu: Tên mẫu: AO0474 là Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589; AO0839 là Áo cổ V đắp chéo AO0839; Giá: AO0474 345.000đ; AO0839 350.000đ; Màu sắc: AO0474 trắng, Đen, hồng, Kem, xanh đen, cam nude, xanh min, Cam đất, hồng đất, cam đất đậm, xám, đỏ, xanh mạ, xanh rêu, xanh đậu đậm, tím, hồng dâu, xanh lá, trắng tinh, xanh rêu đậm, xanh lá nhạt, hồng nhạt, vàng, xanh da trời, nâu cafe sữa, nâu cam, xanh coban, xanh navy, hồng phấn; AO0839 trắng, nâu nhạt, Đen, Kem, hồng, nâu; Size có biến thể: AO0474 FREESIZE; AO0839 S, M, L; Chất liệu: AO0474 LỤA; AO0839 Lụa, không lót.. AO0474 rẻ hơn 5.000đ.",
+        "ui_components": [
+          {
+            "type": "product_card",
+            "data": {
+              "code": "AO0474",
+              "name": "Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589",
+              "price": 345000,
+              "currency": "VND",
+              "colors": [
+                "trắng",
+                "Đen",
+                "hồng",
+                "Kem",
+                "xanh đen",
+                "cam nude",
+                "xanh min",
+                "Cam đất",
+                "hồng đất",
+                "cam đất đậm",
+                "xám",
+                "đỏ",
+                "xanh mạ",
+                "xanh rêu",
+                "xanh đậu đậm",
+                "tím",
+                "hồng dâu",
+                "xanh lá",
+                "trắng tinh",
+                "xanh rêu đậm",
+                "xanh lá nhạt",
+                "hồng nhạt",
+                "vàng",
+                "xanh da trời",
+                "nâu cafe sữa",
+                "nâu cam",
+                "xanh coban",
+                "xanh navy",
+                "hồng phấn"
+              ],
+              "sizes": [
+                "FREESIZE"
+              ],
+              "in_stock": true,
+              "data_source": "sample_catalog",
+              "stock_is_sample": true,
+              "material": "LỤA"
+            }
+          },
+          {
+            "type": "product_card",
+            "data": {
+              "code": "AO0839",
+              "name": "Áo cổ V đắp chéo AO0839",
+              "price": 350000,
+              "currency": "VND",
+              "colors": [
+                "trắng",
+                "nâu nhạt",
+                "Đen",
+                "Kem",
+                "hồng",
+                "nâu"
+              ],
+              "sizes": [
+                "S",
+                "M",
+                "L"
+              ],
+              "in_stock": true,
+              "data_source": "sample_catalog",
+              "stock_is_sample": true,
+              "material": "Lụa, không lót."
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "product_info",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-2",
+        "status": "success",
+        "entities": {},
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-3",
+        "conversation_id": "t12-7d0459872f10a",
+        "message": "QUA0109 eo 68 mặc size gì?",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Dạ, size M của QUA0109 là gợi ý tham khảo theo bảng size của sản phẩm (size M: vòng eo dưới 70 cm; vòng eo của chị 68 cm). Độ vừa thực tế còn tùy form và sở thích của chị ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "QUA0109",
+              "chart_id": 5,
+              "chart_name": "Bảng size - Quần cullotes QUA0109",
+              "chart_source": "product",
+              "measurements_used": {
+                "waist": 68
+              },
+              "stock_is_sample": true,
+              "recommended_size": "M",
+              "rule_applied": "fixture_strict_upper_bounds",
+              "required_fields": [
+                "waist"
+              ],
+              "in_stock": true,
+              "show_size_chart": true,
+              "explanation": "size M: vòng eo dưới 70 cm; vòng eo của chị 68 cm",
+              "size_chart": {
+                "S": {
+                  "dài": 100,
+                  "vòng 2 tối đa": 66
+                },
+                "M": {
+                  "dài": 100,
+                  "vòng 2 tối đa": 70
+                },
+                "L": {
+                  "dài": 100,
+                  "vòng 2 tối đa": 74
+                }
+              }
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-3",
+        "status": "success",
+        "entities": {
+          "waist": 68,
+          "product_code": "QUA0109"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-4",
+        "conversation_id": "t12-7d0459872f10b",
+        "message": "DA0837 ngực 84 eo 68 mặc size gì?",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Dạ, size M của DA0837 là gợi ý tham khảo theo bảng size dùng chung của danh mục (size M: vòng ngực dưới 86 cm, vòng eo dưới 70 cm; vòng ngực của chị 84 cm, vòng eo của chị 68 cm). Độ vừa thực tế còn tùy form và sở thích của chị ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "DA0837",
+              "chart_id": 9,
+              "chart_name": "Bảng size dùng chung - Đầm thiết kế (danh mục)",
+              "chart_source": "category",
+              "measurements_used": {
+                "chest": 84,
+                "waist": 68
+              },
+              "stock_is_sample": true,
+              "recommended_size": "M",
+              "rule_applied": "fixture_strict_upper_bounds",
+              "required_fields": [
+                "chest",
+                "waist"
+              ],
+              "in_stock": true,
+              "show_size_chart": true,
+              "explanation": "size M: vòng ngực dưới 86 cm, vòng eo dưới 70 cm; vòng ngực của chị 84 cm, vòng eo của chị 68 cm",
+              "size_chart": {
+                "S": {
+                  "dài": 90,
+                  "vòng 1 tối đa": 82,
+                  "vòng 2 tối đa": 66
+                },
+                "M": {
+                  "dài": 90,
+                  "vòng 1 tối đa": 86,
+                  "vòng 2 tối đa": 70
+                },
+                "L": {
+                  "dài": 90,
+                  "vòng 1 tối đa": 90,
+                  "vòng 2 tối đa": 74
+                }
+              }
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-4",
+        "status": "success",
+        "entities": {
+          "chest": 84,
+          "waist": 68,
+          "product_code": "DA0837"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-5",
+        "conversation_id": "t12-7d0459872f10c",
+        "message": "AO0839 cao 1m60 nặng 50kg mặc size gì?",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Dạ, bảng size của AO0839 không dùng chiều cao, cân nặng để chọn size nên em cần số đo cơ thể. Chị cho em thêm vòng ngực (cm) để em đối chiếu bảng size của AO0839 ạ.",
+        "ui_components": [
+          {
+            "type": "measurement_form",
+            "data": {
+              "missing_fields": [
+                "chest"
+              ],
+              "invalid_fields": [],
+              "required_fields": [
+                "chest"
+              ],
+              "prefill": {
+                "product_code": "AO0839"
+              }
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-5",
+        "status": "need_more_info",
+        "entities": {
+          "height": 160,
+          "weight": 50,
+          "product_code": "AO0839"
+        },
+        "missing_fields": [
+          "chest"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-6",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "Báo giá giúp mình",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chị cho em biết mã hoặc tên sản phẩm, số lượng để lập báo giá. Số lượng phải là số nguyên dương.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-6",
+        "status": "need_more_info",
+        "entities": {},
+        "missing_fields": [
+          "product_code",
+          "quantity"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-7",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "AO0839",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chị cho em biết màu, size, số lượng để lập báo giá. Số lượng phải là số nguyên dương.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-7",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839"
+        },
+        "missing_fields": [
+          "color",
+          "size",
+          "quantity"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-8",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "Màu trắng size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-3960D7E34E1D4B94: Áo cổ V đắp chéo AO0839 (trắng, M), 2 × 350.000 đ = 700.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-3960D7E34E1D4B94.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-3960D7E34E1D4B94",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-3960D7E34E1D4B94",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-8",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-9",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "Đổi số lượng thành 3",
+        "context": {
+          "product": {
+            "code": "AO0839",
+            "name": "Áo AO0839",
+            "price": 350000
+          }
+        },
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-73B5D7AEDA394853: Áo cổ V đắp chéo AO0839 (trắng, M), 3 × 350.000 đ = 1.050.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-73B5D7AEDA394853.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-73B5D7AEDA394853",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 2,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 3,
+              "unit_price": 350000,
+              "total_price": 1050000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-73B5D7AEDA394853",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-9",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 3
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-10",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "Xác nhận báo giá BG-3960D7E34E1D4B94",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chị kiểm tra báo giá mới nhất và gửi: Xác nhận báo giá BG-73B5D7AEDA394853.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-73B5D7AEDA394853",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 2,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 3,
+              "unit_price": 350000,
+              "total_price": 1050000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-73B5D7AEDA394853",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-10",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 3
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-11",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "Xác nhận báo giá BG-73B5D7AEDA394853",
+        "context": {
+          "product": {
+            "code": "AO0839",
+            "name": "Áo AO0839",
+            "price": 350000
+          }
+        },
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Đã ghi nhận đơn nháp thử nghiệm DRAFT-9E0D5E26DDE44F36 theo báo giá BG-73B5D7AEDA394853.",
+        "ui_components": [
+          {
+            "type": "order_confirmation",
+            "data": {
+              "quote_id": "BG-73B5D7AEDA394853",
+              "quote_version": 2,
+              "product_code": "AO0839",
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 3,
+              "unit_price": 350000,
+              "currency": "VND",
+              "is_sample_data": true,
+              "order_id": "DRAFT-9E0D5E26DDE44F36",
+              "status": "DRAFT",
+              "subtotal": 1050000,
+              "total": 1050000
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-11",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 3
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-12",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "Xác nhận báo giá BG-73B5D7AEDA394853",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Đã ghi nhận đơn nháp thử nghiệm DRAFT-9E0D5E26DDE44F36 theo báo giá BG-73B5D7AEDA394853.",
+        "ui_components": [
+          {
+            "type": "order_confirmation",
+            "data": {
+              "quote_id": "BG-73B5D7AEDA394853",
+              "quote_version": 2,
+              "product_code": "AO0839",
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 3,
+              "unit_price": 350000,
+              "currency": "VND",
+              "is_sample_data": true,
+              "order_id": "DRAFT-9E0D5E26DDE44F36",
+              "status": "DRAFT",
+              "subtotal": 1050000,
+              "total": 1050000
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-12",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 3
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-13",
+        "conversation_id": "t12-7d0459872f11b",
+        "message": "Báo giá SP9999 màu đen size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Em chưa tìm thấy sản phẩm trong dữ liệu mẫu. Chị kiểm tra lại mã hoặc tên mẫu.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-13",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "SP9999",
+          "size": "M",
+          "color": "den",
+          "quantity": 2
+        },
+        "missing_fields": [
+          "product_code"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-14",
+        "conversation_id": "t12-7d0459872f11c0",
+        "message": "Báo giá AO0839 màu trắng size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-3D6A9B9E13F34B0B: Áo cổ V đắp chéo AO0839 (trắng, M), 2 × 350.000 đ = 700.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-3D6A9B9E13F34B0B.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-3D6A9B9E13F34B0B",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-3D6A9B9E13F34B0B",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-14",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-15",
+        "conversation_id": "t12-7d0459872f11c0",
+        "message": "Đổi sang màu đen size M",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Biến thể này đã hết hàng theo dữ liệu mẫu. Chị chọn màu hoặc size khác giúp em ạ.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-15",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "den",
+          "quantity": 2,
+          "quote_status": "OUT_OF_STOCK"
+        },
+        "missing_fields": [
+          "variant"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-16",
+        "conversation_id": "t12-7d0459872f11c0",
+        "message": "Xác nhận báo giá BG-3D6A9B9E13F34B0B",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chưa có báo giá đang chờ xác nhận. Chị gửi yêu cầu báo giá mới ạ.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-16",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "den",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-17",
+        "conversation_id": "t12-7d0459872f11c1",
+        "message": "Báo giá AO0839 màu trắng size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-31C75D410F46424A: Áo cổ V đắp chéo AO0839 (trắng, M), 2 × 350.000 đ = 700.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-31C75D410F46424A.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-31C75D410F46424A",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-31C75D410F46424A",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-17",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-18",
+        "conversation_id": "t12-7d0459872f11c1",
+        "message": "Đổi thành -2",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chị cho em biết số lượng để lập báo giá. Số lượng phải là số nguyên dương.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-18",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang"
+        },
+        "missing_fields": [
+          "quantity"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-19",
+        "conversation_id": "t12-7d0459872f11c1",
+        "message": "Xác nhận báo giá BG-31C75D410F46424A",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chưa có báo giá đang chờ xác nhận. Chị gửi yêu cầu báo giá mới ạ.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-19",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-20",
+        "conversation_id": "t12-7d0459872f11c2",
+        "message": "Báo giá AO0839 màu trắng size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-D6A5773024054062: Áo cổ V đắp chéo AO0839 (trắng, M), 2 × 350.000 đ = 700.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-D6A5773024054062.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-D6A5773024054062",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-D6A5773024054062",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-20",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-21",
+        "conversation_id": "t12-7d0459872f11c2",
+        "message": "Thôi không lấy nữa",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Đã dừng yêu cầu báo giá. Chị có thể bắt đầu báo giá mới khi cần.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-21",
+        "status": "success",
+        "entities": {
+          "quote_status": "CANCELLED"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-22",
+        "conversation_id": "t12-7d0459872f11c2",
+        "message": "Xác nhận báo giá BG-D6A5773024054062",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chưa có báo giá đang chờ xác nhận. Chị gửi yêu cầu báo giá mới ạ.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-22",
+        "status": "need_more_info",
+        "entities": {},
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-23",
+        "conversation_id": "t12-7d0459872frestart",
+        "message": "Báo giá AO0839 màu trắng size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-34F9EA04BFBB44B1: Áo cổ V đắp chéo AO0839 (trắng, M), 2 × 350.000 đ = 700.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-34F9EA04BFBB44B1.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-34F9EA04BFBB44B1",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-34F9EA04BFBB44B1",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-23",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-24",
+        "conversation_id": "t12-7d0459872frestart",
+        "message": "Để tôi suy nghĩ thêm",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Dạ, chị cứ cân nhắc thêm. Em giữ báo giá trong phiên này và chờ chị xác nhận.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-34F9EA04BFBB44B1",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-34F9EA04BFBB44B1",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-24",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    }
+  ],
+  "docker": [
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-1",
+        "conversation_id": "t12-7d0459872f9a",
+        "message": "AO0474 giá bao nhiêu?",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Dạ, Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589 (AO0474). Giá mẫu: 345.000đ. Chất liệu theo mô tả mẫu: LỤA. Màu được ghi nhận: trắng, Đen, hồng, Kem, xanh đen, cam nude, xanh min, Cam đất, hồng đất, cam đất đậm, xám, đỏ, xanh mạ, xanh rêu, xanh đậu đậm, tím, hồng dâu, xanh lá, trắng tinh, xanh rêu đậm, xanh lá nhạt, hồng nhạt, vàng, xanh da trời, nâu cafe sữa, nâu cam, xanh coban, xanh navy, hồng phấn. Size có biến thể: FREESIZE. Có biến thể còn hàng trong dữ liệu mẫu.",
+        "ui_components": [
+          {
+            "type": "product_card",
+            "data": {
+              "code": "AO0474",
+              "name": "Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589",
+              "price": 345000,
+              "currency": "VND",
+              "colors": [
+                "trắng",
+                "Đen",
+                "hồng",
+                "Kem",
+                "xanh đen",
+                "cam nude",
+                "xanh min",
+                "Cam đất",
+                "hồng đất",
+                "cam đất đậm",
+                "xám",
+                "đỏ",
+                "xanh mạ",
+                "xanh rêu",
+                "xanh đậu đậm",
+                "tím",
+                "hồng dâu",
+                "xanh lá",
+                "trắng tinh",
+                "xanh rêu đậm",
+                "xanh lá nhạt",
+                "hồng nhạt",
+                "vàng",
+                "xanh da trời",
+                "nâu cafe sữa",
+                "nâu cam",
+                "xanh coban",
+                "xanh navy",
+                "hồng phấn"
+              ],
+              "sizes": [
+                "FREESIZE"
+              ],
+              "in_stock": true,
+              "data_source": "sample_catalog",
+              "stock_is_sample": true,
+              "material": "LỤA"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "product_info",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-1",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0474"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-2",
+        "conversation_id": "t12-7d0459872f9b",
+        "message": "So sánh giá AO0474 và AO0839, mẫu nào rẻ hơn?",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Dạ, theo dữ liệu mẫu: Tên mẫu: AO0474 là Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589; AO0839 là Áo cổ V đắp chéo AO0839; Giá: AO0474 345.000đ; AO0839 350.000đ; Màu sắc: AO0474 trắng, Đen, hồng, Kem, xanh đen, cam nude, xanh min, Cam đất, hồng đất, cam đất đậm, xám, đỏ, xanh mạ, xanh rêu, xanh đậu đậm, tím, hồng dâu, xanh lá, trắng tinh, xanh rêu đậm, xanh lá nhạt, hồng nhạt, vàng, xanh da trời, nâu cafe sữa, nâu cam, xanh coban, xanh navy, hồng phấn; AO0839 trắng, nâu nhạt, Đen, Kem, hồng, nâu; Size có biến thể: AO0474 FREESIZE; AO0839 S, M, L; Chất liệu: AO0474 LỤA; AO0839 Lụa, không lót.. AO0474 rẻ hơn 5.000đ.",
+        "ui_components": [
+          {
+            "type": "product_card",
+            "data": {
+              "code": "AO0474",
+              "name": "Áo tay ngắn giấu nút AO0474 - AO0404 - AO0589",
+              "price": 345000,
+              "currency": "VND",
+              "colors": [
+                "trắng",
+                "Đen",
+                "hồng",
+                "Kem",
+                "xanh đen",
+                "cam nude",
+                "xanh min",
+                "Cam đất",
+                "hồng đất",
+                "cam đất đậm",
+                "xám",
+                "đỏ",
+                "xanh mạ",
+                "xanh rêu",
+                "xanh đậu đậm",
+                "tím",
+                "hồng dâu",
+                "xanh lá",
+                "trắng tinh",
+                "xanh rêu đậm",
+                "xanh lá nhạt",
+                "hồng nhạt",
+                "vàng",
+                "xanh da trời",
+                "nâu cafe sữa",
+                "nâu cam",
+                "xanh coban",
+                "xanh navy",
+                "hồng phấn"
+              ],
+              "sizes": [
+                "FREESIZE"
+              ],
+              "in_stock": true,
+              "data_source": "sample_catalog",
+              "stock_is_sample": true,
+              "material": "LỤA"
+            }
+          },
+          {
+            "type": "product_card",
+            "data": {
+              "code": "AO0839",
+              "name": "Áo cổ V đắp chéo AO0839",
+              "price": 350000,
+              "currency": "VND",
+              "colors": [
+                "trắng",
+                "nâu nhạt",
+                "Đen",
+                "Kem",
+                "hồng",
+                "nâu"
+              ],
+              "sizes": [
+                "S",
+                "M",
+                "L"
+              ],
+              "in_stock": true,
+              "data_source": "sample_catalog",
+              "stock_is_sample": true,
+              "material": "Lụa, không lót."
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "product_info",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-2",
+        "status": "success",
+        "entities": {},
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-3",
+        "conversation_id": "t12-7d0459872f10a",
+        "message": "QUA0109 eo 68 mặc size gì?",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Dạ, size M của QUA0109 là gợi ý tham khảo theo bảng size của sản phẩm (size M: vòng eo dưới 70 cm; vòng eo của chị 68 cm). Độ vừa thực tế còn tùy form và sở thích của chị ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "QUA0109",
+              "chart_id": 5,
+              "chart_name": "Bảng size - Quần cullotes QUA0109",
+              "chart_source": "product",
+              "measurements_used": {
+                "waist": 68
+              },
+              "stock_is_sample": true,
+              "recommended_size": "M",
+              "rule_applied": "fixture_strict_upper_bounds",
+              "required_fields": [
+                "waist"
+              ],
+              "in_stock": true,
+              "show_size_chart": true,
+              "explanation": "size M: vòng eo dưới 70 cm; vòng eo của chị 68 cm",
+              "size_chart": {
+                "S": {
+                  "dài": 100,
+                  "vòng 2 tối đa": 66
+                },
+                "M": {
+                  "dài": 100,
+                  "vòng 2 tối đa": 70
+                },
+                "L": {
+                  "dài": 100,
+                  "vòng 2 tối đa": 74
+                }
+              }
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-3",
+        "status": "success",
+        "entities": {
+          "waist": 68,
+          "product_code": "QUA0109"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-4",
+        "conversation_id": "t12-7d0459872f10b",
+        "message": "DA0837 ngực 84 eo 68 mặc size gì?",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Dạ, size M của DA0837 là gợi ý tham khảo theo bảng size dùng chung của danh mục (size M: vòng ngực dưới 86 cm, vòng eo dưới 70 cm; vòng ngực của chị 84 cm, vòng eo của chị 68 cm). Độ vừa thực tế còn tùy form và sở thích của chị ạ.",
+        "ui_components": [
+          {
+            "type": "size_result",
+            "data": {
+              "product_code": "DA0837",
+              "chart_id": 9,
+              "chart_name": "Bảng size dùng chung - Đầm thiết kế (danh mục)",
+              "chart_source": "category",
+              "measurements_used": {
+                "chest": 84,
+                "waist": 68
+              },
+              "stock_is_sample": true,
+              "recommended_size": "M",
+              "rule_applied": "fixture_strict_upper_bounds",
+              "required_fields": [
+                "chest",
+                "waist"
+              ],
+              "in_stock": true,
+              "show_size_chart": true,
+              "explanation": "size M: vòng ngực dưới 86 cm, vòng eo dưới 70 cm; vòng ngực của chị 84 cm, vòng eo của chị 68 cm",
+              "size_chart": {
+                "S": {
+                  "dài": 90,
+                  "vòng 1 tối đa": 82,
+                  "vòng 2 tối đa": 66
+                },
+                "M": {
+                  "dài": 90,
+                  "vòng 1 tối đa": 86,
+                  "vòng 2 tối đa": 70
+                },
+                "L": {
+                  "dài": 90,
+                  "vòng 1 tối đa": 90,
+                  "vòng 2 tối đa": 74
+                }
+              }
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-4",
+        "status": "success",
+        "entities": {
+          "chest": 84,
+          "waist": 68,
+          "product_code": "DA0837"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-5",
+        "conversation_id": "t12-7d0459872f10c",
+        "message": "AO0839 cao 1m60 nặng 50kg mặc size gì?",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Dạ, bảng size của AO0839 không dùng chiều cao, cân nặng để chọn size nên em cần số đo cơ thể. Chị cho em thêm vòng ngực (cm) để em đối chiếu bảng size của AO0839 ạ.",
+        "ui_components": [
+          {
+            "type": "measurement_form",
+            "data": {
+              "missing_fields": [
+                "chest"
+              ],
+              "invalid_fields": [],
+              "required_fields": [
+                "chest"
+              ],
+              "prefill": {
+                "product_code": "AO0839"
+              }
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "size_advice",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-5",
+        "status": "need_more_info",
+        "entities": {
+          "height": 160,
+          "weight": 50,
+          "product_code": "AO0839"
+        },
+        "missing_fields": [
+          "chest"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-6",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "Báo giá giúp mình",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chị cho em biết mã hoặc tên sản phẩm, số lượng để lập báo giá. Số lượng phải là số nguyên dương.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-6",
+        "status": "need_more_info",
+        "entities": {},
+        "missing_fields": [
+          "product_code",
+          "quantity"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-7",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "AO0839",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chị cho em biết màu, size, số lượng để lập báo giá. Số lượng phải là số nguyên dương.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-7",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839"
+        },
+        "missing_fields": [
+          "color",
+          "size",
+          "quantity"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-8",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "Màu trắng size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-FB541814ACB44B01: Áo cổ V đắp chéo AO0839 (trắng, M), 2 × 350.000 đ = 700.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-FB541814ACB44B01.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-FB541814ACB44B01",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-FB541814ACB44B01",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-8",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-9",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "Đổi số lượng thành 3",
+        "context": {
+          "product": {
+            "code": "AO0839",
+            "name": "Áo AO0839",
+            "price": 350000
+          }
+        },
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-67713068187748A2: Áo cổ V đắp chéo AO0839 (trắng, M), 3 × 350.000 đ = 1.050.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-67713068187748A2.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-67713068187748A2",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 2,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 3,
+              "unit_price": 350000,
+              "total_price": 1050000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-67713068187748A2",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-9",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 3
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-10",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "Xác nhận báo giá BG-FB541814ACB44B01",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chị kiểm tra báo giá mới nhất và gửi: Xác nhận báo giá BG-67713068187748A2.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-67713068187748A2",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 2,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 3,
+              "unit_price": 350000,
+              "total_price": 1050000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-67713068187748A2",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-10",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 3
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-11",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "Xác nhận báo giá BG-67713068187748A2",
+        "context": {
+          "product": {
+            "code": "AO0839",
+            "name": "Áo AO0839",
+            "price": 350000
+          }
+        },
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Đã ghi nhận đơn nháp thử nghiệm DRAFT-9B662668B29A47DB theo báo giá BG-67713068187748A2.",
+        "ui_components": [
+          {
+            "type": "order_confirmation",
+            "data": {
+              "quote_id": "BG-67713068187748A2",
+              "quote_version": 2,
+              "product_code": "AO0839",
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 3,
+              "unit_price": 350000,
+              "currency": "VND",
+              "is_sample_data": true,
+              "order_id": "DRAFT-9B662668B29A47DB",
+              "status": "DRAFT",
+              "subtotal": 1050000,
+              "total": 1050000
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-11",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 3
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-12",
+        "conversation_id": "t12-7d0459872f11a",
+        "message": "Xác nhận báo giá BG-67713068187748A2",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Đã ghi nhận đơn nháp thử nghiệm DRAFT-9B662668B29A47DB theo báo giá BG-67713068187748A2.",
+        "ui_components": [
+          {
+            "type": "order_confirmation",
+            "data": {
+              "quote_id": "BG-67713068187748A2",
+              "quote_version": 2,
+              "product_code": "AO0839",
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 3,
+              "unit_price": 350000,
+              "currency": "VND",
+              "is_sample_data": true,
+              "order_id": "DRAFT-9B662668B29A47DB",
+              "status": "DRAFT",
+              "subtotal": 1050000,
+              "total": 1050000
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-12",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 3
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-13",
+        "conversation_id": "t12-7d0459872f11b",
+        "message": "Báo giá SP9999 màu đen size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Em chưa tìm thấy sản phẩm trong dữ liệu mẫu. Chị kiểm tra lại mã hoặc tên mẫu.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-13",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "SP9999",
+          "size": "M",
+          "color": "den",
+          "quantity": 2
+        },
+        "missing_fields": [
+          "product_code"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-14",
+        "conversation_id": "t12-7d0459872f11c0",
+        "message": "Báo giá AO0839 màu trắng size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-9E0A5A84F5964EDE: Áo cổ V đắp chéo AO0839 (trắng, M), 2 × 350.000 đ = 700.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-9E0A5A84F5964EDE.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-9E0A5A84F5964EDE",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-9E0A5A84F5964EDE",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-14",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-15",
+        "conversation_id": "t12-7d0459872f11c0",
+        "message": "Đổi sang màu đen size M",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Biến thể này đã hết hàng theo dữ liệu mẫu. Chị chọn màu hoặc size khác giúp em ạ.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-15",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "den",
+          "quantity": 2,
+          "quote_status": "OUT_OF_STOCK"
+        },
+        "missing_fields": [
+          "variant"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-16",
+        "conversation_id": "t12-7d0459872f11c0",
+        "message": "Xác nhận báo giá BG-9E0A5A84F5964EDE",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chưa có báo giá đang chờ xác nhận. Chị gửi yêu cầu báo giá mới ạ.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-16",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "den",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-17",
+        "conversation_id": "t12-7d0459872f11c1",
+        "message": "Báo giá AO0839 màu trắng size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-53DDBCE4CB694586: Áo cổ V đắp chéo AO0839 (trắng, M), 2 × 350.000 đ = 700.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-53DDBCE4CB694586.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-53DDBCE4CB694586",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-53DDBCE4CB694586",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-17",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-18",
+        "conversation_id": "t12-7d0459872f11c1",
+        "message": "Đổi thành -2",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chị cho em biết số lượng để lập báo giá. Số lượng phải là số nguyên dương.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-18",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang"
+        },
+        "missing_fields": [
+          "quantity"
+        ],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-19",
+        "conversation_id": "t12-7d0459872f11c1",
+        "message": "Xác nhận báo giá BG-53DDBCE4CB694586",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chưa có báo giá đang chờ xác nhận. Chị gửi yêu cầu báo giá mới ạ.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-19",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-20",
+        "conversation_id": "t12-7d0459872f11c2",
+        "message": "Báo giá AO0839 màu trắng size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-DB3115DF6ABB4D5D: Áo cổ V đắp chéo AO0839 (trắng, M), 2 × 350.000 đ = 700.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-DB3115DF6ABB4D5D.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-DB3115DF6ABB4D5D",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-DB3115DF6ABB4D5D",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-20",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-21",
+        "conversation_id": "t12-7d0459872f11c2",
+        "message": "Thôi không lấy nữa",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Đã dừng yêu cầu báo giá. Chị có thể bắt đầu báo giá mới khi cần.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-21",
+        "status": "success",
+        "entities": {
+          "quote_status": "CANCELLED"
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-22",
+        "conversation_id": "t12-7d0459872f11c2",
+        "message": "Xác nhận báo giá BG-DB3115DF6ABB4D5D",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chưa có báo giá đang chờ xác nhận. Chị gửi yêu cầu báo giá mới ạ.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "t12-7d0459872f-22",
+        "status": "need_more_info",
+        "entities": {},
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-23",
+        "conversation_id": "t12-7d0459872frestart",
+        "message": "Báo giá AO0839 màu trắng size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-E1AC8BB0C4104C43: Áo cổ V đắp chéo AO0839 (trắng, M), 2 × 350.000 đ = 700.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-E1AC8BB0C4104C43.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-E1AC8BB0C4104C43",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-E1AC8BB0C4104C43",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-23",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "t12-7d0459872f-24",
+        "conversation_id": "t12-7d0459872frestart",
+        "message": "Để tôi suy nghĩ thêm",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Dạ, chị cứ cân nhắc thêm. Em giữ báo giá trong phiên này và chờ chị xác nhận.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-E1AC8BB0C4104C43",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-E1AC8BB0C4104C43",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "t12-7d0459872f-24",
+        "status": "need_more_info",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    }
+  ],
+  "differences": [],
+  "after_restart": [
+    {
+      "request": {
+        "request_id": "after-b1deb95317",
+        "conversation_id": "t12-7d0459872frestart",
+        "message": "Xác nhận báo giá BG-E1AC8BB0C4104C43",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Chưa có báo giá đang chờ xác nhận. Chị gửi yêu cầu báo giá mới ạ.",
+        "ui_components": [],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [],
+        "request_id": "after-b1deb95317",
+        "status": "need_more_info",
+        "entities": {},
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "after-4e83652d15",
+        "conversation_id": "t12-7d0459872frestart",
+        "message": "Báo giá AO0839 màu trắng size M 2 cái",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Báo giá mẫu BG-86D9229C1E974AF6: Áo cổ V đắp chéo AO0839 (trắng, M), 2 × 350.000 đ = 700.000 đ. Để tạo đơn nháp thử nghiệm, chị gửi: Xác nhận báo giá BG-86D9229C1E974AF6.",
+        "ui_components": [
+          {
+            "type": "quotation_card",
+            "data": {
+              "quote_id": "BG-86D9229C1E974AF6",
+              "status": "PENDING_CONFIRMATION",
+              "product_code": "AO0839",
+              "quote_status": "PENDING_CONFIRMATION",
+              "quote_version": 1,
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "total_price": 700000,
+              "currency": "VND",
+              "in_stock": true,
+              "is_sample_data": true,
+              "requires_confirmation": true,
+              "confirmation_message": "Xác nhận báo giá BG-86D9229C1E974AF6",
+              "data_source": "sample_catalog"
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "after-4e83652d15",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    },
+    {
+      "request": {
+        "request_id": "after-5eca47a6fe",
+        "conversation_id": "t12-7d0459872frestart",
+        "message": "Xác nhận báo giá BG-86D9229C1E974AF6",
+        "context": {},
+        "history": []
+      },
+      "http": 200,
+      "response": {
+        "reply_text": "Đã ghi nhận đơn nháp thử nghiệm DRAFT-8B735E0EAA38438C theo báo giá BG-86D9229C1E974AF6.",
+        "ui_components": [
+          {
+            "type": "order_confirmation",
+            "data": {
+              "quote_id": "BG-86D9229C1E974AF6",
+              "quote_version": 1,
+              "product_code": "AO0839",
+              "product_name": "Áo cổ V đắp chéo AO0839",
+              "sku": "AO0839C063M",
+              "color": "trắng",
+              "size": "M",
+              "quantity": 2,
+              "unit_price": 350000,
+              "currency": "VND",
+              "is_sample_data": true,
+              "order_id": "DRAFT-8B735E0EAA38438C",
+              "status": "DRAFT",
+              "subtotal": 700000,
+              "total": 700000
+            }
+          }
+        ],
+        "handoff": false,
+        "intent": "order",
+        "tools_used": [
+          "catalog_fixture"
+        ],
+        "request_id": "after-5eca47a6fe",
+        "status": "success",
+        "entities": {
+          "product_code": "AO0839",
+          "size": "M",
+          "color": "trang",
+          "quantity": 2
+        },
+        "missing_fields": [],
+        "tool_calls": [],
+        "meta": {
+          "mode": "mock",
+          "prompt_version": "p8.1",
+          "llm_called": false,
+          "tokens": 0,
+          "history_trimmed": 0,
+          "sanitized": []
+        }
+      }
+    }
+  ],
+  "pytest": {
+    "local": {
+      "passed": 233,
+      "failed": 0,
+      "warnings": 373
+    },
+    "docker": {
+      "passed": 233,
+      "failed": 0,
+      "warnings": 1
+    }
+  },
+  "comparison": "Compared JSON and HTTP status after replacing generated quote and draft IDs. Verified ID relationships within each session.",
+  "mode": "mock",
+  "sales_fixture_enabled": true
+}
