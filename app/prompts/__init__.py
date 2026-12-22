@@ -9,10 +9,16 @@ __all__ = ["PROMPT_VERSION", "LEAK_MARKERS", "build_system", "build_messages", "
 
 
 def build_system(intent: str, verified: dict[str, Any]) -> str:
-    """System prompt = quy tắc chung + hướng dẫn tình huống + DỮ LIỆU XÁC THỰC (JSON)."""
+    """Ghép quy tắc chung, hướng dẫn theo intent và dữ liệu xác thực."""
     data = json.dumps(verified, ensure_ascii=False, indent=None) if verified else "(không có)"
-    return (f"{SYSTEM_PROMPT}\nHƯỚNG DẪN TÌNH HUỐNG ({intent}):\n{instruction_for(intent)}\n\n"
-            f"DỮ LIỆU XÁC THỰC:\n{data}")
+    instruction = instruction_for(intent)
+
+    return (
+        f"{SYSTEM_PROMPT}\n"
+        f"HƯỚNG DẪN TÌNH HUỐNG ({intent}):\n"
+        f"{instruction}\n\n"
+        f"DỮ LIỆU XÁC THỰC:\n{data}"
+    )
 
 
 def compact_verified(verified: dict[str, Any], max_items: int = 3, max_chars: int = 600) -> dict[str, Any]:
