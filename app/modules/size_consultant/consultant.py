@@ -260,7 +260,8 @@ class SizeConsultant:
                 text += f", hoặc size {', '.join(alternative_sizes)} nếu muốn rộng hơn"
             text += ". "
         else:
-            text += "Hiện em chưa đủ dữ liệu phù hợp để ước lượng size. "
+            text += "Hiện bảng size này chưa có quy tắc xác nhận size phù hợp, "
+            "nên em chưa thể đề xuất size chính xác cho chị. "
 
         text += (
             "Đây chỉ là ước lượng theo bảng tham khảo, chưa phải size được xác nhận "
