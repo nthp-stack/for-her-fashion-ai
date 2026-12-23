@@ -1,0 +1,435 @@
+{
+  "conversations": [
+    {
+      "conversation_id": "conv_task13_001",
+      "customer_id": 101,
+      "current_intent": "product_search",
+      "context": {
+        "product_code": null,
+        "budget_max": 800000,
+        "requested_category": "dam_cong_so"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình cần tìm đầm công sở dưới 800 nghìn."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn ưu tiên kiểu dáng hoặc màu sắc nào không?"
+        },
+        {
+          "role": "user",
+          "content": "Mình thích màu đen."
+        }
+      ],
+      "crm_updates": {
+        "interests": [
+          {
+            "value": "dam_cong_so",
+            "source": "customer_message",
+            "confirmed": true
+          }
+        ],
+        "confirmed_preferences": {
+          "preferred_colors": [
+            "den"
+          ]
+        }
+      },
+      "test_expectations": [
+        "Liên kết customer_id integer với User.id.",
+        "Không tự chọn sản phẩm nếu chưa có kết quả catalog.",
+        "Chỉ ghi nhận màu đen là preference sau khi khách nói rõ."
+      ]
+    },
+    {
+      "conversation_id": "conv_task13_002",
+      "customer_id": 101,
+      "current_intent": "size_consultation",
+      "context": {
+        "product_code": "FH-DEMO-001",
+        "size": "M",
+        "chart_id": 7,
+        "size_code": "M",
+        "size_chart_id": 7,
+        "measurements": {
+          "bust_cm": 88,
+          "waist_cm": 70,
+          "hip_cm": 94
+        },
+        "customer_size_confirmed": false
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình muốn xem size cho mẫu FH-DEMO-001."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn có thể cung cấp số đo để đối chiếu bảng size không?"
+        },
+        {
+          "role": "user",
+          "content": "Số đo vòng ngực 88, eo 70, mông 94 cm."
+        }
+      ],
+      "crm_updates": {
+        "purchase_needs": [
+          {
+            "category": "dam",
+            "occasion": "cong_so",
+            "status": "active"
+          }
+        ]
+      },
+      "test_expectations": [
+        "Một customer_id có thể liên kết nhiều conversation_id.",
+        "Adapter map chart_id sang size_chart_id khi trao đổi DTO chuẩn.",
+        "Adapter map size sang size_code; không sửa trực tiếp contract cũ.",
+        "Không đánh dấu customer_size_confirmed=true nếu khách chưa xác nhận size cuối cùng."
+      ]
+    },
+    {
+      "conversation_id": "conv_task13_003",
+      "customer_id": "guest_conv_task13_003",
+      "current_intent": "product_search",
+      "context": {
+        "requested_category": "ao_so_mi",
+        "in_stock": null,
+        "stock_confirmed": false
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Có áo sơ mi nào phù hợp đi học không?"
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn thích kiểu đơn giản hay có họa tiết? "
+        }
+      ],
+      "crm_updates": {
+        "interests": [
+          {
+            "value": "ao_so_mi",
+            "source": "inferred_from_current_request",
+            "confirmed": false
+          }
+        ]
+      },
+      "guest_identity_scope": "conversation_only",
+      "test_expectations": [
+        "Guest key dạng string được chấp nhận trong CRM Lite JSON Store.",
+        "Guest key ghép từ conversation_id chỉ có phạm vi phiên, không nhận diện cùng người ở tab/phiên khác.",
+        "Không gộp hồ sơ Guest giữa các phiên nếu chưa có anonymous visitor ID ổn định.",
+        "in_stock=null khi chưa có dữ liệu tồn kho xác nhận."
+      ]
+    },
+    {
+      "conversation_id": "conv_task13_004",
+      "customer_id": 102,
+      "current_intent": "product_search",
+      "context": {
+        "requested_category": "ao_so_mi",
+        "budget_min": 300000,
+        "budget_max": 600000,
+        "requested_colors": [
+          "trang",
+          "be"
+        ]
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình cần áo sơ mi mặc đi làm, khoảng 300 đến 600 nghìn."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn thích màu sắc nào?"
+        },
+        {
+          "role": "user",
+          "content": "Màu trắng hoặc màu be, size L."
+        }
+      ],
+      "crm_updates": {
+        "interests": [
+          {
+            "value": "ao_so_mi",
+            "source": "customer_message",
+            "confirmed": true
+          }
+        ],
+        "confirmed_preferences": {
+          "preferred_colors": [
+            "trang",
+            "be"
+          ],
+          "preferred_sizes": [
+            "L"
+          ]
+        },
+        "purchase_needs": [
+          {
+            "category": "ao_so_mi",
+            "occasion": "di_lam",
+            "status": "active"
+          }
+        ]
+      },
+      "test_expectations": [
+        "Lưu được nhiều màu yêu thích đã được khách xác nhận.",
+        "Lưu khoảng ngân sách dạng số nguyên VND.",
+        "Không tự khẳng định sản phẩm còn hàng nếu chưa có dữ liệu tồn kho xác nhận."
+      ]
+    },
+    {
+      "conversation_id": "conv_task13_005",
+      "customer_id": 103,
+      "current_intent": "product_search",
+      "context": {
+        "requested_category": "dam_du_tiec",
+        "budget_min": 500000,
+        "budget_max": 1000000,
+        "requested_color": "xanh_navy"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình muốn tìm đầm đi tiệc, ngân sách tối đa 1 triệu."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn thích màu nào và có dịp sử dụng cụ thể không?"
+        },
+        {
+          "role": "user",
+          "content": "Mình thích xanh navy."
+        }
+      ],
+      "crm_updates": {
+        "interests": [
+          {
+            "value": "dam_du_tiec",
+            "source": "customer_message",
+            "confirmed": true
+          }
+        ],
+        "confirmed_preferences": {
+          "preferred_colors": [
+            "xanh_navy"
+          ]
+        },
+        "purchase_needs": [
+          {
+            "category": "dam",
+            "occasion": "du_tiec",
+            "status": "active"
+          }
+        ]
+      },
+      "test_expectations": [
+        "Ghi nhận nhu cầu và màu sắc khách đã nói rõ.",
+        "Không tự suy ra size nếu khách chưa cung cấp hoặc xác nhận."
+      ]
+    },
+    {
+      "conversation_id": "conv_task13_006",
+      "customer_id": 103,
+      "current_intent": "product_search",
+      "context": {
+        "requested_category": "chan_vay",
+        "budget_max": 500000,
+        "returning_customer": true
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Lần trước mình có hỏi đầm đi tiệc, giờ muốn xem thêm chân váy."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn muốn tìm chân váy trong khoảng giá nào?"
+        },
+        {
+          "role": "user",
+          "content": "Dưới 500 nghìn nhé."
+        }
+      ],
+      "crm_updates": {
+        "purchase_needs": [
+          {
+            "category": "chan_vay",
+            "occasion": "di_choi",
+            "status": "exploring"
+          }
+        ]
+      },
+      "test_expectations": [
+        "Một customer_id có thể liên kết nhiều conversation_id.",
+        "Có thể ghi nhận nhu cầu mới mà không ghi đè nhu cầu cũ còn liên quan.",
+        "Không xem việc quay lại chat là bằng chứng khách đã mua hàng."
+      ]
+    },
+    {
+      "conversation_id": "conv_task13_007",
+      "customer_id": 104,
+      "current_intent": "product_search",
+      "context": {
+        "requested_category": "ao_kieu",
+        "missing_fields": [
+          "preferred_color",
+          "size",
+          "budget"
+        ]
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình muốn xem áo kiểu."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn thích màu sắc, size hoặc khoảng giá nào?"
+        },
+        {
+          "role": "user",
+          "content": "Mình chưa chọn, muốn xem mẫu trước."
+        }
+      ],
+      "crm_updates": {
+        "interests": [
+          {
+            "value": "ao_kieu",
+            "source": "inferred_from_current_request",
+            "confirmed": false
+          }
+        ]
+      },
+      "test_expectations": [
+        "Phân biệt sở thích suy luận từ yêu cầu hiện tại với sở thích khách xác nhận.",
+        "Không tự điền preferred_colors, preferred_sizes hoặc ngân sách khi khách chưa cung cấp."
+      ]
+    },
+    {
+      "conversation_id": "conv_task13_008",
+      "customer_id": 105,
+      "current_intent": "size_consultation",
+      "context": {
+        "product_code": "FH-DEMO-002",
+        "measurements": {
+          "bust_cm": 84,
+          "waist_cm": null,
+          "hip_cm": 92
+        },
+        "missing_fields": [
+          "waist_cm"
+        ],
+        "customer_size_confirmed": false
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình muốn tư vấn size mẫu FH-DEMO-002."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn gửi giúp mình số đo vòng ngực, eo và mông nhé."
+        },
+        {
+          "role": "user",
+          "content": "Ngực 84 cm, mông 92 cm; mình chưa đo vòng eo."
+        }
+      ],
+      "crm_updates": {
+        "purchase_needs": [
+          {
+            "category": "dam",
+            "occasion": "cong_so",
+            "status": "active"
+          }
+        ]
+      },
+      "test_expectations": [
+        "Chấp nhận số đo còn thiếu bằng null và xác định missing_fields.",
+        "Không kết luận size cuối cùng khi dữ liệu đo chưa đủ.",
+        "Không đặt customer_size_confirmed=true khi khách chưa xác nhận."
+      ]
+    },
+    {
+      "conversation_id": "conv_task13_009",
+      "customer_id": 106,
+      "current_intent": "quotation",
+      "context": {
+        "product_code": "FH-DEMO-003",
+        "size": "M",
+        "size_code": "M",
+        "quantity": 2,
+        "unit_price": null,
+        "quote_status": "pending_price_verification"
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình muốn lấy 2 áo khoác mẫu FH-DEMO-003, size M."
+        },
+        {
+          "role": "assistant",
+          "content": "Mình sẽ kiểm tra giá và thông tin biến thể trước khi lập báo giá."
+        }
+      ],
+      "crm_updates": {
+        "purchase_needs": [
+          {
+            "category": "ao_khoac",
+            "occasion": "di_choi",
+            "status": "active"
+          }
+        ]
+      },
+      "test_expectations": [
+        "Không tự điền unit_price khi chưa có dữ liệu giá xác nhận từ Backend.",
+        "Chỉ lập báo giá sau khi xác minh sản phẩm, biến thể và giá.",
+        "quote_status trong fixture không mặc nhiên là trường Prisma."
+      ]
+    },
+    {
+      "conversation_id": "conv_task13_010",
+      "customer_id": 106,
+      "current_intent": "order_follow_up",
+      "context": {
+        "product_code": "FH-DEMO-003",
+        "size": "M",
+        "size_code": "M",
+        "quantity": 2,
+        "order_status": "unknown",
+        "order_id": null
+      },
+      "history": [
+        {
+          "role": "user",
+          "content": "Mình quay lại hỏi đơn áo khoác hôm trước đã được xác nhận chưa?"
+        },
+        {
+          "role": "assistant",
+          "content": "Mình cần tra cứu đơn hàng từ Backend trước khi xác nhận trạng thái."
+        }
+      ],
+      "crm_updates": {
+        "purchase_needs": [
+          {
+            "category": "ao_khoac",
+            "occasion": "di_choi",
+            "status": "active"
+          }
+        ]
+      },
+      "test_expectations": [
+        "Không khẳng định đã tạo hoặc hoàn tất đơn hàng khi chưa có order_id và trạng thái Backend.",
+        "Có thể liên kết phiên hỏi lại với cùng customer_id.",
+        "Phân biệt nhu cầu mua, báo giá và đơn hàng thực tế."
+      ]
+    }
+  ]
+}
