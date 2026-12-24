@@ -51,7 +51,7 @@ OFF_TOPIC = (r"may giat", r"tu lanh", r"dieu hoa", r"dien thoai", r"laptop", r"m
              r"nau an", r"cong thuc", r"bong da", r"chinh tri", r"bau cu", r"lap trinh", r"viet code", r"python",
              r"thoi tiet", r"bai tap", r"giai toan", r"chung khoan", r"crypto", r"bitcoin", r"xo so", r"thuoc")
 
-COLORS = ("đỏ", "đen", "trắng", "kem", "xanh", "xanh lá", "xanh dương", "xanh navy", "hồng", "vàng", "nâu",
+COLORS = ("đỏ", "đen", "trắng", "kem", "xanh", "xanh lá", "xanh dương", "xanh navy", "xanh nhạt", "hồng", "vàng", "nâu",
           "tím", "xám", "cam", "be")
 SIZE_LABELS = ("XS", "S", "M", "L", "XL", "XXL", "2XL", "3XL", "FREESIZE")
 
@@ -66,6 +66,10 @@ class NLUResult:
     invalid: list[str] = field(default_factory=list)
     action: str = "new"
     clarify: list[str] = field(default_factory=list)
+    items: list[dict] = field(default_factory=list)
+    quantity_delta: int | None = None
+    stated_quantity: int | None = None
+    requested_discount_percent: int | None = None
 
     @property
     def clarification(self) -> str | None:
@@ -76,7 +80,8 @@ class NLUResult:
                   "quantity": "số lượng (số nguyên dương)", "selection": "thông tin muốn đổi",
                   "height": "chiều cao", "weight": "cân nặng", "chest": "vòng ngực",
                   "waist": "vòng eo", "hip": "vòng mông", "budget": "khoảng ngân sách",
-                  "quote_id": "mã báo giá mới nhất", "target": "sản phẩm muốn cập nhật"}
+                  "quote_id": "mã báo giá mới nhất", "target": "sản phẩm muốn cập nhật",
+                  "conversation": "yêu cầu muốn tiếp tục"}
         fields = ", ".join(labels[k] for k in self.clarify)
         return f"Dạ, chị cho em biết rõ {fields} được không ạ?"
 
@@ -85,6 +90,12 @@ _CODE = re.compile(r"\b(?:fh-demo-\d{3}|([a-z]{1,5})\d{2,6}(?:c\d+[a-z0-9]+)?)\b
 _SIZE = "|".join(s.lower() for s in SIZE_LABELS) + "|fs|xxxl"
 _COLOR_NAMES = {normalize(c): c for c in COLORS}
 _COLOR = re.compile(r"\b(?:" + "|".join(sorted(_COLOR_NAMES, key=len, reverse=True)) + r")\b")
+_MEASURE_LINK = r"\s*(?:(?:cua )?(?:minh|chi|em|toi|ban) )?(?:hien tai )?(?:la |: *)?(?:tam |khoang |gan )?"
+_ITEM_FIELDS = ("product_code", "color", "size", "quantity")
+
+
+def _codes(text: str) -> list[str]:
+    return list(dict.fromkeys(m[0].upper() for m in _CODE.finditer(text) if m[1] not in NOT_CODE_PREFIX))
 
 
 def _colors(raw: str, text: str) -> set[str]:
@@ -107,8 +118,8 @@ def _colors(raw: str, text: str) -> set[str]:
 def _selection(raw: str, text: str, ent: dict, invalid: list[str]) -> None:
     # Khi khách nêu cả giá trị cũ và mới, chỉ lấy đích của thay đổi.
     if nlu_sales.action_for(text) == "update":
-        text = re.sub(r"\btu (?:size )?\w+(?: \w+){0,2}? (?:sang|thanh) ", "sang ", text)
-    codes = {m[0].upper() for m in _CODE.finditer(text) if m[1] not in NOT_CODE_PREFIX}
+        text = nlu_sales.update_target(text)
+    codes = _codes(text)
     colors = _colors(unicodedata.normalize("NFC", raw.lower()), text)
     sizes = set(re.findall(rf"\b(?:size|sz|co)\s*({_SIZE})\b", text))
     if sizes:
@@ -145,7 +156,7 @@ def extract_entities(raw: str) -> tuple[dict, list[str]]:
 
     for key, pat in (("chest", r"(?:vong\s*1|vong nguc|nguc)"), ("waist", r"(?:vong\s*2|vong eo|eo)"),
                      ("hip", r"(?:vong\s*3|vong mong|mong)")):
-        if (m := re.search(rf"(?<![a-z]){pat}\s*(?:la|:)?\s*(\d{{2,3}})", t)):
+        if (m := re.search(rf"(?<![a-z]){pat}{_MEASURE_LINK}(\d{{2,3}})(?!\d)", t)):
             ent[key] = int(m.group(1))
     # Dạng rút gọn "86-68-90"
     if not any(k in ent for k in ("chest", "waist", "hip")):
@@ -176,12 +187,16 @@ def classify(raw: str, entities: dict) -> Intent:
     if action in {"cancel", "defer", "update", "follow_up", "confirm_request", "clarify_confirmation"}:
         return Intent.unknown
     # Không kích hoạt propose_draft_order của Task 8 chỉ vì khách hỏi báo giá.
-    if action == "quote":
+    if action in {"quote", "select", "compare"}:
         return Intent.product_info
+    if action == "discount_request":
+        return Intent.policy_faq
     if _any(t, ORDER) or re.search(r"\bmuon dat\b", t):
         return Intent.order
     if _any(t, POLICY) and not has_measure:
         return Intent.policy_faq
+    if not has_measure and re.search(r"\b(?:thong tin|co (?:nhung |cac )?size nao|cac size hien co)\b", t):
+        return Intent.product_info
     if not has_measure and re.search(r"\b(?:bao nhieu tien|gia nhiu|gia may|gia bao nhieu|bao nhieu$)\b", t):
         return Intent.product_info
     if _any(t, PRODUCT_INFO) and not has_measure:
@@ -217,26 +232,68 @@ def _merge_fields(merged: dict, values: dict, errors: list[str]) -> None:
     merged.update(values)
 
 
+def _line_items(message: str) -> list[dict]:
+    parts = nlu_sales.item_parts(message)
+    items = []
+    previous_kind = None
+    for part in parts:
+        text = nlu_sales.expand(normalize(part))
+        values, invalid = extract_entities(part)
+        if invalid or "quantity" not in values:
+            return []
+        item = {k: values[k] for k in _ITEM_FIELDS if k in values}
+        kind = re.search(r"\b(?:ao|dam|vay|quan|set)\b", text)
+        # Chỉ kế thừa mã khi hai dòng cùng loại và có mô tả biến thể.
+        if (items and "product_code" not in item and kind and kind[0] == previous_kind
+                and ("size" in item or "color" in item) and "product_code" in items[-1]):
+            item["product_code"] = items[-1]["product_code"]
+        previous_kind = kind[0] if kind else None
+        items.append(item)
+    return items
+
+
 def analyze(message: str, history_user_texts: list[str]) -> NLUResult:
     """Ý định lấy từ tin nhắn hiện tại; thực thể gộp từ lịch sử (cũ → mới), tin hiện tại ghi đè."""
     merged: dict = {}
     current, invalid = extract_entities(message)
     intent = classify(message, current)
-    action = nlu_sales.action_for(nlu_sales.expand(normalize(message)))
+    text_now = nlu_sales.expand(normalize(message))
+    action = nlu_sales.action_for(text_now)
     if intent == Intent.prompt_injection:
         return NLUResult(intent, current, invalid)
+    if action == "compare":
+        codes = _codes(text_now)
+        return NLUResult(intent, action=action, items=[{"product_code": code} for code in codes],
+                         clarify=["product_code"] if len(codes) < 2 else [])
+    if action == "discount_request":
+        percent = re.search(r"(?<![\d.,-])(\d{1,3})\s*%", text_now)
+        requested = int(percent[1]) if percent and int(percent[1]) <= 100 else None
+        return NLUResult(intent, action=action, requested_discount_percent=requested)
+    if action in {"quote", "select"} and (items := _line_items(message)):
+        missing = [k for k in _ITEM_FIELDS if any(k not in item for item in items)]
+        return NLUResult(intent, action=action, items=items, clarify=missing)
+    delta = nlu_sales.quantity_delta(text_now) if action == "update" else None
+    base = nlu_sales.stated_quantity(text_now) if delta is not None else None
     prev = Intent.unknown
     for text in history_user_texts:
         values, errors = extract_entities(text)
         previous_action = nlu_sales.action_for(nlu_sales.expand(normalize(text)))
         prev = classify(text, values)
-        if previous_action == "cancel":
+        if previous_action == "cancel" and "chua muon dat" in normalize(text):
+            continue
+        if previous_action in {"cancel", "compare"} or nlu_sales.item_parts(text):
             merged.clear()
             continue
         if previous_action != "defer" and prev != Intent.prompt_injection:
             _merge_fields(merged, values, errors)
+    if delta is not None and base is not None and base == merged.get("quantity") and base + delta > 0:
+        # Chuyển phép thay đổi cho Context, không ghi số lượng cuối vào phiên.
+        if "quantity" in invalid:
+            invalid.remove("quantity")
+        merged.pop("quantity")
     if action == "cancel":
-        merged.clear()
+        if "chua muon dat" not in text_now:
+            merged.clear()
     elif action != "defer":
         _merge_fields(merged, current, invalid)
     # Câu nối tiếp ngắn ("cao 1m6 nặng 52kg") sau khi đã hỏi size → vẫn là tư vấn size.
@@ -246,16 +303,23 @@ def analyze(message: str, history_user_texts: list[str]) -> NLUResult:
         elif prev == Intent.order and current.keys() & {"product_code", "color", "size", "quantity"}:
             intent = prev
     clarify = invalid.copy()
-    if action == "quote":
-        clarify.extend(k for k in ("product_code", "color", "size", "quantity")
+    if action in {"quote", "select"}:
+        clarify.extend(k for k in _ITEM_FIELDS
                        if k not in merged and k not in clarify)
+    if intent == Intent.order and "product_code" not in merged and "product_code" not in clarify:
+        clarify.append("product_code")
+    if action == "follow_up" and "tiep tuc" in text_now and "product_code" not in merged:
+        clarify.append("conversation")
     if action == "update":
+        if "mau khac" in text_now and "color" not in current:
+            merged.pop("color", None)
+            clarify.append("color")
         if not current and not clarify:
             clarify.append("selection")
-        elif "product_code" not in merged and not clarify:
+        if "product_code" not in merged and "product_code" not in clarify:
             clarify.append("target")
     if action == "clarify_confirmation":
         clarify.append("quote_id")
     if intent == Intent.order and invalid:
         intent = Intent.unknown
-    return NLUResult(intent, merged, invalid, action, clarify)
+    return NLUResult(intent, merged, invalid, action, clarify, quantity_delta=delta, stated_quantity=base)

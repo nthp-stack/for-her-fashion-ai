@@ -24,10 +24,20 @@ def expand(text: str) -> str:
     return text
 
 
+_REPLACEMENT = re.compile(r"\bkhong lay\b[^.!?]{1,90}\b(?:doi|chuyen) sang\b")
+_UPDATE = re.compile(
+    r"\b(?:doi (?:sang|thanh|mau|so luong|san pham|tu)|doi size (?:sang |thanh )?[smlx]+"
+    r"|doi (?:\w+ ){1,6}(?:sang|thanh)|cap nhat|thay doi|tang (?:len|\d+)"
+    r"|giam (?:con|xuong)|them \d+|bot \d+)\b"
+)
+
+
 def action_for(text: str) -> str:
     """Tín hiệu nội bộ, không xác nhận giao dịch hay thay đổi trạng thái."""
     if re.search(r"\b(?:(?:khong|chua|dung) (?:huy|doi)|suy nghi|can nhac|de sau|khoan da)\b", text):
         return "defer"
+    if _REPLACEMENT.search(text) and not re.search(r"\bhuy\b", text):
+        return "update"
     if re.search(r"\b(?:huy|tu choi|(?:khong|chua|dung)(?: muon| can)? "
                  r"(?:dat|mua|lay|dong y|xac nhan|chot|bao gia)|thoi khoi)\b", text):
         return "cancel"
@@ -35,16 +45,31 @@ def action_for(text: str) -> str:
         return "follow_up"
     if re.search(r"\b(?:chinh sach|doi tra|tra hang|bao hanh|hoan tien)\b", text):
         return "new"
-    if re.search(r"\b(?:doi (?:sang|thanh|mau|so luong|san pham|tu)|doi size (?:sang |thanh )?[smlx]+"
-                 r"|cap nhat|thay doi|tang (?:len|\d+)|giam (?:con|xuong)|them \d+|bot \d+)\b", text):
+    if _UPDATE.search(text):
         return "update"
+    if re.search(r"\b(?:tiep tuc (?:don|tu van|mua|bao gia)|quay lai .*luc nay)\b", text):
+        return "follow_up"
+    if re.search(r"\b(?:xin giam|giam (?:gia|cho)|chiet khau)\b.*\d+\s*%", text):
+        return "discount_request"
+    if re.search(r"\bso sanh\b", text):
+        return "compare"
     if re.fullmatch(r"xac nhan(?: bao gia)? bg-[a-f0-9]{16}[.!]?", text):
         return "confirm_request"
     if re.search(r"\b(?:xac nhan bao gia|dong y)\b", text):
         return "clarify_confirmation"
     if re.search(r"\b(?:bao gia|tinh (?:tong |thanh )?tien|tong (?:cong|tien) bao nhieu)\b", text):
         return "quote"
+    if re.search(r"\b(?:minh|chi|em|toi|muon) lay (?:am |[+-]?\d|ao\b|dam\b|quan\b|vay\b)", text):
+        return "select"
     return "new"
+
+
+def update_target(text: str) -> str:
+    """Chỉ lấy phần thay thế, tránh dùng nhầm sản phẩm hoặc size bị bỏ."""
+    if replacement := _REPLACEMENT.search(text):
+        return text[replacement.end():].strip()
+    text = re.sub(r"\btu (?:size )?\w+(?: \w+){0,2}? (?:sang|thanh) ", "sang ", text)
+    return re.sub(r"\bsize \w+ (?:sang|thanh) (?:size )?", "size ", text)
 
 
 _AMOUNT = r"(\d{1,9}(?:[.,]\d{1,3}){0,2})"
@@ -72,6 +97,37 @@ def budget(text: str) -> dict:
 _COUNT = r"(?<![\w.,+-])((?:am )?[+-]?\d+(?:[.,]\d+)?)"
 _ITEMS = r"(?:cai|chiec|bo|san pham|ao|quan|dam|vay|set)"
 _BY_UNIT = re.compile(rf"{_COUNT}\s*{_ITEMS}\b")
+_DELTA = re.compile(rf"\b(them|bot|tang|giam) ([1-9]\d{{0,8}})\s*{_ITEMS}\b")
+_LINE_BREAK = re.compile(
+    rf"(?:\b(?:và|va|cùng|cung)\b|[,;+])\s*(?=(?:âm |am )?[+-]?\d+\s*"
+    rf"(?:{_ITEMS}|áo|quần|đầm|váy|cái|chiếc|bộ|sản phẩm)\b)", re.I
+)
+
+
+def item_parts(raw: str) -> list[str]:
+    """Giữ dấu tiếng Việt cho từng dòng. 'hoặc' không phải dấu nối hai dòng."""
+    boundaries = list(_LINE_BREAK.finditer(raw))
+    if not boundaries:
+        return []
+    starts = [0] + [m.end() for m in boundaries]
+    ends = [m.start() for m in boundaries] + [len(raw)]
+    return [raw[a:b] for a, b in zip(starts, ends)]
+
+
+def quantity_delta(text: str) -> int | None:
+    matches = list(_DELTA.finditer(text))
+    if len(matches) != 1:
+        return None
+    m = matches[0]
+    return int(m[2]) * (-1 if m[1] in ("bot", "giam") else 1)
+
+
+def stated_quantity(text: str) -> int | None:
+    """Số lượng ban đầu trong câu 'đổi 2 áo ... và lấy thêm 1 cái'."""
+    m = re.search(rf"\bdoi ([1-9]\d{{0,8}}) {_ITEMS}\b", text)
+    return int(m[1]) if m else None
+
+
 _BY_ACTION = re.compile(
     rf"\b(?:so luong(?: la| thanh| len| con| sang)?|doi thanh|tang len|giam (?:xuong|con)|lay)"
     rf"\s*[:=]?\s*{_COUNT}(?=\s|$|[!?;]|[.,](?!\d)|{_ITEMS}\b)"
