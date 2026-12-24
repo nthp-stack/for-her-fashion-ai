@@ -23,12 +23,12 @@ Sau khi hoàn thành Core MVP (tư vấn sản phẩm, tư vấn size, báo giá
 
 ## 2. CÁCH GHI NHẬN SỞ THÍCH VÀ NHU CẦU MUA SẮM
 
+Theo báo cáo *The State of Fashion: Technology* (McKinsey & The Business of Fashion, 2022), việc siết chặt quy định bảo vệ dữ liệu cùng động thái của Apple và Google làm hạn chế dữ liệu bên thứ ba, khiến các doanh nghiệp tập trung hơn vào thu thập dữ liệu bên thứ nhất (first-party data) và cá nhân hóa dựa trên dữ liệu khách hàng trực tiếp cung cấp.
+
 Trong hội thoại, khách hàng thường nêu nhu cầu theo ngữ cảnh (ví dụ: *"tìm đầm đi tiệc, thích màu pastel, form suông"*). Hệ thống phân tách hai loại dữ liệu thu thập:
 
 ### 2.1. Dữ liệu tường minh do khách hàng cung cấp
-Theo báo cáo *The State of Fashion: Technology* (McKinsey & The Business of Fashion, 2022), việc siết chặt quy định bảo vệ dữ liệu cùng động thái của Apple và Google làm hạn chế dữ liệu bên thứ ba, khiến các doanh nghiệp tập trung hơn vào thu thập dữ liệu bên thứ nhất (first-party data) và cá nhân hóa dựa trên dữ liệu khách hàng trực tiếp cung cấp.
-
-Trong For Her Fashion AI, các thông tin khách hàng chủ động nêu và xác nhận được lưu vào `confirmed_preferences` và `purchase_needs` của CRM Lite:
+Các thông tin khách hàng chủ động nêu và xác nhận được lưu vào `confirmed_preferences` và `purchase_needs` của CRM Lite:
 * Thông tin kích cỡ: số đo (`chest`, `waist`, `hip`), `recommended_size` kèm `customer_size_confirmed=true` khi khách xác nhận lựa chọn.
 * Thuộc tính ưa thích: màu sắc (`preferred_colors`), chất liệu, phom dáng, khoảng ngân sách (`max_price`).
 * Nhu cầu theo dịp mặc: công sở, đi tiệc, dạo phố, du lịch gắn trạng thái `active` hoặc `completed`.
@@ -42,14 +42,14 @@ Thu thập từ hành vi trong phiên chat và hệ thống Web (khi tích hợp
 
 ### 2.3. Nguyên tắc ghi nhận, đồng ý và thời hạn lưu dữ liệu
 * **Tách hỏi thử và xác nhận:** Chỉ cập nhật `confirmed_preferences` khi khách xác nhận rõ hoặc hoàn tất báo giá/đơn nháp; không mặc định gán thành sở thích cố định khi khách mới hỏi tham khảo.
-* **Thông báo, đồng ý và thời hạn lưu (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, hiệu lực từ 01/01/2026):** Việc ghi nhận sở thích ngầm kèm trọng số theo thời gian là hoạt động lập hồ sơ khách hàng. Hệ thống cần thông báo rõ mục đích và xin sự đồng ý (opt-in) trước khi lưu hồ sơ sở thích dài hạn, đặt thời hạn lưu giữ (TTL) cho `interests` không còn tương tác, và có cơ chế xóa hoặc ẩn danh hồ sơ khi khách yêu cầu. Nghĩa vụ pháp lý cụ thể cần doanh nghiệp xác nhận với bộ phận pháp chế.
+* **Thông báo, đồng ý và thời hạn lưu:** Để phù hợp với Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (hiệu lực 01/01/2026), đề xuất thiết kế theo hướng: thông báo mục đích, xin đồng ý trước khi lưu hồ sơ dài hạn, đặt thời hạn lưu cho `interests` không còn tương tác, và có cách xóa hoặc ẩn danh hồ sơ khi khách yêu cầu. Nghĩa vụ cụ thể do doanh nghiệp xác nhận với bộ phận pháp chế.
 * **Tách biệt định danh khi phân tích chung:** Không đưa số điện thoại, email, địa chỉ vào tập dữ liệu tổng hợp xu hướng.
 
 ---
 
 ## 3. PHƯƠNG PHÁP GỢI Ý SẢN PHẨM & ĐIỀU KIỆN CHUYỂN CẤP
 
-Hiện tại catalog thử nghiệm chỉ có 15–30 sản phẩm mẫu, lượng đơn và hồ sơ khách hàng còn nhỏ. Do đó, các phương pháp gợi ý phải đi theo từng cấp độ gắn với điều kiện dữ liệu thực tế:
+Hiện tại catalog thử nghiệm có 30 sản phẩm mẫu, lượng đơn và hồ sơ khách hàng còn nhỏ. Do đó, các phương pháp gợi ý phải đi theo từng cấp độ gắn với điều kiện dữ liệu thực tế:
 
 ### Cấp độ 1: Lọc theo luật và độ vừa (Rule-based & Fit-Aware Scoring)
 * **Điều kiện bắt đầu:** Đã có CRM Lite lưu `confirmed_preferences` và catalog đã bổ sung `occasion_tags`.
@@ -59,7 +59,7 @@ Hiện tại catalog thử nghiệm chỉ có 15–30 sản phẩm mẫu, lượ
   * Giải thích được căn cứ gợi ý cho khách (ví dụ: khớp màu đã chọn và còn hàng size M), không cần dữ liệu lớn.
 
 ### Cấp độ 2: Gợi ý theo phiên và mô hình lai (Session-Based & Hybrid Recommender)
-* **Điều kiện bắt đầu:** Catalog đạt tối thiểu khoảng 100–200 sản phẩm hoạt động, có tối thiểu 500–1.000 đơn hàng/phiên tương tác có nhãn phản hồi (`OrderItem`, `WishlistItem`) để tránh ma trận dữ liệu quá thưa (con số cụ thể do nhóm chốt khi vào pha tích hợp).
+* **Điều kiện bắt đầu:** Catalog đạt tối thiểu 100–200 sản phẩm hoạt động, có tối thiểu 500–1.000 đơn hàng/phiên tương tác có nhãn phản hồi (`OrderItem`, `WishlistItem`) để tránh ma trận dữ liệu quá thưa (ngưỡng khởi điểm do nhóm đề xuất, chưa có căn cứ thực nghiệm; sẽ chốt lại khi vào pha tích hợp).
 * **Cách hoạt động:**
   * **Gợi ý theo phiên (Session-Based):** Phân tích chuỗi câu hỏi ngay trong `conversation_id` hiện tại để phục vụ khách vãng lai chưa có hồ sơ dài hạn (vì nhu cầu thời trang thay đổi theo từng dịp).
   * **Lọc theo nội dung (Content-Based):** Dùng embedding văn bản/hình ảnh sản phẩm (phom dáng, chất liệu, dịp mặc) để gợi ý mẫu mới nhập kho chưa có lượt mua (giải quyết Cold-Start).
@@ -68,14 +68,14 @@ Hiện tại catalog thử nghiệm chỉ có 15–30 sản phẩm mẫu, lượ
 ### Cấp độ 3: Gợi ý phối đồ hoàn chỉnh (Complete-the-Look)
 * **Điều kiện bắt đầu:** Đạt đủ điều kiện của Cấp độ 2, có dữ liệu gán nhãn phối bộ (outfit tags) trên catalog và lịch sử mua nhiều món trong cùng một đơn.
 * **Cách hoạt động:** Khi khách chọn một món lẻ (ví dụ quần baggy hoặc chân váy), AI gợi ý thêm áo hoặc phụ kiện cùng tông và phù hợp dịp mặc.
-* *(Ghi chú về số liệu tham khảo ngành: các case study của nhà cung cấp về tính năng gợi ý phối đồ công bố mức tăng AOV rất khác nhau, từ khoảng 3% đến 39% — ví dụ Forrester TEI của Stylitics ghi nhận 10%, PUMA 3%, Boohoo 12%, Stefanel 23%, Rhone 39%; các số này chưa được kiểm chứng độc lập và không dùng làm mức kỳ vọng cho For Her Fashion).*
+* *(Ghi chú về số liệu tham khảo ngành: Các case study của nhà cung cấp về gợi ý phối đồ công bố mức tăng AOV từ khoảng 3% đến 39% (Forrester TEI của Stylitics 10%, PUMA 3%, Rhone 39%). Các số này do nhà cung cấp công bố, chưa kiểm chứng độc lập và không dùng làm mức kỳ vọng cho For Her Fashion.)*
 
 ---
 
 ## 4. TỔNG HỢP SẢN PHẨM, MÀU SẮC VÀ SIZE ĐƯỢC QUAN TÂM
 
 Luồng tổng hợp chạy định kỳ (theo ngày/tuần) qua 3 bước:
-1. **Ghi nhận sự kiện hội thoại ẩn danh:** Mỗi lượt gọi `POST /v1/ai/orchestrate` ghi lại bản ghi không chứa PII, gồm `timestamp`, `intent`, `product_codes`, `product_type`, `colors`, `sizes`, `measurements_bucket`, `budget_range`, `result_count`, `quote_created`, `draft_created`, `reason`.
+1. **Ghi nhận sự kiện hội thoại ẩn danh:** Mỗi lượt gọi `POST /v1/ai/orchestrate` ghi lại bản ghi gồm `timestamp`, `intent`, `product_codes`, `product_type`, `colors`, `sizes`, `measurements_bucket`, `budget_range`, `result_count`, `quote_created`, `draft_created`, `reason`. Sự kiện không lưu `customer_id` và `conversation_id`, hoặc chỉ lưu mã băm xoay vòng theo tuần để tránh truy ngược danh tính người dùng.
 2. **Tổng hợp theo thuộc tính:**
    * Theo sản phẩm (`product_code`, `sku`): đếm lượt hỏi thông tin, tư vấn size, lập báo giá và tạo đơn nháp.
    * Theo màu sắc & chất liệu: chuẩn hóa các từ đồng nghĩa (ví dụ `"kem"`, `"be"`) về danh sách `colors` chuẩn của cửa hàng.
@@ -90,7 +90,7 @@ Luồng tổng hợp chạy định kỳ (theo ngày/tuần) qua 3 bước:
 
 | Nhóm | Tên chỉ số | Công thức / Điều kiện tính | Ý nghĩa sử dụng |
 | :--- | :--- | :--- | :--- |
-| **Xu hướng nhu cầu** | **Demand Velocity** | `(Lượt hỏi tuần này - Tuần trước) / Tuần trước`. **Điều kiện:** chỉ tính khi tuần trước đạt ngưỡng tối thiểu (ví dụ $\ge 20$ lượt/tuần) để tránh nhiễu khi số lượng quá nhỏ (như 2 lên 4 lượt = +100%). | Nhận biết nhóm sản phẩm/màu sắc tăng nhu cầu thực sự theo tuần. |
+| **Xu hướng nhu cầu** | **Demand Velocity** | `(Lượt hỏi tuần này - Tuần trước) / Tuần trước`. **Điều kiện:** chỉ tính khi tuần trước đạt ngưỡng tối thiểu (ví dụ từ 20 lượt mỗi tuần trở lên) để tránh nhiễu khi số lượng quá nhỏ (như 2 lên 4 lượt = +100%). | Nhận biết nhóm sản phẩm/màu sắc tăng nhu cầu thực sự theo tuần. |
 | **Xu hướng nhu cầu** | **Top Requested Attributes** | Xếp hạng Top 10 `product_code`, `color`, `size_code`, `occasion` theo tuần/tháng | Hỗ trợ ưu tiên hiển thị và nhập hàng. |
 | **Xu hướng nhu cầu** | **Zero-Result Rate** | `Số lượt tìm kiếm trả về 0 sản phẩm / Tổng số lượt tìm kiếm` | Phát hiện sản phẩm, size hoặc mức giá khách cần nhưng danh mục chưa có. |
 | **Size & Vận hành** | **Size Demand vs. Stock Gap** | Chênh lệch tỷ lệ giữa `recommended_size` được hỏi và tồn kho thực tế theo size | Phát hiện tình trạng lệch cơ cấu size nhập kho. |
@@ -111,9 +111,9 @@ Luồng tổng hợp chạy định kỳ (theo ngày/tuần) qua 3 bước:
 > **Ghi chú tương thích tên field (theo Review Task 13.3):** Tài liệu này dùng `size_code` và `size_chart_id` theo chuẩn tầng CRM Lite và DTO tích hợp Backend (`04_data_schema_mapping.md`). Trong các `ui_components` và `DraftOrder` hiện tại của Task 8–11, hệ thống vẫn giữ `size` và `chart_id` và ánh xạ qua lớp adapter để không làm gãy kiểm thử cũ.
 
 ### 6.2. Dữ liệu cần bổ sung sau MVP
-1. **Nhãn ngữ cảnh sản phẩm:** Thêm `occasion_tags` (dịp mặc), `style_tags` (phong cách) và `fit_type` (phom dáng) vào bảng `Product` — hiện `service.py` (Task 9) chưa có nhãn dịp mặc nên phải báo giới hạn khi khách hỏi theo dịp.
-2. **Event Log tương tác ẩn danh (`ai_interaction_events`):** Lưu `intent`, thuộc tính trích xuất, `result_count`, `recommended_codes`, `selected_code`, `quote_id`, `draft_created`.
-3. **Phản hồi sau mua từ Backend:** `order_status` thực tế và `return_reason` (hoàn hàng do chật/rộng, khác màu, đổi ý).
+1. **Nhãn ngữ cảnh sản phẩm:** Thêm `occasion_tags` (dịp mặc), `style_tags` (phong cách), `fit_type` (phom dáng) và `outfit_tags` (nhãn phối bộ cho Cấp độ 3) vào bảng `Product` — hiện `service.py` (Task 9) chưa có nhãn dịp mặc nên phải báo giới hạn khi khách hỏi theo dịp.
+2. **Event Log tương tác ẩn danh (`ai_interaction_events`):** Lưu `intent`, thuộc tính trích xuất, `result_count`, `recommended_codes`, `selected_code`, `quote_id`, `draft_created` (không lưu `customer_id` và `conversation_id`, hoặc chỉ dùng mã băm xoay vòng theo tuần).
+3. **Phản hồi sau mua & lịch sử đơn nhiều món từ Backend:** `order_status` thực tế, `return_reason` (hoàn hàng do chật/rộng, khác màu, đổi ý) và lịch sử đơn có nhiều món (`multi-item OrderItem`) để phục vụ gợi ý phối đồ ở Cấp độ 3.
 4. **Ảnh sản phẩm chuẩn hóa:** Để phục vụ trích xuất đặc trưng hình ảnh khi đủ điều kiện lên Cấp độ 2.
 
 ---
@@ -137,7 +137,5 @@ Luồng tổng hợp chạy định kỳ (theo ngày/tuần) qua 3 bước:
 
 1. **Báo cáo ngành:** McKinsey & The Business of Fashion (BoF), *The State of Fashion: Technology* (2022) — về cá nhân hóa, thu thập dữ liệu bên thứ nhất và tác động của việc hạn chế dữ liệu bên thứ ba.
 2. **Tài liệu nội bộ dự án:** `docs/task13/04_data_schema_mapping.md`, `app/modules/sales_assistant/`, `app/modules/size_consultant/`, `app/modules/quotation_order/`.
-3. **Tài liệu/case study từ nhà cung cấp (chưa kiểm chứng độc lập, chỉ dùng tham khảo khái niệm và KPI):**
-   * *Conversational Commerce & Fashion AI:* blog sản phẩm của Kleep.ai, Vizio.ai, Okundata (trích xuất thuộc tính hội thoại, Size Curve, Fit-Related Return Rate).
-   * *AOV & Outfit Recommendation Case Studies:* báo cáo Forrester TEI của Stylitics và số liệu tự công bố của các thương hiệu/nhà cung cấp (PUMA, Boohoo, Stefanel, Rhone).
-   * *Trend Forecasting & Session-Based Recommendation:* blog kỹ thuật của Heuritech và tài liệu tổng quan về Session-Based Recommendation Systems.
+3. **Tài liệu/case study từ nhà cung cấp (chưa kiểm chứng độc lập, không dùng làm mức kỳ vọng cho dự án):**
+   * *Case study gợi ý phối đồ và AOV:* báo cáo Forrester TEI của Stylitics (10%), số liệu tự công bố của PUMA (3%) và Rhone (39%).
