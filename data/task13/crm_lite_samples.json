@@ -1,0 +1,62 @@
+{
+  "is_test_data": true,
+  "description": "Dữ liệu giả lập cho kiểm thử CRM Lite. Các response chỉ chứa các trường cần cho ví dụ.",
+  "turns": [
+    {
+      "identity": {"customer_id": 1306, "session_id": "ss-01", "conversation_id": "cv-01"},
+      "request": {"request_id": "crm-01", "conversation_id": "cv-01", "message": "Mình thích màu trắng, đang tìm áo đi làm. Nhớ giúp mình mẫu AO0474 nhé."},
+      "response": {"request_id": "crm-01", "intent": "product_info", "status": "success", "reply_text": "Chị muốn xem mẫu AO0474."},
+      "update": {
+        "confirmed": true, "source": "customer", "customer_name": "Khách thử 01",
+        "interests": ["AO0474"], "purchase_needs": ["Áo đi làm"],
+        "confirmed_preferences": {"preferred_colors": ["trắng"]}
+      },
+      "summary": "Khách xác nhận nhu cầu áo đi làm và quan tâm AO0474."
+    },
+    {
+      "identity": {"customer_id": 1306, "session_id": "ss-01", "conversation_id": "cv-01"},
+      "request": {"request_id": "crm-02", "conversation_id": "cv-01", "message": "Báo giá 2 áo AO0474 trắng size FREESIZE."},
+      "response": {
+        "request_id": "crm-02", "intent": "order", "status": "success", "reply_text": "Đây là báo giá mẫu.",
+        "tools_used": ["catalog_fixture"],
+        "ui_components": [{"type": "quotation_card", "data": {
+          "quote_id": "BG-0000000000001306", "quote_version": 1, "quote_status": "PENDING_CONFIRMATION",
+          "product_code": "AO0474", "sku": "AO0474C063FS", "color": "trắng", "size": "FREESIZE",
+          "quantity": 2, "unit_price": 345000, "total_price": 690000, "currency": "VND", "is_sample_data": true
+        }}]
+      },
+      "summary": "Khách nhận báo giá mẫu cho hai áo."
+    },
+    {
+      "identity": {"customer_id": 1306, "session_id": "ss-01", "conversation_id": "cv-01"},
+      "request": {"request_id": "crm-03", "conversation_id": "cv-01", "message": "Xác nhận báo giá BG-0000000000001306"},
+      "response": {
+        "request_id": "crm-03", "intent": "order", "status": "success", "reply_text": "Đã ghi nhận đơn nháp thử nghiệm.",
+        "tools_used": ["catalog_fixture"],
+        "ui_components": [{"type": "order_confirmation", "data": {
+          "quote_id": "BG-0000000000001306", "quote_version": 1, "order_id": "DRAFT-TEST-1306", "status": "DRAFT",
+          "product_code": "AO0474", "sku": "AO0474C063FS", "color": "trắng", "size": "FREESIZE",
+          "quantity": 2, "unit_price": 345000, "subtotal": 690000, "total": 690000,
+          "currency": "VND", "is_sample_data": true
+        }}]
+      },
+      "summary": "Module báo giá trả về đơn nháp thử nghiệm."
+    },
+    {
+      "identity": {"customer_id": 1306, "session_id": "ss-02", "conversation_id": "cv-02"},
+      "request": {"request_id": "crm-04", "conversation_id": "cv-02", "message": "Từ giờ mình thích màu đen. Nhớ thêm áo AO0839."},
+      "response": {"request_id": "crm-04", "intent": "product_info", "status": "success", "reply_text": "Đã nhận thông tin."},
+      "update": {
+        "confirmed": true, "source": "customer", "interests": ["AO0474", "AO0839"],
+        "confirmed_preferences": {"preferred_colors": ["đen"]}
+      },
+      "summary": "Khách cập nhật màu yêu thích và bổ sung sản phẩm quan tâm."
+    },
+    {
+      "identity": {"customer_id": "guest_cv-03", "session_id": "ss-03", "conversation_id": "cv-03"},
+      "request": {"request_id": "crm-05", "conversation_id": "cv-03", "message": "Mình hỏi thử size M cho bạn thôi."},
+      "response": {"request_id": "crm-05", "intent": "size_advice", "status": "need_more_info", "reply_text": "Chị muốn xem mẫu nào?", "entities": {"size": "M"}},
+      "summary": "Khách vãng lai hỏi hộ, chưa xác nhận sở thích."
+    }
+  ]
+}
