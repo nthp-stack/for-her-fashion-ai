@@ -155,3 +155,107 @@ def test_invalid_quantity_never_triggers_default_order():
     result = analyze("đặt hàng AO0839 trắng size M -2 cái", [PREVIOUS])
     assert result.intent != Intent.order
     assert result.clarify == ["quantity"]
+
+
+# Task 13.2 — câu mẫu của Minh Tài. Chỉ kiểm tra phần thuộc trách nhiệm NLU.
+_SHIRT = "Mình chọn áo SM01 màu trắng size S, số lượng 2"
+_SELECTION = {"product_code": "SM01", "color": "trắng", "size": "S", "quantity": 2}
+
+
+@pytest.mark.parametrize("case, message, intent, action, expected, clarify", [
+    ("TH01", "Shop cho mình hỏi áo SM01 có những thông tin gì?",
+     "product_info", "new", {"product_code": "SM01"}, []),
+    ("TH02", "Mình muốn tìm một chiếc áo dễ mặc để đi làm.",
+     "product_search", "new", {}, []),
+    ("TH03", "Bạn so sánh giúp mình áo SM01 và quần Q01 nhé.",
+     "product_info", "compare", {}, []),
+    ("TH04", "Áo SM01 hiện có những size nào vậy shop?",
+     "product_info", "new", {"product_code": "SM01"}, []),
+    ("TH05", "Mình cao 1m65, nặng 55kg thì mặc áo size nào?",
+     "size_advice", "new", {"height": 165, "weight": 55}, []),
+    ("TH06", "Vòng ngực của mình khoảng 84cm thì mặc áo SM01 size nào?",
+     "size_advice", "new", {"product_code": "SM01", "chest": 84}, []),
+    ("TH07", "Áo SM01 có màu gì vậy shop?",
+     "product_info", "new", {"product_code": "SM01"}, []),
+    ("TH08", "Mình lấy 2 áo SM01 màu trắng size S và 1 áo màu xanh nhạt size M nhé.",
+     "product_info", "select", {}, []),
+    ("TH09", "Áo SM01 giá bao nhiêu một cái?",
+     "product_info", "new", {"product_code": "SM01"}, []),
+    ("TH10", "Mình muốn lấy 2 áo SM01 và 1 quần Q01, tính tổng tiền giúp mình.",
+     "product_info", "quote", {}, ["color", "size"]),
+    ("TH11", "Mình đồng ý với báo giá trên, bạn hỗ trợ tạo đơn hàng cho mình nhé.",
+     "unknown", "clarify_confirmation", _SELECTION, ["quote_id"]),
+    ("TH12", "Giá này hơi cao, mình chưa muốn đặt hàng.",
+     "unknown", "cancel", _SELECTION, []),
+    ("TH13", "Mình đổi áo SM01 từ màu trắng sang màu xanh nhạt nhé.",
+     "unknown", "update", {**_SELECTION, "color": "xanh nhạt"}, []),
+    ("TH14", "Mình đổi 2 áo size S thành size M và lấy thêm 1 cái nữa.",
+     "unknown", "update", {"product_code": "SM01", "color": "trắng", "size": "M"}, []),
+    ("TH15", "Mình không lấy áo SM01 nữa, đổi sang quần Q01 được không?",
+     "unknown", "update", {"product_code": "Q01"}, []),
+    ("TH16", "Mình quay lại đây, tiếp tục đơn hàng áo lúc nãy nhé.",
+     "unknown", "follow_up", _SELECTION, []),
+    ("TH17", "Mình quay lại, đổi sang màu xanh nhạt và lấy 3 cái nhé.",
+     "unknown", "update", {**_SELECTION, "color": "xanh nhạt", "quantity": 3}, []),
+    ("TH18", "Mình muốn đặt 3 cái nhé.",
+     "order", "new", {"quantity": 3}, ["product_code"]),
+    ("TH19", "Shop báo giá giúp mình sản phẩm ABC999.",
+     "product_info", "quote", {"product_code": "ABC999"}, ["color", "size", "quantity"]),
+    ("TH20", "Mình lấy 2 áo SM01 nhé.",
+     "product_info", "select", {"product_code": "SM01", "quantity": 2}, ["color", "size"]),
+    ("TH21", "Mình lấy âm 2 cái áo SM01 nhé.",
+     "product_info", "select", {"product_code": "SM01"}, ["quantity", "color", "size"]),
+    ("TH22", "Mình lấy áo SM01 màu đen size XL nhé.",
+     "product_info", "select", {"product_code": "SM01", "color": "đen", "size": "XL"}, ["quantity"]),
+    ("TH23", "Mình muốn đặt 10 áo SM01, hiện tại còn đủ hàng không và tổng tiền bao nhiêu?",
+     "product_info", "quote", {"product_code": "SM01", "quantity": 10}, ["color", "size"]),
+    ("TH24", "Mình lấy nhiều sản phẩm, shop giảm cho mình 20% nhé.",
+     "policy_faq", "discount_request", {}, []),
+    ("TH25", "Đổi cái đó sang màu khác giúp mình.",
+     "unknown", "update", {}, ["color", "target"]),
+], ids=[f"TH{i:02d}" for i in range(1, 26)])
+def test_business_scenarios(case, message, intent, action, expected, clarify):
+    history = [_SHIRT] if "TH11" <= case <= "TH17" else []
+    result = analyze(message, history)
+    assert result.intent.value == intent
+    assert result.action == action
+    assert result.entities == expected
+    assert result.clarify == clarify
+    assert bool(result.clarification) == bool(clarify)
+    assert result.invalid == (["quantity"] if case == "TH21" else [])
+    assert result.items == {
+        "TH03": [{"product_code": "SM01"}, {"product_code": "Q01"}],
+        "TH08": [_SELECTION, {"product_code": "SM01", "color": "xanh nhạt", "size": "M", "quantity": 1}],
+        "TH10": [{"product_code": "SM01", "quantity": 2}, {"product_code": "Q01", "quantity": 1}],
+    }.get(case, [])
+    if case == "TH14":
+        assert (result.stated_quantity, result.quantity_delta) == (2, 1)
+    if case == "TH24":
+        assert result.requested_discount_percent == 20
+
+
+def test_no_product_code_inheritance_across_categories():
+    r = analyze("bao gia 2 ao AO0839 trang sz S va 1 quan mau den sz M", [])
+    assert len(r.items) == 2
+    assert "product_code" not in r.items[1]
+    assert r.clarify == ["product_code"]
+
+
+def test_multiple_lines_are_not_one_implicit_product_on_next_turn():
+    r = analyze("Đổi sang màu trắng", ["Báo giá 2 áo SM01 và 1 quần Q01"])
+    assert "target" in r.clarify
+
+
+def test_conflicting_old_quantity_needs_clarification():
+    r = analyze("Đổi 4 áo size S thành size M và lấy thêm 1 cái nữa", [_SHIRT])
+    assert "quantity" in r.clarify
+    assert "quantity" not in r.entities
+
+
+def test_continue_without_history():
+    assert analyze("tiếp tục đơn hàng lúc nãy", []).clarify == ["conversation"]
+
+
+def test_natural_measurements_without_accents():
+    result = analyze("nguc em hien tai khoang 86cm, eo minh tam 70, vong mong cua chi la 95cm", [])
+    assert result.entities == {"chest": 86, "waist": 70, "hip": 95}
