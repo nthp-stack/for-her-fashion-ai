@@ -16,11 +16,12 @@ from dataclasses import dataclass
 from app import guard
 from app.config import Settings
 from app.llm import LLMClient, LLMContextTooLong, LLMUnavailable
+from app.modules.conversation_context import ConversationContextStore
 from app.modules.quotation_order.service import QUOTATION_FIXTURE, QuotationOrder
 from app.modules.sales_assistant.catalog import Catalog
 from app.modules.sales_assistant import prompt as sales_prompt
 from app.modules.sales_assistant.service import OCCASION_NOTE, SalesAssistant, search_reply
-from app.nlu import analyze
+from app.nlu import analyze, extract_entities, normalize
 from app.pii import PIIMasker, RegexPIIMasker, mask_obj
 from app.prompts import PROMPT_VERSION, build_system, compact_verified
 from app.sanitize import sanitize
@@ -53,6 +54,7 @@ class Orchestrator:
         self.masker = masker if masker is not None else RegexPIIMasker()
         self.sales = sales
         self.quotation = QuotationOrder(Catalog(QUOTATION_FIXTURE)) if sales is not None else None
+        self.conversation_context = ConversationContextStore()
 
     # ------------------------------------------------------------ public ---
     async def handle(self, req: OrchestrateRequest) -> OrchestrateResponse:
@@ -67,8 +69,23 @@ class Orchestrator:
         if "model_control_tokens" in flags:  # chèn token điều khiển mô hình = tiêm lệnh
             nlu.intent = Intent.prompt_injection
         ctx = req.context
-        ent = dict(nlu.entities)
-        if ctx.product and "product_code" not in ent:
+        current_entities, _ = extract_entities(message)
+        clear_selection = nlu.action == "cancel" and "chua muon dat" not in normalize(message)
+        resolution = self.conversation_context.resolve(
+            req.conversation_id,
+            intent=nlu.intent,
+            action=nlu.action,
+            nlu_entities=nlu.entities,
+            current_entities=current_entities,
+            invalid_fields=nlu.invalid,
+            quantity_delta=nlu.quantity_delta,
+            stated_quantity=nlu.stated_quantity,
+            clear_selection=clear_selection,
+        )
+        nlu.intent = resolution.intent
+        ent = resolution.entities
+        invalid = resolution.invalid_fields
+        if ctx.product and "product_code" not in nlu.entities and "product_code" not in invalid:
             ent["product_code"] = ctx.product.code
 
         resp = None
@@ -76,21 +93,30 @@ class Orchestrator:
             # Verified context must not bypass a pending fixture quote or its edits.
             if self.quotation:
                 resp = self.quotation.respond(req.conversation_id, message, history)
-            if resp is None and not ctx.has_verified_data():
-                resp = self.sales.respond(message, history, nlu.intent, ent, nlu.invalid)
+
+        if resp is None and resolution.missing_quantity_baseline and message:
+            resp = OrchestrateResponse(
+                reply_text="Chị cho em biết số lượng hiện tại trước khi điều chỉnh nhé.",
+                intent=nlu.intent, status=Status.need_more_info, entities=ent,
+                missing_fields=["quantity"],
+            )
+
+        if resp is None and self.sales and message and nlu.intent not in NO_LLM_INTENTS:
+            if not ctx.has_verified_data():
+                resp = self.sales.respond(message, history, nlu.intent, ent, invalid)
             if resp is None and self.quotation and nlu.intent == Intent.order:
                 # Never fall through to the legacy propose_draft_order tool in fixture mode.
                 resp = OrchestrateResponse(
                     reply_text="Chị gửi yêu cầu báo giá và xác nhận báo giá mới nhất để tạo đơn nháp ạ.",
                     intent=Intent.order, status=Status.need_more_info, entities=ent,
                 )
-            if resp is not None:
-                nlu.intent = resp.intent
-                ent = resp.entities
-                if self.llm.is_live and resp.intent == Intent.product_search and len(resp.ui_components) > 1:
-                    await self._rank_sales_results(resp, message)
+        if resp is not None:
+            nlu.intent = resp.intent
+            ent = resp.entities
+            if self.llm.is_live and resp.intent == Intent.product_search and len(resp.ui_components) > 1:
+                await self._rank_sales_results(resp, message)
         if resp is None:
-            plan = self._plan(nlu.intent, ent, nlu.invalid, ctx, message) if message else Plan(
+            plan = self._plan(nlu.intent, ent, invalid, ctx, message) if message else Plan(
                 final=self._resp(T.CLARIFY, Status.need_more_info, missing=["query"]))
             resp = plan.final
             if resp is None:
@@ -101,6 +127,10 @@ class Orchestrator:
         if resp.meta is None:
             resp.meta = self._meta()
         resp.meta.sanitized = sorted(set(flags))
+        self.conversation_context.record(
+            req.conversation_id, intent=resp.intent, action=nlu.action, entities=ent, response=resp,
+            clear_selection=clear_selection,
+        )
         return resp
 
     async def _rank_sales_results(self, response: OrchestrateResponse, message: str) -> None:

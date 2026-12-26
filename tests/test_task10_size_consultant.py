@@ -6,6 +6,8 @@ Mỗi test tương ứng một tiêu chí nghiệm thu trong TASK_TRACKING_AI §
 - hỏi lại khi thiếu hoặc sai thông tin;
 - không tự tạo size/sản phẩm khi không có dữ liệu.
 """
+from itertools import count
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -19,9 +21,12 @@ ENDPOINT = "/v1/ai/orchestrate"
 @pytest.fixture(scope="module")
 def ask():
     with TestClient(create_app(mock_settings(sales_fixture_enabled=True))) as client:
+        conversation_ids = count()
         def _ask(message, history=()):
             hist = [{"role": "user", "content": h} for h in history]
-            r = client.post(ENDPOINT, json=body(message, history=hist))
+            r = client.post(ENDPOINT, json=body(
+                message, history=hist, conversation_id=f"task10-size-{next(conversation_ids)}",
+            ))
             assert r.status_code == 200
             return r.json()
         yield _ask
