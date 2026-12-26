@@ -11,7 +11,7 @@ endpoint với context đã bổ sung.
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from app import guard
 from app.config import Settings
@@ -22,6 +22,7 @@ from app.modules.sales_assistant.catalog import Catalog
 from app.modules.sales_assistant import prompt as sales_prompt
 from app.modules.sales_assistant.service import OCCASION_NOTE, SalesAssistant, search_reply
 from app.nlu import analyze, extract_entities, normalize
+from app.nlu_sales import expand
 from app.pii import PIIMasker, RegexPIIMasker, mask_obj
 from app.prompts import PROMPT_VERSION, build_system, compact_verified
 from app.sanitize import sanitize
@@ -70,12 +71,13 @@ class Orchestrator:
             nlu.intent = Intent.prompt_injection
         ctx = req.context
         current_entities, _ = extract_entities(message)
-        clear_selection = nlu.action == "cancel" and "chua muon dat" not in normalize(message)
+        clear_selection = nlu.action == "cancel" and "chua muon dat" not in expand(normalize(message))
         resolution = self.conversation_context.resolve(
             req.conversation_id,
             intent=nlu.intent,
             action=nlu.action,
-            nlu_entities=nlu.entities,
+            nlu_entities=({**nlu.entities, "quantity": nlu.history_quantity}
+                          if nlu.history_quantity is not None else nlu.entities),
             current_entities=current_entities,
             invalid_fields=nlu.invalid,
             quantity_delta=nlu.quantity_delta,
@@ -85,23 +87,58 @@ class Orchestrator:
         nlu.intent = resolution.intent
         ent = resolution.entities
         invalid = resolution.invalid_fields
-        if ctx.product and "product_code" not in nlu.entities and "product_code" not in invalid:
+        if ctx.product and not clear_selection and "product_code" not in ent and "product_code" not in invalid:
             ent["product_code"] = ctx.product.code
 
         resp = None
-        if self.sales and message and nlu.intent not in NO_LLM_INTENTS:
-            # Verified context must not bypass a pending fixture quote or its edits.
-            if self.quotation:
-                resp = self.quotation.respond(req.conversation_id, message, history)
+        active = bool(message) and nlu.intent not in NO_LLM_INTENTS
+        previous = resolution.previous
+        if active and nlu.action == "discount_request":
+            requested = nlu.requested_discount_percent
+            resp = OrchestrateResponse(
+                reply_text="Em chưa có chính sách giảm giá đã xác nhận. Chị liên hệ nhân viên để kiểm tra ưu đãi nhé.",
+                intent=Intent.policy_faq, status=Status.need_backend_data, handoff=True,
+                entities={"requested_discount_percent": requested} if requested is not None else {},
+            )
+        elif active and self.quotation and nlu.action != "compare":
+            # A cancelled or revised session must not recover superseded client selections.
+            replay = [] if previous else history
+            resp = self.quotation.respond(
+                req.conversation_id, message, replay,
+                nlu=replace(nlu, entities=current_entities), selection=ent if previous else current_entities,
+            )
+            if resp and resp.entities.get("quote_status") == "CANCELLED":
+                clear_selection = "chua muon dat" not in expand(normalize(message))
 
-        if resp is None and resolution.missing_quantity_baseline and message:
+        if resp is None and resolution.missing_quantity_baseline and active:
             resp = OrchestrateResponse(
                 reply_text="Chị cho em biết số lượng hiện tại trước khi điều chỉnh nhé.",
                 intent=nlu.intent, status=Status.need_more_info, entities=ent,
                 missing_fields=["quantity"],
             )
+        if resp is None and active and nlu.action in {"update", "follow_up", "select", "compare"}:
+            missing = [key for key in nlu.clarify if key in invalid or key not in ent]
+            if "product_code" in ent and nlu.action != "compare":
+                missing = [key for key in missing if key not in {"target", "conversation"}]
+            if "color" in nlu.clarify and "color" not in current_entities and nlu.action == "update":
+                ent.pop("color", None)
+                if "color" not in missing:
+                    missing.append("color")
+            if missing:
+                resp = OrchestrateResponse(
+                    reply_text=replace(nlu, clarify=missing).clarification,
+                    intent=nlu.intent, status=Status.need_more_info, entities=ent, missing_fields=missing,
+                )
+            elif nlu.action in {"update", "follow_up"} and ent.get("product_code") and (
+                nlu.action == "update" or "tiep tuc" in normalize(message)
+            ):
+                resp = OrchestrateResponse(
+                    reply_text=f"Em đang ghi nhận lựa chọn {ent['product_code']}. Chị muốn em kiểm tra báo giá không ạ?",
+                    intent=Intent.product_info, status=Status.need_more_info, entities=ent,
+                    missing_fields=["quote_request"],
+                )
 
-        if resp is None and self.sales and message and nlu.intent not in NO_LLM_INTENTS:
+        if resp is None and self.sales and active:
             if not ctx.has_verified_data():
                 resp = self.sales.respond(message, history, nlu.intent, ent, invalid)
             if resp is None and self.quotation and nlu.intent == Intent.order:
@@ -127,10 +164,17 @@ class Orchestrator:
         if resp.meta is None:
             resp.meta = self._meta()
         resp.meta.sanitized = sorted(set(flags))
-        self.conversation_context.record(
-            req.conversation_id, intent=resp.intent, action=nlu.action, entities=ent, response=resp,
-            clear_selection=clear_selection,
-        )
+        if active and not (nlu.action in {"confirm_request", "clarify_confirmation"} and not ent):
+            saved = dict(ent)
+            if resp.intent == Intent.order and previous:
+                saved = {**{k: v for k, v in previous.entities.items()
+                            if k not in {"product_code", "size", "quantity", "color"}}, **saved}
+            if ent.get("quote_status") == "CANCELLED" and not clear_selection:
+                saved = resolution.entities
+            self.conversation_context.record(
+                req.conversation_id, intent=resp.intent, action=nlu.action, entities=saved, response=resp,
+                clear_selection=clear_selection,
+            )
         return resp
 
     async def _rank_sales_results(self, response: OrchestrateResponse, message: str) -> None:

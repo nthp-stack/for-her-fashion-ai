@@ -87,8 +87,9 @@ class MeasureCheck:
 
     @classmethod
     def from_entities(cls, entities: dict, invalid: list[str]) -> "MeasureCheck":
-        bad = [k for k in (*MEASURE_LABELS, *BODY_ONLY) if k in entities
-               and (k in invalid or not LIMITS[k][0] <= entities[k] <= LIMITS[k][1])]
+        # Context removes rejected values before dispatch but preserves their field names.
+        bad = [k for k in (*MEASURE_LABELS, *BODY_ONLY) if k in invalid
+               or (k in entities and not LIMITS[k][0] <= entities[k] <= LIMITS[k][1])]
         measures = {k: entities[k] for k in MEASURE_LABELS if k in entities and k not in bad}
         body = {k: entities[k] for k in BODY_ONLY if k in entities and k not in bad}
         return cls(measures, bad, body)

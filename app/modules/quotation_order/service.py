@@ -7,7 +7,8 @@ from threading import Lock
 from uuid import uuid4
 
 from app.modules.sales_assistant.catalog import CODE_PATTERN, FIXTURE, Catalog, matching_variants
-from app.nlu import NOT_CODE_PREFIX, normalize
+from app.nlu import NOT_CODE_PREFIX, NLUResult, analyze, normalize
+from app.nlu_sales import expand
 from app.schemas import Intent, OrchestrateResponse, Status, UIComponent
 
 
@@ -59,24 +60,37 @@ class QuotationOrder:
         self.sessions: OrderedDict[str, Conversation] = OrderedDict()
         self.lock = Lock()
 
-    def respond(self, conversation_id, message, history):
-        text = normalize(message)
+    def respond(self, conversation_id, message, history, *, nlu: NLUResult | None = None, selection=None):
+        nlu = nlu or analyze(message, [])
+        selection = selection or {}
+        text = expand(normalize(message))
         with self.lock:
             state = self.sessions.get(conversation_id)
             if state is None and PAYMENT.search(text):
                 return None
             if state:
                 self.sessions.move_to_end(conversation_id)
-            return self._respond(conversation_id, text, message, history, state)
+            return self._respond(conversation_id, text, message, history, state, nlu, selection)
 
-    def _respond(self, conversation_id, text, message, history, state):
-        start = START.search(text)
-        confirmation = CONFIRM.fullmatch(text)
-        if CANCEL.search(text) and (state or start):
+    def _respond(self, conversation_id, text, message, history, state, nlu, selection):
+        start = START.search(text) or nlu.action == "quote"
+        confirmation = CONFIRM.fullmatch(normalize(message))
+        if nlu.action == "clarify_confirmation" and not nlu.entities and not CHANGE.search(text):
+            return self._confirmation_required(state)
+        if nlu.action == "follow_up" and state and "tiep tuc" in text and not nlu.entities:
+            return self._confirmation_required(state) if state.quote else self._quote(state)
+        if nlu.items:
+            if state and not state.draft:
+                self.sessions.pop(conversation_id, None)
+            return self._reply("Em đã nhận nhiều lựa chọn. Chị chọn một sản phẩm và một biến thể "
+                               "để em kiểm tra và báo giá trước nhé.", {"items": nlu.items},
+                               missing=["selection"])
+        replacing = nlu.action == "update" and "khong lay" in text and "sang" in text
+        if (nlu.action == "cancel" or CANCEL.search(text) and not replacing) and (state or start):
             self.sessions.pop(conversation_id, None)
             return self._reply("Đã dừng yêu cầu báo giá. Chị có thể bắt đầu báo giá mới khi cần.",
                                {"quote_status": "CANCELLED"})
-        if DEFER.search(text) and (state or start):
+        if (nlu.action == "defer" or DEFER.search(text)) and (state or start):
             if state and state.quote and not state.draft:
                 return self._reply("Dạ, chị cứ cân nhắc thêm. Em giữ báo giá trong phiên này và chờ chị xác nhận.",
                                    state.selection, component=state.quote, status=Status.need_more_info)
@@ -85,6 +99,17 @@ class QuotationOrder:
         if confirmation:
             return self._confirm(state, confirmation[1])
         updates = self._extract(text, message)
+        if replacing:
+            updates = {}
+        if nlu.action == "update":
+            for key in ("product_code", "size", "color", "quantity"):
+                if key in selection and key in nlu.entities and (key not in updates or key == "size"):
+                    updates[key] = normalize(selection[key]) if key == "color" else selection[key]
+            if "color" in nlu.clarify:
+                updates["color"] = None
+        for key in ("size", "color", "quantity"):
+            if key in nlu.invalid and not (key == "quantity" and nlu.quantity_delta is not None):
+                updates[key] = None
         if state and (CONFIRM_INTENT.search(text) or AMBIGUOUS_CONFIRM.fullmatch(text)) \
                 and not updates and not CHANGE.search(text):
             return self._confirmation_required(state)
@@ -95,6 +120,11 @@ class QuotationOrder:
             had_draft = state is not None
             state = Conversation()
             recovered = not had_draft and self._recover_selection(state, history)
+            if (start and not recovered and not had_draft and selection.get("product_code")
+                    and updates.get("product_code", selection["product_code"]) == selection["product_code"]):
+                for key in ("product_code", "size", "color", "quantity"):
+                    if key in selection:
+                        state.selection[key] = normalize(selection[key]) if key == "color" else selection[key]
             if not (start or recovered):
                 return None
             self.sessions[conversation_id] = state
@@ -106,6 +136,15 @@ class QuotationOrder:
 
         # Invalidate before validating replacements, including incomplete or invalid ones.
         state.quote = None
+        if nlu.quantity_delta is not None:
+            # Recheck the source under the quote lock, including recovered history.
+            base = state.selection.get("quantity")
+            updates.pop("quantity_delta", None)
+            if base and nlu.stated_quantity in (None, base):
+                updates["quantity_delta"] = nlu.quantity_delta
+                updates.pop("quantity", None)
+            else:
+                updates["quantity"] = None
         if not updates and CHANGE.search(text):
             return self._reply("Chị cho em biết lựa chọn mới cần cập nhật ạ.", state.selection,
                                status=Status.need_more_info)
@@ -215,7 +254,7 @@ class QuotationOrder:
             updates["quantity"] = total if 0 < total <= 999_999_999 else None
         if code != previous:
             # A new product or SKU requires rechecking color and size for that selection.
-            for key in ("color", "size"):
+            for key in ("color", "size", "quantity"):
                 state.selection.pop(key, None)
         if code and "product_code" not in updates and ("color" in updates or "size" in updates):
             product, exact = self.catalog.resolve(code)

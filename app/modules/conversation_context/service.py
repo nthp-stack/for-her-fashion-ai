@@ -42,6 +42,7 @@ class ContextResolution:
     entities: dict[str, Any]
     invalid_fields: list[str]
     missing_quantity_baseline: bool = False
+    previous: ConversationContext | None = None
 
 
 class ConversationContextStore:
@@ -89,15 +90,13 @@ class ConversationContextStore:
         if clear_selection:
             base = self._filter(state.entities if state else nlu_entities)
             base = {key: value for key, value in base.items() if key not in _SELECTION_FIELDS}
-        elif state and action == "cancel":
-            base = {**history, **state.entities}
-        elif state and self._should_resume(state, intent, action):
-            # The server's latest state wins over older or truncated client history.
-            base = {**history, **state.entities}
+        elif state and (action == "cancel" or self._should_resume(state, intent, action)):
+            # A removed field must stay removed even if the client replays older turns.
+            base = state.entities.copy()
         elif state:
-            base = current
+            base = {}
         else:
-            base = history
+            base = history.copy()
 
         old_product = state.entities.get("product_code") if state else None
         new_product = current.get("product_code")
@@ -105,17 +104,21 @@ class ConversationContextStore:
             for key in ("color", "size", "quantity"):
                 base.pop(key, None)
 
+        if action not in {"defer", "cancel"}:
+            if current.keys() & {"budget_min", "budget_max"}:
+                self._remove_invalid(base, ["budget"])
+            base.update(current)
         self._remove_invalid(base, invalid)
         if "product_code" in invalid:
             for key in _SELECTION_FIELDS:
                 base.pop(key, None)
-        if action != "defer" and not clear_selection:
-            base.update(current)
 
         unresolved_delta = False
         if quantity_delta is not None and not clear_selection:
             baseline = state.entities.get("quantity") if state else history.get("quantity")
-            if baseline is None:
+            if new_product and old_product and new_product != old_product:
+                baseline = None
+            elif baseline is None:
                 baseline = stated_quantity
             elif stated_quantity is not None and stated_quantity != baseline:
                 baseline = None
@@ -131,7 +134,7 @@ class ConversationContextStore:
 
         if "quantity" in invalid:
             base.pop("quantity", None)
-        return ContextResolution(intent, self._filter(base), invalid, unresolved_delta)
+        return ContextResolution(intent, self._filter(base), invalid, unresolved_delta, state)
 
     def record(
         self,
@@ -158,7 +161,9 @@ class ConversationContextStore:
             elif action not in {"compare", "discount_request"}:
                 state.entities = self._filter(entities)
 
-            if intent in _SALES_INTENTS:
+            if clear_selection:
+                state.current_intent = Intent.unknown
+            elif intent in _SALES_INTENTS and action not in {"compare", "discount_request"}:
                 state.current_intent = intent
             state.missing_fields = list(response.missing_fields)
             state.status = response.status

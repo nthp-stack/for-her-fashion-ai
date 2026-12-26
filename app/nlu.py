@@ -69,6 +69,7 @@ class NLUResult:
     items: list[dict] = field(default_factory=list)
     quantity_delta: int | None = None
     stated_quantity: int | None = None
+    history_quantity: int | None = None
     requested_discount_percent: int | None = None
 
     @property
@@ -286,7 +287,8 @@ def analyze(message: str, history_user_texts: list[str]) -> NLUResult:
             continue
         if previous_action != "defer" and prev != Intent.prompt_injection:
             _merge_fields(merged, values, errors)
-    if delta is not None and base is not None and base == merged.get("quantity") and base + delta > 0:
+    history_quantity = merged.get("quantity") if delta is not None else None
+    if delta is not None and base is not None and base == history_quantity and base + delta > 0:
         # Chuyển phép thay đổi cho Context, không ghi số lượng cuối vào phiên.
         if "quantity" in invalid:
             invalid.remove("quantity")
@@ -322,4 +324,5 @@ def analyze(message: str, history_user_texts: list[str]) -> NLUResult:
         clarify.append("quote_id")
     if intent == Intent.order and invalid:
         intent = Intent.unknown
-    return NLUResult(intent, merged, invalid, action, clarify, quantity_delta=delta, stated_quantity=base)
+    return NLUResult(intent, merged, invalid, action, clarify, quantity_delta=delta,
+                     stated_quantity=base, history_quantity=history_quantity)
