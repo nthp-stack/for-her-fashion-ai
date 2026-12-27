@@ -30,6 +30,7 @@ from app.tokens import fit_messages
 from app.prompts import templates as T
 from app.schemas import (ErrorInfo, Intent, OrchestrateRequest, OrchestrateResponse, RequestContext,
                       ResponseMeta, Status, ToolCall, UIComponent)
+from app.modules.crm_lite import CRMService
 
 log = logging.getLogger("ai_service.pipeline")
 
@@ -49,11 +50,13 @@ class Plan:
 
 class Orchestrator:
     def __init__(self, settings: Settings, llm: LLMClient, masker: PIIMasker | None = None,
-                 sales: SalesAssistant | None = None):
+                 sales: SalesAssistant | None = None,
+                 crm_service: CRMService | None = None):
         self.s = settings
         self.llm = llm
         self.masker = masker if masker is not None else RegexPIIMasker()
         self.sales = sales
+        self.crm_service = crm_service
         self.quotation = QuotationOrder(Catalog(QUOTATION_FIXTURE)) if sales is not None else None
         self.conversation_context = ConversationContextStore()
 

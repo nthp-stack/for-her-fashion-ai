@@ -2,6 +2,7 @@ from typing import Literal
 
 from pydantic import Field, HttpUrl, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pathlib import Path
 
 
 def _check_https_base(value: str, name: str) -> None:
@@ -49,6 +50,10 @@ class Settings(BaseSettings):
 
     # Task 9: dữ liệu mẫu chỉ bật chủ động trong môi trường PoC.
     sales_fixture_enabled: bool = False
+
+    crm_lite_path: Path = Field(
+    default_factory=lambda: Path.home() / ".for_her_fashion_ai" / "task13" / "crm_lite.json"
+)
 
     @property
     def has_fallback(self) -> bool:
