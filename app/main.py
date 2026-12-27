@@ -18,6 +18,7 @@ import httpx
 from fastapi import Depends, FastAPI, Header, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from starlette.datastructures import MutableHeaders
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -28,6 +29,7 @@ from app.pii import PIIMasker, RegexPIIMasker
 from app.pipeline import Orchestrator
 from app.prompts import PROMPT_VERSION
 from app.schemas import ErrorInfo, ErrorResponse, OrchestrateRequest, OrchestrateResponse
+from app.modules.crm_lite import CRMService
 
 logger = logging.getLogger("uvicorn.error")
 request_id_pattern = re.compile(r"[a-zA-Z0-9._-]{1,128}")
@@ -117,14 +119,26 @@ def create_app(settings: Settings | None = None, masker: PIIMasker | None = None
     async def lifespan(service: FastAPI):
         service.state.settings = settings if settings is not None else Settings()
         sales = SalesAssistant.from_fixture() if service.state.settings.sales_fixture_enabled else None
+        crm_service = CRMService(service.state.settings.crm_lite_path)
+        service.state.crm_service = crm_service
         async with httpx.AsyncClient(timeout=None) as client:
             service.state.client = client
             service.state.orchestrator = Orchestrator(
-                service.state.settings, LLMClient(service.state.settings, client), pii_masker, sales)
+                service.state.settings, LLMClient(service.state.settings, client), pii_masker, sales, crm_service)
             yield
 
     service = FastAPI(title="For Her Fashion AI Service", version="0.8.1", lifespan=lifespan)
     service.add_middleware(RequestContextMiddleware)
+    service.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "X-Request-ID", "X-Service-Key"],
+)
 
     @service.exception_handler(ApiError)
     async def api_error(request: Request, exc: ApiError):

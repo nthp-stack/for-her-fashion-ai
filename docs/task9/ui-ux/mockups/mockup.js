@@ -24,6 +24,11 @@
     long: 'Nội dung dài xuống dòng trong khung; khi đang đọc tin cũ, phản hồi mới không kéo người đọc xuống.',
     closed: 'Thu gọn giữ hội thoại và bản nháp trong bộ nhớ của tab. Tải lại trang sẽ đặt lại; không lưu dài hạn.'
   };
+
+  const API_MODE = new URLSearchParams(location.search).get('mode') === 'api';
+  const API_URL = 'http://127.0.0.1:8001/v1/ai/orchestrate';
+  const CONVERSATION_ID = 'ui-session-' + Date.now();
+
   let selected = 'products';
   let messages = [];
   let pending = false;
@@ -182,38 +187,133 @@
     if (kind === 'missing') return { id, role: 'assistant', text: 'Một số thông tin trong bộ mẫu cần được xác nhận. Các trường chưa rõ được ghi trực tiếp trên thẻ.', productIds: [18], kind: 'missing' };
     return { id, role: 'assistant', text: 'Bạn có thể xem thông tin hai sản phẩm trong bộ mẫu bên dưới.', productIds: [2, 18] };
   }
-  function send(retry = false) {
+  
+  async function send(retry = false) {
     if (pending || composing) return;
     if (!retry && !validate(true)) return;
     if (!retry && failed && input.value.trim() === failed.text) retry = true;
-    const request = retry ? failed : { id: 'u-' + ++serial, role: 'user', text: input.value.trim() };
+
+    const request = retry
+      ? failed
+      : { id: 'u-' + ++serial, role: 'user', text: input.value.trim() };
+
     if (!request) return;
+
     const draftAtSend = input.value;
-    if (!retry) { $('welcome').replaceChildren(); push(request); }
-    else {
+
+    if (!retry) {
+      $('welcome').replaceChildren();
+      push(request);
+    } else {
       const old = messages.find(m => m.id === request.id);
       if (old) delete old.delivery;
+
       const priorScroll = viewport.scrollTop;
       renderMessages();
       viewport.scrollTop = priorScroll;
     }
+
     failed = null;
     $('request-error').hidden = true;
     pending = true;
     sendCount++;
     updatePending(retry ? 'Đang thử lại câu hỏi…' : 'Đang xử lý câu hỏi…');
     announce(retry ? 'Đang thử lại tin nhắn.' : 'Đã gửi. Đang chờ phản hồi.');
-    const resultKind = ['text', 'empty', 'clarify', 'missing'].includes(selected) ? selected : 'products';
+
+    // Chế độ gọi AI Service thật
+    if (API_MODE) {
+      const requestId = 'ui-' + Date.now() + '-' + sendCount;
+
+      const history = messages
+        .filter(message => message.id !== request.id)
+        .filter(message => ['user', 'assistant'].includes(message.role))
+        .slice(-6)
+        .map(message => ({
+          role: message.role,
+          content: message.text
+        }));
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Request-ID': requestId
+          },
+          body: JSON.stringify({
+            request_id: requestId,
+            conversation_id: CONVERSATION_ID,
+            message: request.text,
+            history,
+            context: {}
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.detail?.message ||
+            data.detail ||
+            data.error?.message ||
+            'AI Service trả về HTTP ' + response.status
+          );
+        }
+
+        if (!data.reply_text || typeof data.reply_text !== 'string') {
+          throw new Error('Phản hồi API không có reply_text hợp lệ.');
+        }
+
+        const follow = nearBottom();
+
+        pending = false;
+        updatePending();
+
+        push({
+          id: 'a-' + ++serial,
+          role: 'assistant',
+          text: data.reply_text
+        }, follow);
+
+        if (input.value === draftAtSend) setDraft('');
+
+        announce('AI Service đã phản hồi. Intent: ' + (data.intent || 'chưa xác định'));
+
+      } catch (error) {
+        pending = false;
+        failed = request;
+        request.delivery = 'Chưa nhận được phản hồi từ AI Service.';
+
+        renderMessages();
+        $('request-error').hidden = false;
+        updatePending();
+
+        announce('Gửi tin nhắn thất bại. Bạn có thể thử lại.');
+
+        console.error('[AI Service]', error);
+      }
+
+      return;
+    }
+
+    // Giữ nguyên chế độ mockup phục vụ review giao diện
+    const resultKind = ['text', 'empty', 'clarify', 'missing'].includes(selected)
+      ? selected
+      : 'products';
+
     timer = setTimeout(() => {
       timer = null;
       const follow = nearBottom();
       pending = false;
       updatePending();
       push(response(resultKind), follow);
+
       if (input.value === draftAtSend) setDraft('');
+
       announce('Đã có phản hồi mẫu.');
     }, 700);
   }
+
   function setState(state, resetCounter = false) {
     clearTimeout(timer);
     timer = null;
