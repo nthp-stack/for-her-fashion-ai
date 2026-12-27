@@ -30,6 +30,7 @@ class ConversationContext:
     """Session-only customer selections; this is not a CRM profile."""
 
     entities: dict[str, Any] = field(default_factory=dict)
+    recent_product_codes: list[str] = field(default_factory=list)
     current_intent: Intent = Intent.unknown
     missing_fields: list[str] = field(default_factory=list)
     status: Status = Status.success
@@ -165,6 +166,19 @@ class ConversationContextStore:
                 state.current_intent = Intent.unknown
             elif intent in _SALES_INTENTS and action not in {"compare", "discount_request"}:
                 state.current_intent = intent
+            if intent == Intent.product_search:
+                codes = [
+                    component.data.get("code")
+                    for component in response.ui_components
+                    if component.type == "product_card"
+                    and isinstance(component.data.get("code"), str)
+                    and component.data.get("code").strip()
+                ]
+                state.recent_product_codes = list(dict.fromkeys(
+                    code.strip().upper() for code in codes
+                ))[:3]
+
+
             state.missing_fields = list(response.missing_fields)
             state.status = response.status
             state.stage = self._stage(intent, response, clear_selection)

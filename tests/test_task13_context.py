@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 from app.config import Settings
 from app.main import create_app
 from app.modules.conversation_context import ConversationContextStore
-from app.schemas import Intent, OrchestrateResponse, Status
+from app.schemas import Intent, OrchestrateResponse, Status, UIComponent
 
 
 def _record(store, conversation_id, entities, intent=Intent.product_info):
@@ -138,9 +138,9 @@ def test_store_is_bounded_and_returned_snapshots_cannot_mutate_state():
 
 def test_orchestrator_reuses_context_between_requests_without_client_history():
     settings = Settings(
-        _env_file=None, llm_mode="mock", sales_fixture_enabled=False, ai_service_key="",
+        _env_file=None, llm_mode="mock", sales_fixture_enabled=False, ai_service_key="test-service-key",
     )
-    with TestClient(create_app(settings)) as client:
+    with TestClient(create_app(settings), headers={"X-Service-Key": "test-service-key"},) as client:
         first = client.post("/v1/ai/orchestrate", json={
             "request_id": "context-1", "conversation_id": "context-flow",
             "message": "Mình cao 1m60, nặng 52kg, tư vấn size giúp mình",
@@ -167,7 +167,7 @@ def test_orchestrator_asks_for_quantity_baseline_instead_of_defaulting():
     settings = Settings(
         _env_file=None, llm_mode="mock", sales_fixture_enabled=False, ai_service_key="",
     )
-    with TestClient(create_app(settings)) as client:
+    with TestClient(create_app(settings), headers={"X-Service-Key": "test-service-key"},) as client:
         response = client.post("/v1/ai/orchestrate", json={
             "request_id": "context-quantity", "conversation_id": "context-quantity-flow",
             "message": "Tăng thêm 1 cái",
@@ -176,3 +176,72 @@ def test_orchestrator_asks_for_quantity_baseline_instead_of_defaulting():
     assert response.status_code == 200
     assert response.json()["status"] == Status.need_more_info.value
     assert response.json()["missing_fields"] == ["quantity"]
+
+def test_context_records_recent_product_search_results():
+    store = ConversationContextStore()
+    response = OrchestrateResponse(
+        reply_text="Đây là các mẫu phù hợp.",
+        intent=Intent.product_search,
+        ui_components=[
+            UIComponent(type="product_card", data={"code": "DA0839"}),
+            UIComponent(type="product_card", data={"code": "DA0474"}),
+        ],
+    )
+
+    store.record(
+        "c1", intent=Intent.product_search, action="new",
+        entities={}, response=response,
+    )
+
+    assert store.get("c1").recent_product_codes == ["DA0839", "DA0474"]
+
+
+def test_new_product_search_replaces_previous_search_results():
+    store = ConversationContextStore()
+
+    first = OrchestrateResponse(
+        reply_text="Kết quả cũ.",
+        intent=Intent.product_search,
+        ui_components=[
+            UIComponent(type="product_card", data={"code": "DA0839"}),
+            UIComponent(type="product_card", data={"code": "DA0474"}),
+        ],
+    )
+    second = OrchestrateResponse(
+        reply_text="Kết quả mới.",
+        intent=Intent.product_search,
+        ui_components=[
+            UIComponent(type="product_card", data={"code": "AO0123"}),
+        ],
+    )
+
+    store.record("c1", intent=Intent.product_search, action="new",
+                 entities={}, response=first)
+    store.record("c1", intent=Intent.product_search, action="new",
+                 entities={}, response=second)
+
+    assert store.get("c1").recent_product_codes == ["AO0123"]
+
+
+def test_empty_product_search_clears_previous_search_results():
+    store = ConversationContextStore()
+
+    first = OrchestrateResponse(
+        reply_text="Có sản phẩm phù hợp.",
+        intent=Intent.product_search,
+        ui_components=[
+            UIComponent(type="product_card", data={"code": "DA0839"}),
+        ],
+    )
+    empty = OrchestrateResponse(
+        reply_text="Chưa tìm thấy sản phẩm phù hợp.",
+        intent=Intent.product_search,
+        ui_components=[],
+    )
+
+    store.record("c1", intent=Intent.product_search, action="new",
+                 entities={}, response=first)
+    store.record("c1", intent=Intent.product_search, action="new",
+                 entities={}, response=empty)
+
+    assert store.get("c1").recent_product_codes == []
