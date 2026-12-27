@@ -20,7 +20,7 @@ ENDPOINT = "/v1/ai/orchestrate"
 
 @pytest.fixture(scope="module")
 def ask():
-    with TestClient(create_app(mock_settings(sales_fixture_enabled=True))) as client:
+    with TestClient(create_app(mock_settings(sales_fixture_enabled=True)), headers={"X-Service-Key": "test-service-key"},) as client:
         conversation_ids = count()
         def _ask(message, history=()):
             hist = [{"role": "user", "content": h} for h in history]

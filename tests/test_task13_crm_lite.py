@@ -41,13 +41,13 @@ def run_app_once(path, phase):
     from app.config import Settings
     from app.main import create_app
 
-    settings = Settings(_env_file=None, llm_mode="mock", ai_service_key="", sales_fixture_enabled=False)
+    settings = Settings(_env_file=None, llm_mode="mock", ai_service_key="test-service-key", sales_fixture_enabled=False)
     # App vẫn mở AsyncClient khi khởi động. Cô lập mọi kết nối ngoài ở chế độ mock.
     def no_network(request):
         raise AssertionError("Không được gọi dịch vụ ngoài trong bài test")
 
     http = httpx.AsyncClient(transport=httpx.MockTransport(no_network), trust_env=False)
-    with patch("app.main.httpx.AsyncClient", return_value=http), TestClient(create_app(settings)) as client:
+    with patch("app.main.httpx.AsyncClient", return_value=http), TestClient(create_app(settings), headers={"X-Service-Key": "test-service-key"},) as client:
         crm = CRMService(path)
         ref = who(1306, "s" + phase, "c" + phase)
         before = crm.resume(ref)

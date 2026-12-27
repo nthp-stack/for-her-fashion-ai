@@ -4,7 +4,6 @@ from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-
 from app.config import Settings
 from app.main import create_app
 from app.modules.conversation_context import ConversationContextStore
@@ -16,8 +15,8 @@ SELECT = "Mình lấy 2 áo AO0839 màu trắng size M"
 
 @pytest.fixture(scope="module")
 def client():
-    settings = Settings(_env_file=None, ai_service_key="", llm_mode="mock", sales_fixture_enabled=True)
-    with TestClient(create_app(settings)) as c:
+    settings = Settings(_env_file=None, ai_service_key="test-service-key", llm_mode="mock", sales_fixture_enabled=True)
+    with TestClient(create_app(settings), headers={"X-Service-Key": "test-service-key"},) as c:
         yield c
 
 

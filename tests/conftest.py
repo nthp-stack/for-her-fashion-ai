@@ -12,14 +12,16 @@ from app.pipeline import Orchestrator
 
 SCENARIOS = json.loads((Path(__file__).parent / "scenarios.json").read_text(encoding="utf-8"))
 
+TEST_SERVICE_KEY = "test-service-key"
 
 def mock_settings(**kw) -> Settings:
+    kw.setdefault("ai_service_key", TEST_SERVICE_KEY)
     return Settings(_env_file=None, **kw)
 
 
 @pytest.fixture
 def client():
-    with TestClient(create_app(mock_settings())) as test_client:
+    with TestClient(create_app(mock_settings()),   headers={"X-Service-Key": TEST_SERVICE_KEY},) as test_client:
         yield test_client
 
 

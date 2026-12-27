@@ -9,7 +9,7 @@ from tests.conftest import body, mock_settings
 
 @pytest.fixture
 def ask():
-    with TestClient(create_app(mock_settings(sales_fixture_enabled=True))) as client:
+    with TestClient(create_app(mock_settings(sales_fixture_enabled=True)), headers={"X-Service-Key": "test-service-key"},) as client:
         def post(message, conversation="task11", history=None, context=None):
             request = body(message, history=history or [], context=context or {})
             request["conversation_id"] = conversation
@@ -204,7 +204,7 @@ def test_delta_without_base_asks_for_total(ask):
 
 
 def test_vietnamese_response_bytes_are_utf8():
-    with TestClient(create_app(mock_settings(sales_fixture_enabled=True))) as client:
+    with TestClient(create_app(mock_settings(sales_fixture_enabled=True)), headers={"X-Service-Key": "test-service-key"},) as client:
         response = client.post("/v1/ai/orchestrate", json=body(INITIAL))
         assert response.status_code == 200
         assert "Báo giá mẫu" in response.content.decode("utf-8")

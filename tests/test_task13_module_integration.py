@@ -27,10 +27,10 @@ def integration_client():
         _env_file=None,
         llm_mode="mock",
         sales_fixture_enabled=True,
-        ai_service_key="",
+        ai_service_key="test-service-key",
     )
 
-    with TestClient(create_app(settings)) as client:
+    with TestClient(create_app(settings), headers={"X-Service-Key": "test-service-key"},) as client:
         yield client
 
 
