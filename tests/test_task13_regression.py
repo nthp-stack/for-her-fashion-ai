@@ -66,7 +66,7 @@ def test_01_02_03_06_product_size_quote_draft_and_change_flow():
                 request_id=req_id,
                 conversation_id=conv_id,
                 message=msg,
-                history=history or None,
+                history=history[-6:] or None,
             )
             assert resp.status_code == 200, f"{req_id} lỗi: {resp.text}"
             assert resp.headers.get("X-Request-ID") == req_id
@@ -97,12 +97,12 @@ def test_02_quotation_and_draft_order_contract():
 
 def test_04_crm_lite_save_update_lookup_roundtrip(tmp_path: Path):
     """Mục 4: Kiểm tra module CRM Lite & vòng đời đọc/ghi cô lập qua JsonStore."""
-    from app.modules.crm_lite import models as crm_models
     from app.modules.crm_lite import storage as crm_storage
 
     assert importlib.import_module("app.modules.crm_lite.service") is not None
     assert importlib.import_module("app.modules.conversation_context.service") is not None
-    assert hasattr(crm_models, "Database")
+    assert hasattr(crm_storage, "Database")
+    assert hasattr(crm_storage, "JsonStore")
     assert hasattr(crm_storage, "DEFAULT_PATH")
 
     store = crm_storage.JsonStore(tmp_path / "crm_lite.json")
