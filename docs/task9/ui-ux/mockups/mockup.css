@@ -130,3 +130,285 @@ dialog::backdrop { background:#22181880; }
   .chat-header { padding:8px 16px; }.assistant-mark { width:32px; height:32px; }.sample-strip { padding:4px 12px; }.composer { padding-top:8px; }.composer-help { display:none; }.composer label { font-size:12px; margin-bottom:4px; }.state-control label { display:none; }.review-context { padding-block:5px; }
 }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; scroll-behavior:auto!important; } }
+
+/* Customer-facing chatbot layout */
+.review-header,
+.review-context,
+.sample-strip {
+  display: none !important;
+}
+
+.review-layout {
+  max-width: none;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.chat-stage {
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.chat-launcher {
+  margin: 0 0 0 auto;
+}
+
+@media (max-width: 639px) {
+  .review-layout {
+    height: var(--visible-height, 100dvh);
+    min-height: 0;
+    padding: 0 16px 16px;
+  }
+
+  .chat-stage {
+    max-width: none;
+  }
+}
+
+.chat-launcher {
+  position: fixed;
+  right: 5%;
+  bottom: 9%;
+  margin: 0;
+  z-index: 1000;
+}
+
+/* Chat window: cố định ở góc dưới bên phải */
+.chat-panel {
+  position: fixed;
+  right: 5%;
+  bottom: 4%;
+  width: min(560px, calc(100vw - 48px));
+  height: min(820px, calc(100dvh - 48px));
+  min-height: 0;
+  z-index: 999;
+}
+
+
+/* Welcome screen - For Her Fashion */
+
+.welcome {
+  padding: 28px 4px;
+}
+
+.welcome-brand {
+  color: #922b3e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.welcome h3 {
+  color: #762033;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.welcome > p:not(.welcome-footnote) {
+  color: #76666c;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.welcome-section-title {
+  margin-top: 30px;
+  margin-bottom: 13px;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: #987b83 !important;
+}
+
+.welcome-options {
+  gap: 10px;
+  margin-top: 0;
+}
+
+.welcome-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 14px;
+  border: 1px solid #eddee1;
+  border-radius: 12px;
+  background: #fff;
+  color: #713344;
+  text-align: left;
+  transition: .2s ease;
+}
+
+.welcome-option:hover {
+  background: #fcf3f4;
+  border-color: #c58b98;
+  transform: translateY(-1px);
+}
+
+.welcome-option-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #f9eded;
+  color: #922b3e;
+  font-size: 20px;
+}
+
+.welcome-option-text {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.welcome-option-arrow {
+  font-size: 23px;
+  color: #b18b94;
+}
+
+.welcome .welcome-footnote {
+  margin-top: 24px;
+  color: #a18c92;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+
+/* For Her Fashion - Product cards */
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.product-card {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #eadcdd;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(80, 35, 40, 0.05);
+}
+
+.product-image {
+  width: 116px;
+  height: 154px;
+  flex: 0 0 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f8f1ef;
+  color: #98666b;
+  font-size: 12px;
+  text-align: center;
+  padding: 8px;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-image svg {
+  width: 28px;
+  height: 28px;
+}
+
+.product-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-name {
+  color: #542b32;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.product-code {
+  color: #89777a;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.product-price {
+  color: #a51f2b;
+  font-size: 17px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.product-meta {
+  color: #75676a;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+
+.product-view {
+  margin-top: 12px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-color: #cdaeb1;
+  color: #92232d;
+}
+
+.product-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  margin: 12px 0 0 8px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #9d202a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.product-link:hover {
+  background: #7f1720;
+}
+
+@media (max-width: 639px) {
+  .product-card {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .product-image {
+    width: 100px;
+    height: 138px;
+    flex-basis: 100px;
+  }
+
+  .product-name {
+    font-size: 14px;
+  }
+
+  .product-price {
+    font-size: 16px;
+  }
+}

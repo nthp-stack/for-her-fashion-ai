@@ -25,8 +25,8 @@
     closed: 'Thu gọn giữ hội thoại và bản nháp trong bộ nhớ của tab. Tải lại trang sẽ đặt lại; không lưu dài hạn.'
   };
 
-  const API_MODE = new URLSearchParams(location.search).get('mode') === 'api';
-  const API_URL = 'http://127.0.0.1:8001/v1/ai/orchestrate';
+  const API_MODE = true//new URLSearchParams(location.search).get('mode') === 'api';
+  const API_URL = 'http://127.0.0.1:8000/v1/ai/orchestrate';
   const CONVERSATION_ID = 'ui-session-' + Date.now();
 
   let selected = 'products';
@@ -67,29 +67,85 @@
     if (follow) requestAnimationFrame(latest);
     else { unread = true; $('latest').hidden = false; }
   }
-  function productCard(product, detail = false) {
-    const card = el('article', 'product-card');
-    card.dataset.productId = String(product.productId);
-    const image = el('div', 'image-placeholder');
-    image.setAttribute('role', 'img');
-    image.setAttribute('aria-label', product.imageAlt);
-    image.append(icon('image'), el('span', '', 'Chưa có ảnh'));
-    const body = el('div', 'product-body');
-    body.append(el('h3', 'product-name', product.name), el('p', 'product-code', 'Mã SP ' + product.baseCode));
-    body.append(el('p', 'product-price', new Intl.NumberFormat('vi-VN', { style: 'currency', currency: product.currency, maximumFractionDigits: 0 }).format(product.price)));
-    body.append(el('p', 'product-meta', product.descriptionExcerpt || 'Mô tả đang chờ xác nhận'));
-    body.append(el('p', 'product-meta', product.colors.length ? 'Màu: ' + product.colors.join(' · ') : 'Màu chưa xác định'));
-    body.append(el('p', 'product-meta', 'Size trong bộ mẫu: ' + product.sizes.join(' · ')));
-    if (!detail) {
-      const button = el('button', 'secondary-button product-view', 'Xem thông tin mẫu');
-      button.type = 'button';
-      button.setAttribute('aria-label', 'Xem thông tin mẫu: ' + product.name);
-      button.addEventListener('click', () => showProduct(product, button));
-      body.append(button);
-    }
-    card.append(image, body);
-    return card;
+  
+
+function productCard(product, detail = false) {
+  const card = el('article', 'product-card');
+  card.dataset.productId = String(product.productId ?? '');
+
+  // Khung ảnh sản phẩm
+  const image = el('div', 'product-image');
+
+  if (product.imageUrl) {
+    const img = el('img');
+    img.src = product.imageUrl;
+    img.alt = product.imageAlt || product.name || 'Hình ảnh sản phẩm';
+    img.loading = 'lazy';
+    img.onerror = () => {
+      image.replaceChildren(
+        icon('image'),
+        el('span', '', 'Chưa có ảnh')
+      );
+    };
+    image.append(img);
+  } else {
+    image.append(
+      icon('image'),
+      el('span', '', 'Hình ảnh sản phẩm')
+    );
   }
+
+  const body = el('div', 'product-body');
+
+  body.append(
+    el('h3', 'product-name', product.name || 'Tên sản phẩm'),
+    el('p', 'product-code', 'Mã SP: ' + (product.productCode || product.baseCode || 'Đang cập nhật'))
+  );
+
+  body.append(
+    el(
+      'p',
+      'product-price',
+      product.price != null
+        ? new Intl.NumberFormat('vi-VN', {
+            style: 'currency',
+            currency: product.currency || 'VND',
+            maximumFractionDigits: 0
+          }).format(product.price)
+        : 'Chưa có giá'
+    )
+  );
+
+  body.append(
+    el('p', 'product-meta', product.descriptionExcerpt || 'Mô tả sản phẩm đang được cập nhật'),
+    el('p', 'product-meta', product.colors?.length
+      ? 'Màu sắc: ' + product.colors.join(' · ')
+      : 'Màu sắc: Đang cập nhật'),
+    el('p', 'product-meta', product.sizes?.length
+      ? 'Kích thước: ' + product.sizes.join(' · ')
+      : 'Kích thước: Đang cập nhật')
+  );
+
+  if (!detail) {
+    const button = el('button', 'secondary-button product-view', 'Xem thông tin');
+    button.type = 'button';
+    button.addEventListener('click', () => showProduct(product, button));
+    body.append(button);
+
+    if (product.productUrl) {
+      const link = el('a', 'product-link', 'Xem sản phẩm');
+      link.href = product.productUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      body.append(link);
+    }
+  }
+
+  card.append(image, body);
+  return card;
+}
+
+
   function showProduct(product, trigger) {
     detailTrigger = trigger;
     $('product-detail').replaceChildren(productCard(product, true), el('p', 'detail-note', 'Thông tin thử nghiệm từ bộ mẫu. Size liệt kê không xác nhận còn hàng; màn hình này không thực hiện mua hàng.'));
@@ -166,19 +222,69 @@
     $('open-chat').setAttribute('aria-expanded', String(value));
     if (focus) (value ? input : $('open-chat')).focus();
   }
+ 
   function welcome() {
     const box = el('div', 'welcome');
-    box.append(el('h3', '', 'Bạn đang tìm gì?'), el('p', '', 'Mình có thể giúp bạn tìm hiểu thông tin sản phẩm trong bộ mẫu. Hãy bắt đầu bằng câu hỏi của bạn.'));
+
+    const brand = el('div', 'welcome-brand', 'FOR HER FASHION');
+    const title = el('h3', '', 'Xin chào chị!');
+
+    const intro = el(
+      'p',
+      '',
+      'Em là trợ lý tư vấn của For Her Fashion. Em có thể giúp chị tìm trang phục, chọn size và tìm hiểu thông tin sản phẩm.'
+    );
+
+    const sectionTitle = el(
+      'p',
+      'welcome-section-title',
+      'HÔM NAY CHỊ MUỐN TÌM HIỂU?'
+    );
+
+    const suggestions = [
+      ['⌕', 'Tìm kiếm sản phẩm', 'Mình muốn tìm một mẫu váy.'],
+      ['♡', 'Tư vấn chọn size', 'Mình cần tư vấn chọn size.'],
+      ['₫', 'Thông tin giá sản phẩm', 'Mình muốn hỏi về giá sản phẩm.'],
+      ['⌑', 'Hỗ trợ đơn hàng', 'Mình muốn kiểm tra đơn hàng.']
+    ];
+
     const options = el('div', 'welcome-options');
-    for (const copy of ['Cho mình xem sản phẩm trong bộ mẫu.', 'Mình muốn tìm một mẫu váy.', 'Mình cần hỏi thêm về size.']) {
-      const button = el('button', '', copy);
+
+    for (const [symbol, label, copy] of suggestions) {
+      const button = el('button', 'welcome-option');
+
+      const icon = el('span', 'welcome-option-icon', symbol);
+      const text = el('span', 'welcome-option-text', label);
+      const arrow = el('span', 'welcome-option-arrow', '›');
+
+      button.append(icon, text, arrow);
       button.type = 'button';
-      button.addEventListener('click', () => setDraft(copy, true));
+      button.addEventListener('click', () => {
+        setDraft(copy, true);
+        send();
+      })
+
       options.append(button);
     }
-    box.append(options, el('p', 'welcome-footnote', 'Các câu trên là gợi ý bắt đầu hội thoại; chưa xác nhận thông tin bán hàng.'));
+
+    const footnote = el(
+      'p',
+      'welcome-footnote',
+      'Trợ lý AI · Đồng hành cùng chị trong hành trình chọn trang phục.'
+    );
+
+    box.append(
+      brand,
+      title,
+      intro,
+      sectionTitle,
+      options,
+      footnote
+    );
+
     $('welcome').replaceChildren(box);
   }
+
   function response(kind) {
     const id = 'a-' + ++serial;
     if (kind === 'text') return { id, role: 'assistant', text: 'Bạn có thể tiếp tục hỏi về sản phẩm hoặc thay đổi tiêu chí bạn muốn tìm.' };
@@ -389,7 +495,13 @@
   window.visualViewport?.addEventListener('scroll', fitVisibleViewport);
   window.addEventListener('resize', fitVisibleViewport);
   fitVisibleViewport();
-  setState(new URLSearchParams(location.search).get('state') || 'products', true);
+
+  // Khởi tạo chatbot với hội thoại trống
+  welcome();
+  renderMessages();
+  updatePending();
+
+  //setState(new URLSearchParams(location.search).get('state') || 'products', true);
   setOpen(false, false);
   // Read-only observability for local mockup checks; this is not an API contract.
   window.__UI_MOCKUP__ = Object.freeze({ snapshot: () => ({ selected, pending, failedId: failed?.id || null, open, unread, sendCount, messages: messages.map(m => ({ ...m })) }) });
