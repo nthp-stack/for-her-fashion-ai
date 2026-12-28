@@ -37,7 +37,7 @@
   let serial = 0;
   let sendCount = 0;
   let composing = false;
-  let open = true;
+  let open = false;
   let unread = false;
   let detailTrigger = null;
 
@@ -390,6 +390,7 @@
   window.addEventListener('resize', fitVisibleViewport);
   fitVisibleViewport();
   setState(new URLSearchParams(location.search).get('state') || 'products', true);
+  setOpen(false, false);
   // Read-only observability for local mockup checks; this is not an API contract.
   window.__UI_MOCKUP__ = Object.freeze({ snapshot: () => ({ selected, pending, failedId: failed?.id || null, open, unread, sendCount, messages: messages.map(m => ({ ...m })) }) });
 })();
