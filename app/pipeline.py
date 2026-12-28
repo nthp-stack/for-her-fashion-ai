@@ -1,4 +1,4 @@
-"""Cơ chế xử lý yêu cầu AI (Task 8).
+﻿"""Cơ chế xử lý yêu cầu AI (Task 8).
 
 Luồng: che PII → NLU (ý định + thực thể) → chặn tiêm lệnh / ngoài phạm vi → kiểm tra thông tin
 bắt buộc → kiểm tra dữ liệu xác thực → sinh câu trả lời (mock: câu mẫu, live: LLM) →
@@ -10,6 +10,8 @@ endpoint với context đã bổ sung.
 """
 from __future__ import annotations
 
+import asyncio
+import json
 import logging
 from dataclasses import dataclass, replace
 
@@ -30,7 +32,7 @@ from app.tokens import fit_messages
 from app.prompts import templates as T
 from app.schemas import (ErrorInfo, Intent, OrchestrateRequest, OrchestrateResponse, RequestContext,
                       ResponseMeta, Status, ToolCall, UIComponent)
-from app.modules.crm_lite import CRMService
+from app.modules.crm_lite import CRMService, Identity, IdentityConflict, StorageError
 
 log = logging.getLogger("ai_service.pipeline")
 
@@ -62,6 +64,21 @@ class Orchestrator:
 
     # ------------------------------------------------------------ public ---
     async def handle(self, req: OrchestrateRequest) -> OrchestrateResponse:
+        crm_identity = None
+        crm_context = None
+        if self.crm_service is not None:
+            try:
+                crm_identity = Identity(
+                    customer_id=f"guest_{req.conversation_id}",
+                    session_id=req.conversation_id,
+                    conversation_id=req.conversation_id,
+                )
+                crm_context = await asyncio.to_thread(self.crm_service.resume, crm_identity)
+            except (IdentityConflict, StorageError, ValueError) as exc:
+                log.warning("crm_resume_skipped reason=%s", type(exc).__name__)
+                crm_identity = None
+                crm_context = None
+
         clean, flags = sanitize(req.message)
         message = self.masker.mask(clean)
         history = []
@@ -160,7 +177,7 @@ class Orchestrator:
                 final=self._resp(T.CLARIFY, Status.need_more_info, missing=["query"]))
             resp = plan.final
             if resp is None:
-                resp = await self._generate(nlu.intent, ent, plan, history, message)
+                resp = await self._generate(nlu.intent, ent, plan, history, message, crm_context)
         resp.request_id = req.request_id
         resp.intent = nlu.intent
         resp.entities = ent
@@ -178,6 +195,13 @@ class Orchestrator:
                 req.conversation_id, intent=resp.intent, action=nlu.action, entities=saved, response=resp,
                 clear_selection=clear_selection,
             )
+        if self.crm_service is not None and crm_identity is not None:
+            try:
+                await asyncio.to_thread(
+                    self.crm_service.record, crm_identity, req, resp
+                )
+            except (IdentityConflict, StorageError, ValueError) as exc:
+                log.warning("crm_record_skipped reason=%s", type(exc).__name__)
         return resp
 
     async def _rank_sales_results(self, response: OrchestrateResponse, message: str) -> None:
@@ -304,17 +328,21 @@ class Orchestrator:
                     tools_used=["search_policy"])
 
     # ---------------------------------------------------------- generate ---
-    async def _generate(self, intent, ent, plan: Plan, history, message) -> OrchestrateResponse:
+    async def _generate(self, intent, ent, plan: Plan, history, message, crm_context=None) -> OrchestrateResponse:
         verified = {k: v for k, v in (plan.verified or {}).items() if v}
         if not self.llm.is_live:
             return self._resp(plan.template_reply, Status.success, ui=plan.ui, tools=plan.tools_used)
 
         masked = mask_obj(self.masker, verified)
+        system = build_system(intent.value, masked)
+        if crm_context:
+            safe_crm = mask_obj(self.masker, crm_context)
+            system += "\n\nNgữ cảnh CRM Lite (lịch sử tham khảo, không phải dữ liệu xác thực): " + json.dumps(safe_crm, ensure_ascii=False)
         user = {"role": "user", "content": message}
         budget = self.s.llm_max_input_tokens
-        trim = fit_messages(build_system(intent.value, masked), history, user, budget)
+        trim = fit_messages(system, history, user, budget)
         if not trim.within_budget:  # dữ liệu xác thực quá dài → thu gọn rồi thử lại
-            trim = fit_messages(build_system(intent.value, compact_verified(masked)), [], user, budget)
+            trim = fit_messages(system, [], user, budget)
             trim.dropped_turns = len(history)
         if not trim.within_budget:
             exc = LLMContextTooLong(f"Đầu vào {trim.input_tokens} token vượt ngân sách {budget}")
@@ -324,7 +352,7 @@ class Orchestrator:
             try:
                 result = await self.llm.complete(trim.messages)
             except LLMContextTooLong:  # provider báo tràn dù đã ước tính → bỏ hết lịch sử, thử 1 lần
-                trim = fit_messages(build_system(intent.value, compact_verified(masked)), [], user, budget)
+                trim = fit_messages(system, [], user, budget)
                 trim.dropped_turns = len(history)
                 result = await self.llm.complete(trim.messages)
         except LLMUnavailable as exc:
@@ -385,5 +413,14 @@ class Orchestrator:
     @staticmethod
     def _handoff_button() -> UIComponent:
         return UIComponent(type="handoff_button", data={"label": "Liên hệ nhân viên"})
+
+
+
+
+
+
+
+
+
 
 

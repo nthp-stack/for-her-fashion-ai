@@ -13,7 +13,7 @@ ENDPOINT = "/v1/ai/orchestrate"
 
 @pytest.fixture
 def sales_api():
-    with TestClient(create_app(mock_settings(sales_fixture_enabled=True))) as client:
+    with TestClient(create_app(mock_settings(sales_fixture_enabled=True)), headers={"X-Service-Key": "test-service-key"},) as client:
         def ask(message, **kwargs):
             response = client.post(ENDPOINT, json=body(message, **kwargs))
             assert response.status_code == 200

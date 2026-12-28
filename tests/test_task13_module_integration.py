@@ -21,13 +21,14 @@ API_URL = "/v1/ai/orchestrate"
 # ============================================================
 
 @pytest.fixture
-def integration_client():
+def integration_client(tmp_path):
     """Khởi tạo FastAPI app với dữ liệu sản phẩm mẫu."""
     settings = Settings(
         _env_file=None,
         llm_mode="mock",
         sales_fixture_enabled=True,
         ai_service_key="test-service-key",
+        crm_lite_path=tmp_path / "crm_lite.json",
     )
 
     with TestClient(create_app(settings), headers={"X-Service-Key": "test-service-key"},) as client:
@@ -1009,6 +1010,206 @@ def test_response_contract_is_consistent_for_success_and_missing_data(
         data = response.json()
 
         assert_response_contract(data, request_id)
+
+def test_api_persists_crm_profile_after_successful_request(integration_client):
+    """API tự lưu hồ sơ CRM Lite sau một lượt tư vấn."""
+    response = post_message(
+        integration_client,
+        "Xin chào",
+        "task13-crm-persist-001",
+        conversation_id="task13-crm-persist",
+    )
+
+    assert response.status_code == 200
+
+    crm_path = (
+        integration_client.app.state.settings.crm_lite_path
+    )
+    assert crm_path.exists()
+
+    from app.modules.crm_lite.storage import JsonStore
+
+    database = JsonStore(crm_path).read()
+
+    assert len(database.profiles) == 1
+    profile = database.profiles[0]
+    assert profile.conversation_history
+    assert profile.conversation_history[-1].request_id == "task13-crm-persist-001"
+
+def test_api_persists_multiple_interactions_in_same_crm_profile(integration_client):
+    """Hai request cùng hội thoại được lưu vào một hồ sơ CRM."""
+    conversation_id = "task13-crm-multi"
+
+    first = post_message(
+        integration_client,
+        "Xin chào",
+        "task13-crm-multi-001",
+        conversation_id=conversation_id,
+    )
+    second = post_message(
+        integration_client,
+        "Tôi muốn tìm sản phẩm",
+        "task13-crm-multi-002",
+        conversation_id=conversation_id,
+    )
+
+    assert first.status_code == 200
+    assert second.status_code == 200
+
+    from app.modules.crm_lite.storage import JsonStore
+
+    crm_path = integration_client.app.state.settings.crm_lite_path
+    database = JsonStore(crm_path).read()
+
+    assert len(database.profiles) == 1
+
+    profile = database.profiles[0]
+    assert len(profile.conversation_history) == 2
+    assert [
+        item.request_id for item in profile.conversation_history
+    ] == [
+        "task13-crm-multi-001",
+        "task13-crm-multi-002",
+    ]
+
+def test_api_can_resume_persisted_crm_context(integration_client):
+    """CRM Lite khôi phục được ngữ cảnh sau nhiều lượt tư vấn."""
+    from app.modules.crm_lite import CRMService, Identity
+
+    conversation_id = "task13-crm-resume"
+
+    post_message(
+        integration_client,
+        "Xin chào",
+        "task13-crm-resume-001",
+        conversation_id=conversation_id,
+    )
+
+    post_message(
+        integration_client,
+        "Tôi muốn tìm sản phẩm",
+        "task13-crm-resume-002",
+        conversation_id=conversation_id,
+    )
+
+    crm_path = integration_client.app.state.settings.crm_lite_path
+    service = CRMService(crm_path)
+
+    identity = Identity(
+        customer_id=f"guest_{conversation_id}",
+        session_id=conversation_id,
+        conversation_id=conversation_id,
+    )
+
+    context = service.resume(identity)
+
+    assert context is not None
+    assert "last_intent" in context
+    assert "last_interaction_at" in context
+    assert isinstance(context["recent_commerce_history"], list)
+
+
+def test_live_llm_receives_resumed_crm_context_with_pii_masked(tmp_path):
+    """CRM context được khôi phục vào live prompt và PII phải được che."""
+    import httpx
+
+    from .conftest import FakeLLM, completion, live_settings
+    from app.llm import LLMClient
+    from app.pipeline import Orchestrator
+
+    conversation_id = "task13-live-crm-context-001"
+
+    crm = CRMService(Path(tmp_path) / "live_crm.json")
+
+    identity = Identity(
+        customer_id=f"guest_{conversation_id}",
+        session_id=conversation_id,
+        conversation_id=conversation_id,
+    )
+
+    # Seed dữ liệu CRM bằng đúng cơ chế ghi nhận của hệ thống.
+    seed_request = OrchestrateRequest(
+        request_id="task13-live-crm-seed-001",
+        conversation_id=conversation_id,
+        message="Tôi thích đầm dự tiệc. Liên hệ 0901234567 hoặc khach@example.com.",
+    )
+
+    seed_response = OrchestrateResponse(
+        request_id=seed_request.request_id,
+        reply_text="Đã ghi nhận.",
+        intent="product_info",
+        status="success",
+    )
+
+    update = ConfirmedUpdate(
+        confirmed=True,
+        source="customer",
+        interests=["đầm dự tiệc"],
+        purchase_needs=[
+            "Liên hệ 0901234567 hoặc khach@example.com"
+        ],
+    )
+
+    assert crm.record(
+        identity,
+        seed_request,
+        seed_response,
+        update=update,
+    ) is True
+
+    # Khởi tạo LLM live giả lập và gắn CRM vào Orchestrator.
+    fake = FakeLLM(
+        completion("Dạ em có thể tư vấn mẫu D01 ạ.")
+    )
+
+    settings = live_settings()
+    http = httpx.AsyncClient(
+        transport=httpx.MockTransport(fake.handler)
+    )
+
+    orchestrator = Orchestrator(
+        settings,
+        LLMClient(settings, http),
+        crm_service=crm,
+    )
+
+    # Xác nhận context CRM được đưa vào request gửi LLM.
+    import asyncio
+
+    request = OrchestrateRequest(
+        request_id="task13-live-crm-request-001",
+        conversation_id=conversation_id,
+        message="Tôi có một câu hỏi",
+        context={
+            "product": {
+                "code": "D01",
+                "name": "Đầm D01",
+                "price": 550000,
+                "in_stock": True,
+                "colors": ["đỏ", "đen"],
+                "sizes": ["S", "M", "L"],
+            }
+        },
+    )
+
+    asyncio.run(orchestrator.handle(request))
+
+    assert len(fake.calls) == 1
+
+    messages = fake.calls[0]["messages"]
+    system_text = "\n".join(
+        str(message.get("content", ""))
+        for message in messages
+        if message.get("role") == "system"
+    )
+
+    assert "Ngữ cảnh CRM Lite" in system_text
+    assert "đầm dự tiệc" in system_text
+    assert "[PHONE]" in system_text
+    assert "[EMAIL]" in system_text
+
+    assert "0901234567" not in system_text
+    assert "khach@example.com" not in system_text
 
 
 # ============================================================

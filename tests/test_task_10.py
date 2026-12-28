@@ -18,7 +18,7 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 @pytest.fixture
 def t10_client():
     """Khởi tạo client bật fixture catalog Task 9/10 ở chế độ mock ổn định."""
-    with TestClient(create_app(mock_settings(sales_fixture_enabled=True))) as client:
+    with TestClient(create_app(mock_settings(sales_fixture_enabled=True)), headers={"X-Service-Key": "test-service-key"},) as client:
         yield client
 
 

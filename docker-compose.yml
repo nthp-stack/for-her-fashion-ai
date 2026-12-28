@@ -9,3 +9,9 @@ services:
     environment:
       LLM_MODE: "${LLM_MODE:-mock}"
       SALES_FIXTURE_ENABLED: "${SALES_FIXTURE_ENABLED:-false}"
+      CRM_LITE_PATH: "/data/crm_lite.json"
+    volumes:
+      - crm_lite_data:/data
+
+volumes:
+  crm_lite_data:

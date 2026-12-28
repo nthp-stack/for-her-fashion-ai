@@ -11,6 +11,9 @@ COPY app/ app/
 COPY data/forher_dataset_v2.10.json \
      data/ForHer_AI_Quotation_Order_Assistant_v2.11.1.json data/
 
+# CRM Lite persistent storage
+RUN mkdir -p /data && chown 10001:10001 /data
+
 USER 10001:10001
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=5s --start-period=15s --retries=3 \
