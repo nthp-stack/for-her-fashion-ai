@@ -1002,6 +1002,7 @@
       const healthPill = document.getElementById('health-pill');
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isDebug = new URLSearchParams(location.search).get('debug') === '1';
       let isOpen = true;
       let unreadCount = 0;
       let conversationId = newSessionId();
@@ -1050,6 +1051,17 @@
         messagesEl.scrollTop = messagesEl.scrollHeight;
         requestAnimationFrame(() => {
           messagesEl.scrollTop = messagesEl.scrollHeight;
+          isProgrammaticScroll = false;
+        });
+      }
+
+      function scrollToRowStart(row) {
+        if (!autoScroll || !row) return;
+        isProgrammaticScroll = true;
+        const top = Math.max(0, row.offsetTop - 12);
+        messagesEl.scrollTop = top;
+        requestAnimationFrame(() => {
+          messagesEl.scrollTop = Math.max(0, row.offsetTop - 12);
           isProgrammaticScroll = false;
         });
       }
@@ -1603,14 +1615,108 @@
         row.appendChild(fb);
       }
 
+      function buildCategoryQuickButtons() {
+        const box = document.createElement('div');
+        box.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;';
+        const cats = [
+          { label: 'Đầm', msg: 'Tư vấn size đầm' },
+          { label: 'Quần', msg: 'Tư vấn size quần' },
+          { label: 'Áo', msg: 'Tư vấn size áo' },
+          { label: 'Áo dài', msg: 'Tư vấn size áo dài' }
+        ];
+        cats.forEach((c, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quick-confirm stagger-opt';
+          btn.style.setProperty('--i', i);
+          btn.style.marginTop = '0';
+          btn.textContent = c.label;
+          btn.addEventListener('click', () => submitText(c.msg, btn));
+          box.appendChild(btn);
+        });
+        return box;
+      }
+
+      function buildQuotationQuickForm(entities = {}) {
+        const card = document.createElement('div');
+        card.className = 'ui-card';
+        card.style.marginTop = '6px';
+        card.innerHTML = `
+          <div class="ui-card-head">
+            <span class="ui-code">BÁO GIÁ NHANH</span>
+            <span class="ui-price" style="font-size:11.5px;font-weight:600;color:var(--ink-muted)">Điền 1 lần</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px;">
+            <input type="text" class="q-code" placeholder="Mã SP (vd: AO0839)" value="${entities.product_code || ''}" style="padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:12px;">
+            <select class="q-color" aria-label="Màu sắc" style="padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:12px;background:#fff;color:var(--ink);">
+              <option value="trắng">Màu: Trắng</option>
+              <option value="đen">Màu: Đen</option>
+              <option value="kem">Màu: Kem</option>
+              <option value="hồng">Màu: Hồng</option>
+              <option value="nâu">Màu: Nâu</option>
+              <option value="xanh navy">Màu: Xanh navy</option>
+            </select>
+            <select class="q-size" aria-label="Size" style="padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:12px;background:#fff;color:var(--ink);">
+              <option value="S">Size: S</option>
+              <option value="M" selected>Size: M</option>
+              <option value="L">Size: L</option>
+              <option value="XL">Size: XL</option>
+              <option value="FREESIZE">Size: FREESIZE</option>
+            </select>
+            <input type="number" class="q-qty" min="1" max="99" value="${entities.quantity || 1}" placeholder="Số lượng" style="padding:6px 9px;border:1px solid var(--line);border-radius:8px;font-size:12px;">
+          </div>
+          <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+            <button type="button" class="ui-card-btn primary q-submit" style="flex:0 0 auto;padding:6px 14px;">Lấy báo giá</button>
+          </div>
+        `;
+        if (entities.size) card.querySelector('.q-size').value = String(entities.size).toUpperCase();
+        const submitBtn = card.querySelector('.q-submit');
+        submitBtn.addEventListener('click', () => {
+          const code = card.querySelector('.q-code').value.trim().toUpperCase();
+          const color = card.querySelector('.q-color').value;
+          const size = card.querySelector('.q-size').value;
+          const qty = Math.max(1, parseInt(card.querySelector('.q-qty').value, 10) || 1);
+          if (!code) {
+            card.querySelector('.q-code').focus();
+            return;
+          }
+          submitText(`Báo giá ${qty} cái ${code} màu ${color} size ${size}`, submitBtn);
+        });
+        return card;
+      }
+
+      function normalizeBotToneAndHelpers(data, row) {
+        const ui = Array.isArray(data.ui_components) ? data.ui_components : [];
+        if (data.intent === 'size_advice' && data.status === 'need_more_info' && !ui.length) {
+          row.appendChild(buildCategoryQuickButtons());
+        }
+        if (data.intent === 'order' && data.status === 'need_more_info' && !ui.length) {
+          row.appendChild(buildQuotationQuickForm(data.entities || {}));
+        }
+      }
+
+      function formatPoliteReply(data, reply) {
+        if (data.intent === 'size_advice' && data.status === 'need_more_info' && (!data.ui_components || !data.ui_components.length)) {
+          return 'Dạ, chị gửi em mã mẫu (hoặc chọn loại sản phẩm bên dưới) kèm số đo ngực, eo, mông (cm) để em đối chiếu bảng size ạ.';
+        }
+        if (data.intent === 'order' && data.status === 'need_more_info') {
+          let text = reply.trim();
+          if (!/^dạ[, ]/i.test(text)) text = 'Dạ, ' + text.charAt(0).toLowerCase() + text.slice(1);
+          if (!/ạ[.!?]?$/i.test(text)) text = text.replace(/[.!?]+$/, '') + ' ạ.';
+          return text;
+        }
+        return reply;
+      }
+
       async function appendAssistantMessage(data, instant = false) {
         const row = document.createElement('div');
         row.className = 'msg-row assistant';
-        row.innerHTML = `<div class="msg-label">Trợ lý For Her</div><div class="bubble"></div>`;
+        const debugTag = isDebug && data.intent ? `<span class="intent-badge">${data.intent}</span>` : '';
+        row.innerHTML = `<div class="msg-label">Trợ lý For Her ${debugTag}</div><div class="bubble"></div>`;
         const bubbleEl = row.querySelector('.bubble');
 
         const hasProductCards = Array.isArray(data.ui_components) && data.ui_components.some((c) => c.type === 'product_card');
-        const reply = data.reply_text || '(Không có nội dung phản hồi)';
+        const reply = formatPoliteReply(data, data.reply_text || '(Không có nội dung phản hồi)');
         let displayText = reply;
         if (hasProductCards && reply.length > 180) {
           const shortConclusion = reply.split('..').pop()?.trim() || '';
@@ -1623,16 +1729,13 @@
         if (!instant) notifyUnread();
         if (instant || reducedMotion) {
           bubbleEl.textContent = displayText;
-          scrollIfNeeded();
         } else {
           await streamPhrases(bubbleEl, displayText);
         }
 
         const uiEl = renderUIComponents(data.ui_components);
-        if (uiEl) {
-          row.appendChild(uiEl);
-          scrollIfNeeded();
-        }
+        if (uiEl) row.appendChild(uiEl);
+        normalizeBotToneAndHelpers(data, row);
 
         const quoteMatch = (data.reply_text || '').match(/BG-[A-F0-9]{16}/i);
         if (quoteMatch && /xác nhận/i.test(data.reply_text || '')) {
@@ -1644,10 +1747,9 @@
           btn.textContent = `✓ ${confirmText}`;
           btn.addEventListener('click', () => submitText(confirmText, btn));
           row.appendChild(btn);
-          scrollIfNeeded();
         }
         attachFeedback(row);
-        scrollIfNeeded();
+        scrollToRowStart(row);
       }
 
       function showTyping() {
@@ -1762,7 +1864,7 @@
               const parsed = JSON.parse(dataMatch[1]);
               if (eventName === 'delta' && parsed.text) {
                 bubbleEl.textContent += parsed.text;
-                scrollIfNeeded();
+                scrollToRowStart(row);
               } else if (eventName === 'done') {
                 doneData = parsed;
               }
@@ -1770,19 +1872,26 @@
           }
 
           if (doneData) {
+            if (isDebug && doneData.intent) {
+              const badge = document.createElement('span');
+              badge.className = 'intent-badge';
+              badge.textContent = doneData.intent;
+              row.querySelector('.msg-label').appendChild(badge);
+            }
             const hasProductCards = Array.isArray(doneData.ui_components) && doneData.ui_components.some((c) => c.type === 'product_card');
             const fullReply = doneData.reply_text || '';
+            const polite = formatPoliteReply(doneData, fullReply);
             if (hasProductCards && fullReply.length > 180) {
               const shortConclusion = fullReply.split('..').pop()?.trim() || '';
               bubbleEl.textContent = (shortConclusion.startsWith('AO') || shortConclusion.startsWith('DA') || shortConclusion.startsWith('QUA'))
                 ? `Dạ, dưới đây là bảng đối chiếu chi tiết (${shortConclusion})`
                 : 'Dạ, dưới đây là thông tin chi tiết các mẫu từ dữ liệu mẫu:';
+            } else if (polite !== fullReply) {
+              bubbleEl.textContent = polite;
             }
             const uiEl = renderUIComponents(doneData.ui_components);
-            if (uiEl) {
-              row.appendChild(uiEl);
-              scrollIfNeeded();
-            }
+            if (uiEl) row.appendChild(uiEl);
+            normalizeBotToneAndHelpers(doneData, row);
             const quoteMatch = fullReply.match(/BG-[A-F0-9]{16}/i);
             if (quoteMatch && /xác nhận/i.test(fullReply)) {
               const btn = document.createElement('button');
@@ -1793,10 +1902,9 @@
               btn.textContent = `✓ ${confirmText}`;
               btn.addEventListener('click', () => submitText(confirmText, btn));
               row.appendChild(btn);
-              scrollIfNeeded();
             }
             attachFeedback(row);
-            scrollIfNeeded();
+            scrollToRowStart(row);
             history.push({ role: 'user', content: text });
             history.push({ role: 'assistant', content: fullReply });
             notifyUnread();
