@@ -367,6 +367,11 @@ class SalesAssistant:
                               Intent.product_search, status=Status.need_more_info, missing=["query"])
             return _reply("Dạ, chị muốn tìm trong khoảng ngân sách bao nhiêu cho dịp này ạ?",
                           Intent.product_search, status=Status.need_more_info, missing=["budget"])
+        if tokens == {"moi"} and not (color or size or budgets):
+            newest = list(self.catalog.products.values())[-3:]
+            cards = [self._card(p, self._variants(p, None, None), variant_price=True) for p in reversed(newest)]
+            return _reply("Dạ, dưới đây là một số mẫu mới trong dữ liệu mẫu:",
+                          Intent.product_search, cards=cards, tools=[SOURCE])
         if not tokens and not (color or size or budgets):
             return _reply("Dạ, chị muốn tìm đầm, áo hay quần? Chị có thể cho em biết thêm màu "
                           "hoặc mức giá mong muốn ạ.", Intent.product_search,
