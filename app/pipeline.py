@@ -93,7 +93,7 @@ class Orchestrator:
         current_entities, _ = extract_entities(message)
         clear_selection = nlu.action == "cancel" and "chua muon dat" not in expand(normalize(message))
         if nlu.intent == Intent.size_advice and nlu.action == "new" and "tu van size" in normalize(message):
-            self.conversation_context.sessions.pop(req.conversation_id, None) if hasattr(self.conversation_context, "sessions") else None
+            self.conversation_context.clear(req.conversation_id)
         resolution = self.conversation_context.resolve(
             req.conversation_id,
             intent=nlu.intent,
@@ -122,7 +122,9 @@ class Orchestrator:
                 intent=Intent.policy_faq, status=Status.need_backend_data, handoff=True,
                 entities={"requested_discount_percent": requested} if requested is not None else {},
             )
-        elif active and self.quotation and nlu.action != "compare":
+        elif active and self.quotation and nlu.action != "compare" and not (
+            nlu.intent == Intent.size_advice and nlu.action == "new" and "tu van size" in normalize(message)
+        ):
             # A cancelled or revised session must not recover superseded client selections.
             replay = [] if previous else history
             resp = self.quotation.respond(

@@ -56,6 +56,10 @@ class ConversationContextStore:
         self._states: OrderedDict[str, ConversationContext] = OrderedDict()
         self._lock = RLock()
 
+    def clear(self, conversation_id: str) -> None:
+        with self._lock:
+            self._states.pop(conversation_id, None)
+
     def get(self, conversation_id: str) -> ConversationContext | None:
         with self._lock:
             state = self._states.get(conversation_id)
