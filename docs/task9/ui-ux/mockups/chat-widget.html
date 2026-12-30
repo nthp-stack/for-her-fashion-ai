@@ -127,15 +127,15 @@
       pointer-events: none;
     }
 
-    /* Brand gradient header */
+    /* Brand gradient header (compact, 1-line) */
     .chat-header {
-      padding: 15px 20px;
+      padding: 10px 14px;
       background: linear-gradient(135deg, var(--brand) 0%, var(--brand-mid) 60%, var(--brand-light) 100%);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       z-index: 2;
       box-shadow: 0 2px 12px rgba(143, 45, 54, 0.18);
     }
@@ -143,56 +143,70 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 9px;
       min-width: 0;
+      flex: 1;
     }
 
     .avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.35);
       color: #fff;
       display: grid;
       place-items: center;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 12.5px;
       letter-spacing: 0.5px;
       flex-shrink: 0;
     }
 
+    .brand-text {
+      min-width: 0;
+    }
+
     .brand-text h1 {
       margin: 0;
-      font-size: 15.5px;
+      font-size: 14px;
       font-weight: 700;
       color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-sub {
-      margin: 3px 0 0;
-      font-size: 12px;
+      margin: 2px 0 0;
+      font-size: 11px;
       color: rgba(255, 255, 255, 0.88);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 2px 8px;
+      padding: 1px 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
+      white-space: nowrap;
     }
 
     .status-pill.offline {
       background: rgba(0, 0, 0, 0.25);
       color: var(--warn);
+    }
+
+    .status-pill.handoff {
+      background: #fef3c7;
+      color: #92400e;
     }
 
     .status-dot {
@@ -203,33 +217,38 @@
     }
 
     .status-pill.offline .status-dot { background: #fcd34d; }
+    .status-pill.handoff .status-dot { background: #d97706; }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 5px;
+      flex-shrink: 0;
     }
 
     .btn-header {
       border: 1px solid rgba(255, 255, 255, 0.32);
       background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 11px;
+      padding: 5px 9px;
+      border-radius: 9px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: background 0.16s ease, transform 0.12s ease;
+      gap: 4px;
+      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    .btn-header:hover {
-      background: rgba(255, 255, 255, 0.26);
-    }
-
+    .btn-header:hover { opacity: 0.9; }
     .btn-header:active { transform: scale(0.96); }
+    .btn-header.is-active {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
 
     /* Messages viewport */
     .messages {
@@ -597,6 +616,64 @@
       color: #ffffff;
     }
 
+    .ui-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    .ui-card-link:hover { text-decoration: underline; }
+
+    .ui-note {
+      margin: 7px 0 0;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      background: #faf6f3;
+      border-left: 2.5px solid var(--brand);
+      padding: 5px 8px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .msg-feedback {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .fb-btn {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink-muted);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 140ms ease-out, opacity 140ms ease-out;
+    }
+
+    .fb-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .fb-btn.active {
+      background: var(--brand-soft);
+      border-color: rgba(143, 45, 54, 0.35);
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .error-bubble {
+      background: #fef2f2 !important;
+      border-color: #fecaca !important;
+      color: #991b1b !important;
+    }
+
+    .chips-wrap[hidden] { display: none; }
+
     .ui-picker {
       margin-top: 8px;
       padding-top: 8px;
@@ -860,13 +937,14 @@
         <div class="brand-group">
           <div class="avatar">FH</div>
           <div class="brand-text">
-            <h1>For Her Fashion · AI Sales Assistant</h1>
+            <h1>For Her · Trợ lý AI</h1>
             <p class="brand-sub">
-              <span class="status-pill" id="health-pill"><span class="status-dot"></span>Đang kiểm tra API...</span>
+              <span class="status-pill" id="health-pill"><span class="status-dot"></span>Đang kết nối...</span>
             </p>
           </div>
         </div>
         <div class="header-actions">
+          <button class="btn-header" id="staff-btn" type="button" title="Chuyển nhân viên tư vấn">Gặp nhân viên</button>
           <button class="btn-header" id="new-chat" type="button" title="Bắt đầu hội thoại mới">↺ Mới</button>
           <button class="btn-header" id="close-chat" type="button" aria-label="Thu gọn khung chat">✕</button>
         </div>
@@ -874,7 +952,7 @@
 
       <section class="messages" id="messages" aria-live="polite"></section>
 
-      <div class="chips-wrap" aria-label="Câu hỏi gợi ý nhanh">
+      <div class="chips-wrap" id="chips-wrap" hidden aria-label="Câu hỏi gợi ý nhanh">
         <button class="chips-nav" id="chips-prev" type="button" aria-label="Cuộn trái">‹</button>
         <div class="chips-bar" id="chips-bar">
           <button class="chip" style="--i:0" type="button" data-msg="Xin chào shop">Chào shop</button>
@@ -1017,12 +1095,16 @@
         try {
           const res = await fetch(`${API_BASE}/health`);
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
-          healthPill.classList.remove('offline');
-          healthPill.innerHTML = `<span class="status-dot"></span>Online (${data.mode || data.llm_mode || 'mock'})`;
+          await res.json();
+          if (!handoffActive) {
+            healthPill.classList.remove('offline', 'handoff');
+            healthPill.innerHTML = `<span class="status-dot"></span>Online`;
+          }
         } catch {
-          healthPill.classList.add('offline');
-          healthPill.innerHTML = `<span class="status-dot"></span>Chưa kết nối cổng 8000`;
+          if (!handoffActive) {
+            healthPill.classList.add('offline');
+            healthPill.innerHTML = `<span class="status-dot"></span>Mất kết nối`;
+          }
         }
       }
 
@@ -1038,8 +1120,17 @@
         return lower.charAt(0).toUpperCase() + lower.slice(1);
       }
 
+      const chipsWrapEl = document.getElementById('chips-wrap');
+      const staffBtn = document.getElementById('staff-btn');
+      let handoffActive = false;
+
+      function setChipsVisible(visible) {
+        if (chipsWrapEl) chipsWrapEl.hidden = !visible;
+      }
+
       function renderWelcome() {
         messagesEl.innerHTML = '';
+        setChipsVisible(false);
         const card = document.createElement('div');
         card.className = 'welcome-card';
         card.innerHTML = `
@@ -1061,7 +1152,7 @@
             </button>
             <button type="button" class="welcome-quick-btn" data-msg="Báo giá sản phẩm">
               <strong>🧾 Báo giá &amp; đơn nháp</strong>
-              <span>Tính tổng tiền &amp; xác nhận</span>
+              <span>Nhân viên kiểm tra &amp; xác nhận</span>
             </button>
           </div>
         `;
@@ -1099,7 +1190,7 @@
       function createUserBubbleElement(text) {
         const row = document.createElement('div');
         row.className = 'msg-row user';
-        row.innerHTML = `<div class="msg-label">Bạn</div><div class="bubble"></div>`;
+        row.innerHTML = `<div class="msg-label">Chị</div><div class="bubble"></div>`;
         row.querySelector('.bubble').textContent = text;
         return row;
       }
@@ -1164,14 +1255,16 @@
               </div>
               <div class="ui-title"></div>
               <table class="ui-kv">
-                <tr><td>Size</td><td></td></tr>
+                <tr><td>Size còn</td><td></td></tr>
                 <tr><td>Chất liệu</td><td></td></tr>
                 <tr><td>Màu sắc</td><td></td></tr>
               </table>
+              ${d.code ? `<a class="ui-card-link" href="${d.url || ('https://forhershop.vn/?s=' + encodeURIComponent(d.code))}" target="_blank" rel="noopener noreferrer">Xem trên forhershop.vn ↗</a>` : ''}
             `;
             card.querySelector('.ui-title').textContent = d.name || d.code || 'Sản phẩm';
             const cells = card.querySelectorAll('.ui-kv td:nth-child(2)');
-            cells[0].textContent = sizesText;
+            const stockNote = d.in_stock === false ? 'Tạm hết' : 'Còn hàng';
+            cells[0].textContent = `${stockNote} · ${sizesText}`;
             cells[1].textContent = normalizeLabel(d.material);
             cells[2].textContent = colorText;
             if (d.code) {
@@ -1285,6 +1378,7 @@
                   <tr><td>Đơn giá</td><td></td></tr>
                   <tr class="ui-total-row"><td>Tổng tiền</td><td></td></tr>
                 </table>
+                <p class="ui-note">Đơn nháp sau khi xác nhận sẽ được nhân viên kiểm tra tồn kho và xác nhận lại với chị.</p>
               `;
               card.querySelector('.ui-title').textContent = `${d.product_name || d.product_code || ''} (${d.product_code || ''})`;
               const cells = card.querySelectorAll('.ui-kv td:nth-child(2)');
@@ -1305,6 +1399,7 @@
                   <tr><td>Mã báo giá</td><td></td></tr>
                   <tr class="ui-total-row"><td>Tổng tiền</td><td></td></tr>
                 </table>
+                <p class="ui-note">Đơn nháp đã ghi nhận. Nhân viên tư vấn sẽ kiểm tra tồn kho và xác nhận lại đơn hàng với chị.</p>
               `;
               card.querySelector('.ui-title').textContent = `${d.product_name || d.product_code || ''} (${d.product_code || ''})`;
               const cells = card.querySelectorAll('.ui-kv td:nth-child(2)');
@@ -1331,6 +1426,7 @@
                   <span class="ui-code">BỔ SUNG SỐ ĐO${code ? ' · ' + code : ''}</span>
                   <span class="ui-price" style="font-size:12px;font-weight:600;color:var(--ink-muted)">Nhập 1 hoặc cả 3 vòng</span>
                 </div>
+                <p class="ui-note" style="margin-top:4px;">Số đo chỉ dùng để đối chiếu bảng size cho lượt tư vấn này, không tự lưu khi chưa có xác nhận của chị.</p>
                 <div class="ui-form-fields" style="display:flex;flex-direction:column;gap:7px;margin-top:8px;"></div>
                 <div style="margin-top:9px;display:flex;justify-content:flex-end;">
                   <button type="button" class="quick-confirm ui-send-measure" style="margin-top:0;">Gửi số đo</button>
@@ -1465,6 +1561,7 @@
           const data = await res.json();
           const saved = Array.isArray(data.messages) ? data.messages : [];
           if (!saved.length) return;
+          setChipsVisible(true);
           history = [];
           for (const item of saved) {
             if (item.role === 'user') {
@@ -1483,11 +1580,33 @@
         } catch {}
       }
 
+      function attachFeedback(row) {
+        const fb = document.createElement('div');
+        fb.className = 'msg-feedback';
+        const up = document.createElement('button');
+        up.type = 'button';
+        up.className = 'fb-btn';
+        up.textContent = '👍 Hữu ích';
+        const down = document.createElement('button');
+        down.type = 'button';
+        down.className = 'fb-btn';
+        down.textContent = '👎 Chưa hữu ích';
+        up.addEventListener('click', () => {
+          up.classList.add('active');
+          down.classList.remove('active');
+        });
+        down.addEventListener('click', () => {
+          down.classList.add('active');
+          up.classList.remove('active');
+        });
+        fb.append(up, down);
+        row.appendChild(fb);
+      }
+
       async function appendAssistantMessage(data, instant = false) {
         const row = document.createElement('div');
         row.className = 'msg-row assistant';
-        const intentTag = data.intent ? `<span class="intent-badge">${data.intent}</span>` : '';
-        row.innerHTML = `<div class="msg-label">AI Sales Assistant ${intentTag}</div><div class="bubble"></div>`;
+        row.innerHTML = `<div class="msg-label">Trợ lý For Her</div><div class="bubble"></div>`;
         const bubbleEl = row.querySelector('.bubble');
 
         const hasProductCards = Array.isArray(data.ui_components) && data.ui_components.some((c) => c.type === 'product_card');
@@ -1527,6 +1646,8 @@
           row.appendChild(btn);
           scrollIfNeeded();
         }
+        attachFeedback(row);
+        scrollIfNeeded();
       }
 
       function showTyping() {
@@ -1580,6 +1701,7 @@
         idleShown = false;
         clearIdleTimer();
         autoScroll = true;
+        setChipsVisible(true);
         const rect = (sourceEl || composerBox).getBoundingClientRect();
 
         if (!sourceEl) {
@@ -1610,14 +1732,14 @@
           if (!res.ok || !res.body) {
             const errData = await res.json().catch(() => ({}));
             hideTyping();
-            await appendAssistantMessage({ reply_text: `Lỗi API (${res.status}): ${errData?.error?.message || 'Không xử lý được yêu cầu.'}` });
+            appendErrorWithRetry(`Lỗi kết nối (${res.status}): ${errData?.error?.message || 'Không xử lý được yêu cầu.'}`, text);
             return;
           }
 
           hideTyping();
           const row = document.createElement('div');
           row.className = 'msg-row assistant';
-          row.innerHTML = `<div class="msg-label">AI Sales Assistant</div><div class="bubble"></div>`;
+          row.innerHTML = `<div class="msg-label">Trợ lý For Her</div><div class="bubble"></div>`;
           const bubbleEl = row.querySelector('.bubble');
           appendWithSmoothPush(row);
 
@@ -1648,12 +1770,6 @@
           }
 
           if (doneData) {
-            if (doneData.intent) {
-              const badge = document.createElement('span');
-              badge.className = 'intent-badge';
-              badge.textContent = doneData.intent;
-              row.querySelector('.msg-label').appendChild(badge);
-            }
             const hasProductCards = Array.isArray(doneData.ui_components) && doneData.ui_components.some((c) => c.type === 'product_card');
             const fullReply = doneData.reply_text || '';
             if (hasProductCards && fullReply.length > 180) {
@@ -1679,13 +1795,15 @@
               row.appendChild(btn);
               scrollIfNeeded();
             }
+            attachFeedback(row);
+            scrollIfNeeded();
             history.push({ role: 'user', content: text });
             history.push({ role: 'assistant', content: fullReply });
             notifyUnread();
           }
         } catch {
           hideTyping();
-          await appendAssistantMessage({ reply_text: 'Không kết nối được tới AI Service ở http://127.0.0.1:8000. Hãy kiểm tra server đang chạy.' });
+          appendErrorWithRetry('Mất kết nối mạng tới máy chủ tư vấn. Chị vui lòng thử gửi lại.', text);
         } finally {
           pending = false;
           autoResize();
@@ -1733,10 +1851,47 @@
       document.getElementById('chips-prev').addEventListener('click', () => { chipsBar.scrollLeft -= 220; });
       document.getElementById('chips-next').addEventListener('click', () => { chipsBar.scrollLeft += 220; });
 
+      function appendErrorWithRetry(message, originalText) {
+        const row = document.createElement('div');
+        row.className = 'msg-row assistant';
+        row.innerHTML = `<div class="msg-label">Trợ lý For Her</div><div class="bubble error-bubble"></div>`;
+        row.querySelector('.bubble').textContent = message;
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'quick-confirm';
+        retryBtn.textContent = '↻ Gửi lại';
+        retryBtn.addEventListener('click', () => {
+          row.remove();
+          submitText(originalText, retryBtn);
+        });
+        row.appendChild(retryBtn);
+        appendWithSmoothPush(row);
+      }
+
+      staffBtn.addEventListener('click', () => {
+        handoffActive = true;
+        staffBtn.classList.add('is-active');
+        staffBtn.textContent = 'Đã chuyển';
+        staffBtn.disabled = true;
+        healthPill.classList.remove('offline');
+        healthPill.classList.add('handoff');
+        healthPill.innerHTML = `<span class="status-dot"></span>Đã chuyển, đang chờ phản hồi`;
+        setChipsVisible(true);
+        appendAssistantMessage({
+          reply_text: 'Em đã chuyển cuộc trò chuyện đến nhân viên tư vấn của For Her Fashion. Trạng thái: Đã chuyển, đang chờ phản hồi.',
+          ui_components: []
+        }, true);
+      });
+
       document.getElementById('new-chat').addEventListener('click', async () => {
         if (pending) return;
         clearIdleTimer();
         idleShown = false;
+        handoffActive = false;
+        staffBtn.classList.remove('is-active');
+        staffBtn.textContent = 'Gặp nhân viên';
+        staffBtn.disabled = false;
+        checkHealth();
         const oldId = conversationId;
         try {
           await fetch(`${API_BASE}/v1/ai/conversations/${encodeURIComponent(oldId)}/history`, { method: 'DELETE' });
