@@ -1331,22 +1331,28 @@
                   <span class="ui-code">BỔ SUNG SỐ ĐO${code ? ' · ' + code : ''}</span>
                   <span class="ui-price" style="font-size:12px;font-weight:600;color:var(--ink-muted)">Nhập 1 hoặc cả 3 vòng</span>
                 </div>
-                <div class="ui-form-fields" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px;"></div>
-                <div style="margin-top:8px;display:flex;justify-content:flex-end;">
+                <div class="ui-form-fields" style="display:flex;flex-direction:column;gap:7px;margin-top:8px;"></div>
+                <div style="margin-top:9px;display:flex;justify-content:flex-end;">
                   <button type="button" class="quick-confirm ui-send-measure" style="margin-top:0;">Gửi số đo</button>
                 </div>
               `;
               const fieldsWrap = card.querySelector('.ui-form-fields');
               const inputs = [];
               for (const key of fieldsToShow) {
+                const rowEl = document.createElement('div');
+                rowEl.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;';
+                const isReq = missing.includes(key) || (key === 'chest' && missing.includes('body_measurement'));
+                const lbl = document.createElement('label');
+                lbl.textContent = (fieldNames[key] || key) + (isReq ? ' *' : '');
+                lbl.style.cssText = `font-size:12.5px;font-weight:${isReq ? '600' : '500'};color:${isReq ? 'var(--brand)' : 'var(--ink)'};white-space:nowrap;`;
                 const inp = document.createElement('input');
                 inp.type = 'number';
                 inp.min = '1';
-                const isReq = missing.includes(key) || (key === 'chest' && missing.includes('body_measurement'));
-                inp.placeholder = (fieldNames[key] || key) + (isReq ? ' *' : '');
+                inp.placeholder = 'Nhập số...';
                 inp.dataset.key = key;
-                inp.style.cssText = `width:100%;padding:7px 9px;border:1px solid ${isReq ? 'rgba(143,45,54,0.45)' : 'var(--line)'};border-radius:10px;font-size:12.5px;`;
-                fieldsWrap.appendChild(inp);
+                inp.style.cssText = `width:120px;padding:6px 10px;border:1px solid ${isReq ? 'rgba(143,45,54,0.45)' : 'var(--line)'};border-radius:9px;font-size:12.5px;background:#fff;color:var(--ink);`;
+                rowEl.append(lbl, inp);
+                fieldsWrap.appendChild(rowEl);
                 inputs.push(inp);
               }
               const btn = card.querySelector('.ui-send-measure');
