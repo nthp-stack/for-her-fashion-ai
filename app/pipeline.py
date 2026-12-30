@@ -92,6 +92,8 @@ class Orchestrator:
         ctx = req.context
         current_entities, _ = extract_entities(message)
         clear_selection = nlu.action == "cancel" and "chua muon dat" not in expand(normalize(message))
+        if nlu.intent == Intent.size_advice and nlu.action == "new" and "tu van size" in normalize(message):
+            self.conversation_context.sessions.pop(req.conversation_id, None) if hasattr(self.conversation_context, "sessions") else None
         resolution = self.conversation_context.resolve(
             req.conversation_id,
             intent=nlu.intent,

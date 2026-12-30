@@ -1687,7 +1687,11 @@
             <button type="button" class="ui-card-btn primary q-submit" style="flex:0 0 auto;padding:6px 14px;">Lấy báo giá</button>
           </div>
         `;
-        if (entities.size) card.querySelector('.q-size').value = String(entities.size).toUpperCase();
+        if (entities.size) {
+          const sz = String(entities.size).toUpperCase();
+          const sel = card.querySelector('.q-size');
+          if ([...sel.options].some((o) => o.value === sz)) sel.value = sz;
+        }
         const submitBtn = card.querySelector('.q-submit');
         submitBtn.addEventListener('click', () => {
           const code = card.querySelector('.q-code').value.trim().toUpperCase();
