@@ -895,7 +895,7 @@
       let idleShown = false;
 
       const IDLE_MS = 30000;
-      const IDLE_OPTIONS = ['Tư vấn size', 'Xem mẫu mới', 'Chính sách đổi trả', 'Phí vận chuyển'];
+      const IDLE_OPTIONS = ['Tư vấn size', 'Tìm áo đi làm dưới 400k', 'Chính sách đổi trả', 'Phí vận chuyển'];
 
       function clearIdleTimer() {
         if (idleTimer) {
@@ -1319,7 +1319,8 @@
                 btn.style.setProperty('--i', i);
                 btn.style.marginTop = '0';
                 btn.textContent = opt;
-                btn.addEventListener('click', () => submitText(opt, btn));
+                const payloadText = opt === 'Xem mẫu mới' ? 'Tìm áo đi làm dưới 400k' : opt;
+                btn.addEventListener('click', () => submitText(payloadText, btn));
                 box.appendChild(btn);
               });
               stack.appendChild(box);
