@@ -39,14 +39,117 @@
         linear-gradient(135deg, #f6f0eb 0%, #ede3da 100%);
     }
 
-    /* Decorative subtle storefront backdrop so glassmorphism blur(12px) is clearly visible */
+    /* Storefront showcase backdrop so glassmorphism blur(12px) shines */
     .backdrop-stage {
       min-height: 100%;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .store-nav {
+      height: 64px;
+      padding: 0 36px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
-      position: relative;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(143, 45, 54, 0.1);
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+    }
+
+    .store-logo {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .store-logo span { color: var(--brand); }
+
+    .store-links {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .store-hero {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 46px 36px 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .store-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: rgba(143, 45, 54, 0.08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .store-hero h2 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .store-hero p {
+      margin: 0 0 22px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 480px;
+    }
+
+    .store-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .store-tile {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(143, 45, 54, 0.1);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(30, 24, 20, 0.05);
+    }
+
+    .store-tile-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+
+    .store-tile strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .store-tile span {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 900px) {
+      .store-hero { grid-template-columns: 1fr; padding: 28px 20px; }
+      .store-links { display: none; }
     }
 
     /* Floating launcher button */
@@ -240,6 +343,49 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(143, 45, 54, 0.22) transparent;
+    }
+
+    .messages::-webkit-scrollbar { width: 5px; }
+    .messages::-webkit-scrollbar-thumb {
+      background: rgba(143, 45, 54, 0.22);
+      border-radius: 999px;
+    }
+
+    .welcome-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .welcome-quick-btn {
+      text-align: left;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: transform 150ms ease-out, opacity 150ms ease-out;
+    }
+
+    .welcome-quick-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.9;
+    }
+
+    .welcome-quick-btn strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .welcome-quick-btn span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--ink-muted);
     }
 
     .welcome-card {
@@ -813,6 +959,46 @@
 </head>
 <body>
   <div class="backdrop-stage">
+    <nav class="store-nav" aria-hidden="true">
+      <div class="store-logo">FOR HER <span>FASHION</span></div>
+      <div class="store-links">
+        <span>Bộ sưu tập mới</span>
+        <span>Áo công sở</span>
+        <span>Đầm dự tiệc</span>
+        <span>Quần tây</span>
+        <span>Chính sách</span>
+      </div>
+    </nav>
+    <div class="store-hero" aria-hidden="true">
+      <div>
+        <span class="store-kicker">For Her Fashion · Trợ lý bán hàng AI</span>
+        <h2>Thanh lịch mỗi ngày cùng trợ lý chọn đồ &amp; tư vấn size thông minh</h2>
+        <p>Tìm nhanh sản phẩm theo màu sắc và ngân sách, đối chiếu bảng size theo số đo cơ thể, và nhận báo giá minh bạch ngay trong khung chat.</p>
+      </div>
+      <div class="store-tiles">
+        <div class="store-tile">
+          <div class="store-tile-tag">AO0474 · 345.000đ</div>
+          <strong>Áo tay ngắn giấu nút</strong>
+          <span>Lụa mềm · Freesize · 29 màu</span>
+        </div>
+        <div class="store-tile">
+          <div class="store-tile-tag">AO0839 · 350.000đ</div>
+          <strong>Áo cổ V đắp chéo</strong>
+          <span>Lụa không lót · Size S, M, L</span>
+        </div>
+        <div class="store-tile">
+          <div class="store-tile-tag">DA0831 · Dự tiệc</div>
+          <strong>Váy cổ tròn xếp ly</strong>
+          <span>Tư vấn theo vòng ngực &amp; eo</span>
+        </div>
+        <div class="store-tile">
+          <div class="store-tile-tag">AD04687 · 750.000đ</div>
+          <strong>Áo dài Hoa Phượng rơi</strong>
+          <span>Size S, M, L, XL · Mẫu mới</span>
+        </div>
+      </div>
+    </div>
+
     <section class="chat-shell" id="chat-shell" aria-label="Khung trò chuyện AI Sales Assistant">
       <header class="chat-header">
         <div class="brand-group">
@@ -1002,9 +1188,30 @@
         card.className = 'welcome-card';
         card.innerHTML = `
           <div class="welcome-eyebrow">For Her Fashion · Trợ lý AI</div>
-          <h2>Xin chào chị! Em là Trợ lý Tư vấn AI</h2>
-          <p>Chị có thể hỏi về <strong>tìm mẫu, so sánh giá, tư vấn size theo số đo</strong> hoặc <strong>báo giá &amp; tạo đơn nháp</strong>. Hãy gõ câu hỏi bên dưới hoặc chọn nhanh các gợi ý phía trên ô nhập.</p>
+          <h2>Xin chào chị! Em có thể giúp gì hôm nay?</h2>
+          <p>Chọn nhanh một tác vụ bên dưới hoặc nhập câu hỏi của chị:</p>
+          <div class="welcome-quick-grid">
+            <button type="button" class="welcome-quick-btn" data-msg="Xem mẫu mới">
+              <strong>✨ Xem mẫu mới</strong>
+              <span>Gợi ý 3 thiết kế mới nhất</span>
+            </button>
+            <button type="button" class="welcome-quick-btn" data-msg="So sánh AO0474 và AO0839, mẫu nào rẻ hơn?">
+              <strong>⚖️ So sánh mẫu áo</strong>
+              <span>Đối chiếu AO0474 &amp; AO0839</span>
+            </button>
+            <button type="button" class="welcome-quick-btn" data-msg="Tư vấn size áo AO0839, mình cao 1m60 nặng 50kg">
+              <strong>📏 Tư vấn chọn size</strong>
+              <span>Theo số đo &amp; bảng size</span>
+            </button>
+            <button type="button" class="welcome-quick-btn" data-msg="Báo giá 2 áo AO0839 màu trắng size M">
+              <strong>🧾 Báo giá &amp; đơn nháp</strong>
+              <span>Tính tổng tiền &amp; xác nhận</span>
+            </button>
+          </div>
         `;
+        card.querySelectorAll('.welcome-quick-btn').forEach((btn) => {
+          btn.addEventListener('click', () => submitText(btn.dataset.msg || '', btn));
+        });
         messagesEl.appendChild(card);
       }
 
