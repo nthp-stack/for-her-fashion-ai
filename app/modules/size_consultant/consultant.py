@@ -372,7 +372,7 @@ class SizeConsultant:
                 text += f" {_codes(unrated)} chưa có quy tắc size đủ để đối chiếu."
             components = []
             for product, _ in candidates[:2]:
-                if product.size_chart:
+                if product.chart:
                     components.append(UIComponent(type="size_result", data={
                         "product_code": product.code,
                         "chart_id": product.chart_id,
@@ -380,7 +380,7 @@ class SizeConsultant:
                         "chart_source": product.chart_source,
                         "recommended_size": None,
                         "show_size_chart": True,
-                        "size_chart": product.size_chart,
+                        "size_chart": product.chart,
                     }))
             components.append(UIComponent(type="handoff_button", data={"label": "Liên hệ nhân viên"}))
             return _reply(text + " Chị có thể nhờ nhân viên tư vấn thêm ạ.", handoff=True,
