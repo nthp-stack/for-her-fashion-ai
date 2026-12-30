@@ -821,7 +821,6 @@
             <h1>For Her Fashion · AI Sales Assistant</h1>
             <p class="brand-sub">
               <span class="status-pill" id="health-pill"><span class="status-dot"></span>Đang kiểm tra API...</span>
-              <span id="session-label"></span>
             </p>
           </div>
         </div>
@@ -858,10 +857,6 @@
             </svg>
           </button>
         </div>
-        <div class="composer-hint">
-          <span>Enter để gửi · Shift+Enter xuống dòng</span>
-          <span>API: <code>127.0.0.1:8000/v1/ai/orchestrate</code></span>
-        </div>
       </form>
     </section>
 
@@ -885,7 +880,6 @@
       const sendBtn = document.getElementById('send-btn');
       const composerBox = document.getElementById('composer-box');
       const healthPill = document.getElementById('health-pill');
-      const sessionLabel = document.getElementById('session-label');
 
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let isOpen = true;
@@ -941,7 +935,7 @@
       }
 
       function newSessionId() {
-        return 'demo-' + Math.random().toString(36).slice(2, 8);
+        return 'fh-' + Math.random().toString(36).slice(2, 8);
       }
 
       function setChatOpen(next) {
@@ -1001,7 +995,6 @@
           <p>Chị có thể hỏi về <strong>tìm mẫu, so sánh giá, tư vấn size theo số đo</strong> hoặc <strong>báo giá &amp; tạo đơn nháp</strong>. Hãy gõ câu hỏi bên dưới hoặc chọn nhanh các gợi ý phía trên ô nhập.</p>
         `;
         messagesEl.appendChild(card);
-        sessionLabel.textContent = `Phiên: ${conversationId}`;
       }
 
       function autoResize() {
