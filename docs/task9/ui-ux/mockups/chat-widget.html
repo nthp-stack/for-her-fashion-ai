@@ -1474,7 +1474,10 @@
                   const unit = key === 'weight' ? 'kg' : 'cm';
                   parts.push(`${label} ${val}${unit}`);
                 }
-                if (parts.length) submitText(parts.join(', '), btn);
+                if (parts.length) {
+                  const prefix = d.prefill?.category_phrase ? `${d.prefill.category_phrase}, ` : '';
+                  submitText(prefix + parts.join(', '), btn);
+                }
               });
             } else if (item.type === 'size_result') {
               const rec = d.recommended_size;
@@ -1619,10 +1622,10 @@
         const box = document.createElement('div');
         box.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;';
         const cats = [
-          { label: 'Đầm', msg: 'Tư vấn size đầm' },
-          { label: 'Quần', msg: 'Tư vấn size quần' },
-          { label: 'Áo', msg: 'Tư vấn size áo' },
-          { label: 'Áo dài', msg: 'Tư vấn size áo dài' }
+          { label: 'Đầm', key: 'đầm' },
+          { label: 'Quần', key: 'quần' },
+          { label: 'Áo', key: 'áo' },
+          { label: 'Áo dài', key: 'áo dài' }
         ];
         cats.forEach((c, i) => {
           const btn = document.createElement('button');
@@ -1631,7 +1634,22 @@
           btn.style.setProperty('--i', i);
           btn.style.marginTop = '0';
           btn.textContent = c.label;
-          btn.addEventListener('click', () => submitText(c.msg, btn));
+          btn.addEventListener('click', () => {
+            setChipsVisible(true);
+            const rect = btn.getBoundingClientRect();
+            animateFlyAndAppend(`Tư vấn size ${c.key}`, rect);
+            appendAssistantMessage({
+              intent: 'size_advice',
+              reply_text: `Dạ, chị nhập giúp em số đo ngực, eo, mông (cm) cho dòng ${c.key} để em gợi ý mẫu và size phù hợp ạ.`,
+              ui_components: [{
+                type: 'measurement_form',
+                data: {
+                  missing_fields: ['chest', 'waist', 'hip'],
+                  prefill: { product_code: c.label.toUpperCase(), category_phrase: `Tư vấn size ${c.key}` }
+                }
+              }]
+            }, true);
+          });
           box.appendChild(btn);
         });
         return box;
