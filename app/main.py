@@ -7,6 +7,7 @@ Task 8 v2 (theo review Trần Phú Quốc): middleware ASGI thuần, hủy yêu 
 """
 import asyncio
 import contextlib
+import json
 import logging
 import re
 import time
@@ -17,12 +18,13 @@ from uuid import uuid4
 import httpx
 from fastapi import Depends, FastAPI, Header, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.datastructures import MutableHeaders
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.config import Settings
+from app.history_store import ChatHistoryStore
 from app.llm import LLMClient
 from app.modules.sales_assistant.service import SalesAssistant
 from app.pii import PIIMasker, RegexPIIMasker
@@ -121,6 +123,9 @@ def create_app(settings: Settings | None = None, masker: PIIMasker | None = None
         sales = SalesAssistant.from_fixture() if service.state.settings.sales_fixture_enabled else None
         crm_service = CRMService(service.state.settings.crm_lite_path)
         service.state.crm_service = crm_service
+        service.state.history_store = ChatHistoryStore(
+            service.state.settings.crm_lite_path.parent / "chat_history.db"
+        )
         async with httpx.AsyncClient(timeout=None) as client:
             service.state.client = client
             service.state.orchestrator = Orchestrator(
@@ -136,7 +141,7 @@ def create_app(settings: Settings | None = None, masker: PIIMasker | None = None
         "http://localhost:5500",
     ],
     allow_credentials=False,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "X-Request-ID", "X-Service-Key"],
 )
 
@@ -188,7 +193,72 @@ def create_app(settings: Settings | None = None, masker: PIIMasker | None = None
                               "Client đã ngắt kết nối, yêu cầu đã bị hủy.")
         request.state.intent, request.state.ai_status = resp.intent.value, resp.status.value
         request.state.tokens = resp.meta.tokens if resp.meta else None
+        if hasattr(request.app.state, "history_store"):
+            await asyncio.to_thread(
+                request.app.state.history_store.append_turn,
+                body.conversation_id,
+                body.message,
+                resp.model_dump(exclude_none=True),
+            )
         return resp
+
+    @service.post(
+        "/v1/ai/orchestrate/stream",
+        dependencies=[Depends(require_service_key)],
+        description="SSE Streaming endpoint cho Chat UI.",
+    )
+    async def orchestrate_stream(body: OrchestrateRequest, request: Request,
+                                 x_request_id: str | None = Header(default=None)):
+        if x_request_id is not None and x_request_id != body.request_id:
+            raise ApiError(422, "REQUEST_ID_MISMATCH", "X-Request-ID must match request_id")
+        request.state.request_id = body.request_id
+        resp = await run_until_disconnect(
+            request,
+            request.app.state.orchestrator.handle(body),
+            request.app.state.settings.disconnect_poll_seconds,
+        )
+        payload = resp.model_dump(exclude_none=True)
+        if hasattr(request.app.state, "history_store"):
+            await asyncio.to_thread(
+                request.app.state.history_store.append_turn,
+                body.conversation_id,
+                body.message,
+                payload,
+            )
+
+        async def event_stream():
+            words = (resp.reply_text or "").split(" ")
+            for i, word in enumerate(words):
+                if await request.is_disconnected():
+                    return
+                chunk = word if i == 0 else f" {word}"
+                yield f"event: delta\ndata: {json.dumps({'text': chunk}, ensure_ascii=False)}\n\n"
+                await asyncio.sleep(0.025)
+            yield f"event: done\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+        return StreamingResponse(
+            event_stream(),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
+
+    @service.get(
+        "/v1/ai/conversations/{conversation_id}/history",
+        dependencies=[Depends(require_service_key)],
+        description="Lấy lịch sử hội thoại đã lưu trong SQLite.",
+    )
+    async def get_conversation_history(conversation_id: str, request: Request):
+        items = await asyncio.to_thread(request.app.state.history_store.get_history, conversation_id)
+        return {"conversation_id": conversation_id, "messages": items}
+
+    @service.delete(
+        "/v1/ai/conversations/{conversation_id}/history",
+        dependencies=[Depends(require_service_key)],
+        description="Xóa lịch sử hội thoại theo conversation_id.",
+    )
+    async def clear_conversation_history(conversation_id: str, request: Request):
+        await asyncio.to_thread(request.app.state.history_store.clear_history, conversation_id)
+        return {"conversation_id": conversation_id, "cleared": True}
 
     return service
 
