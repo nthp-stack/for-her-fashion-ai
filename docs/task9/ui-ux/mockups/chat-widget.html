@@ -1742,10 +1742,9 @@
       }
 
       function summarizeProductReply(fullReply) {
-        const sentences = fullReply.replace(/\.\.+/g, '.').split('.').map((s) => s.trim()).filter(Boolean);
-        const last = sentences[sentences.length - 1] || '';
-        if (/rẻ hơn|bằng giá|cao hơn|đắt hơn/i.test(last)) {
-          return `Dạ, dưới đây là bảng đối chiếu chi tiết (${last}).`;
+        const m = fullReply.match(/([A-Z0-9]+(?:\s+và\s+[A-Z0-9]+)?\s+(?:rẻ hơn|bằng giá|cao hơn|đắt hơn)[^!?\n]*)/i);
+        if (m) {
+          return `Dạ, dưới đây là bảng đối chiếu chi tiết (${m[1].trim().replace(/\.+$/, '')}).`;
         }
         return 'Dạ, dưới đây là thông tin chi tiết các mẫu từ dữ liệu mẫu:';
       }
