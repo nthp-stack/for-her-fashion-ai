@@ -1876,13 +1876,6 @@
             return;
           }
 
-          hideTyping();
-          const row = document.createElement('div');
-          row.className = 'msg-row assistant';
-          row.innerHTML = `<div class="msg-label">Trợ lý For Her</div><div class="bubble"></div>`;
-          const bubbleEl = row.querySelector('.bubble');
-          appendWithSmoothPush(row);
-
           const reader = res.body.getReader();
           const decoder = new TextDecoder('utf-8');
           let buffer = '';
@@ -1900,49 +1893,17 @@
               if (!eventMatch || !dataMatch) continue;
               const eventName = eventMatch[1];
               const parsed = JSON.parse(dataMatch[1]);
-              if (eventName === 'delta' && parsed.text) {
-                bubbleEl.textContent += parsed.text;
-                scrollToRowStart(row);
-              } else if (eventName === 'done') {
+              if (eventName === 'done') {
                 doneData = parsed;
               }
             }
           }
 
+          hideTyping();
           if (doneData) {
-            if (isDebug && doneData.intent) {
-              const badge = document.createElement('span');
-              badge.className = 'intent-badge';
-              badge.textContent = doneData.intent;
-              row.querySelector('.msg-label').appendChild(badge);
-            }
-            const hasProductCards = Array.isArray(doneData.ui_components) && doneData.ui_components.some((c) => c.type === 'product_card');
-            const fullReply = doneData.reply_text || '';
-            const polite = formatPoliteReply(doneData, fullReply);
-            if (hasProductCards && fullReply.length > 180) {
-              bubbleEl.textContent = summarizeProductReply(fullReply);
-            } else if (polite !== fullReply) {
-              bubbleEl.textContent = polite;
-            }
-            const uiEl = renderUIComponents(doneData.ui_components);
-            if (uiEl) row.appendChild(uiEl);
-            normalizeBotToneAndHelpers(doneData, row);
-            const quoteMatch = fullReply.match(/BG-[A-F0-9]{16}/i);
-            if (quoteMatch && /xác nhận/i.test(fullReply)) {
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'quick-confirm stagger-opt';
-              btn.style.setProperty('--i', 1);
-              const confirmText = `Xác nhận báo giá ${quoteMatch[0].toUpperCase()}`;
-              btn.textContent = `✓ ${confirmText}`;
-              btn.addEventListener('click', () => submitText(confirmText, btn));
-              row.appendChild(btn);
-            }
-            attachFeedback(row);
-            scrollToRowStart(row);
             history.push({ role: 'user', content: text });
-            history.push({ role: 'assistant', content: fullReply });
-            notifyUnread();
+            history.push({ role: 'assistant', content: doneData.reply_text || '' });
+            await appendAssistantMessage(doneData);
           }
         } catch {
           hideTyping();
