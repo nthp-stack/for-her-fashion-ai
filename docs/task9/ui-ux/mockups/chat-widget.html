@@ -1741,6 +1741,15 @@
         return reply;
       }
 
+      function summarizeProductReply(fullReply) {
+        const sentences = fullReply.replace(/\.\.+/g, '.').split('.').map((s) => s.trim()).filter(Boolean);
+        const last = sentences[sentences.length - 1] || '';
+        if (/rẻ hơn|bằng giá|cao hơn|đắt hơn/i.test(last)) {
+          return `Dạ, dưới đây là bảng đối chiếu chi tiết (${last}).`;
+        }
+        return 'Dạ, dưới đây là thông tin chi tiết các mẫu từ dữ liệu mẫu:';
+      }
+
       async function appendAssistantMessage(data, instant = false) {
         const row = document.createElement('div');
         row.className = 'msg-row assistant';
@@ -1752,10 +1761,7 @@
         const reply = formatPoliteReply(data, data.reply_text || '(Không có nội dung phản hồi)');
         let displayText = reply;
         if (hasProductCards && reply.length > 180) {
-          const shortConclusion = reply.split('..').pop()?.trim() || '';
-          displayText = (shortConclusion.startsWith('AO') || shortConclusion.startsWith('DA') || shortConclusion.startsWith('QUA'))
-            ? `Dạ, dưới đây là bảng đối chiếu chi tiết (${shortConclusion})`
-            : 'Dạ, dưới đây là thông tin chi tiết các mẫu từ dữ liệu mẫu:';
+          displayText = summarizeProductReply(reply);
         }
 
         appendWithSmoothPush(row);
@@ -1915,10 +1921,7 @@
             const fullReply = doneData.reply_text || '';
             const polite = formatPoliteReply(doneData, fullReply);
             if (hasProductCards && fullReply.length > 180) {
-              const shortConclusion = fullReply.split('..').pop()?.trim() || '';
-              bubbleEl.textContent = (shortConclusion.startsWith('AO') || shortConclusion.startsWith('DA') || shortConclusion.startsWith('QUA'))
-                ? `Dạ, dưới đây là bảng đối chiếu chi tiết (${shortConclusion})`
-                : 'Dạ, dưới đây là thông tin chi tiết các mẫu từ dữ liệu mẫu:';
+              bubbleEl.textContent = summarizeProductReply(fullReply);
             } else if (polite !== fullReply) {
               bubbleEl.textContent = polite;
             }
